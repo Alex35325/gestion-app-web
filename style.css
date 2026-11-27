@@ -911,7 +911,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
 }
-.plan-head h3 { font-size: 22px; margin-bottom: 4px; }
+.plan-head h2, .plan-head h3 { font-size: 22px; margin-bottom: 4px; }
 .plan-head p { font-size: 14px; color: var(--text-soft); margin: 0; max-width: 360px; }
 .plan-price { text-align: right; }
 .plan-price .amount {
@@ -1062,6 +1062,30 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   justify-content: center;
 }
 .next-steps b { color: var(--accent-dark); }
+
+/* Page Tarifs (vente en ligne, 2026-11-27) : forfait achetable à gauche,
+   forfait sur mesure à droite ; une colonne sous 860 px. */
+.plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.plan-grid > * { min-width: 0; }
+@media (max-width: 860px) { .plan-grid { grid-template-columns: minmax(0, 1fr); } }
+.plan-card { box-shadow: var(--shadow-md); }
+.plan-card .plan-head { flex-direction: column; gap: 12px; }
+.plan-card .plan-price { text-align: left; }
+.plan-card .checklist li:last-child { margin-bottom: 0; }
+.plan-card .form-actions { align-items: stretch; }
+.plan-custom h2 { font-size: 20px; margin: 14px 0 8px; }
+.plan-custom > p { margin-bottom: 18px; }
+.plan-custom-actions { display: flex; flex-direction: column; gap: 10px; }
+.plan-custom-actions .form-hint { text-align: center; }
+.field input[aria-invalid="true"] { border-color: var(--brick); }
+.check:has(input[aria-invalid="true"]) { border-color: var(--brick); }
 
 /* ---------- Mouvement (2026-11-12) ----------
    Durées et courbes : jetons --dur-* / --ease-* dans :root. Tout ce bloc est

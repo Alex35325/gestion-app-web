@@ -5,22 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés, d'où ces balises meta.
      frame-ancestors (anti-clickjacking) est ignoré dans une meta CSP : il faudrait un en-tête HTTP (hébergeur/CDN). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Tarifs et soumission — MAA Gestion</title>
-<meta name="description" content="MAA Gestion se configure selon les modules et le nombre d'utilisateurs dont votre entreprise a besoin. Demandez une soumission.">
+<!-- Vente en ligne pas encore lancée (2026-11-27) : page exclue des moteurs de recherche.
+     Au lancement : retirer cette ligne (et ajouter la page au sitemap si on le souhaite). -->
+<meta name="robots" content="noindex">
+<title>Tarifs — MAA Gestion</title>
+<meta name="description" content="Abonnement MAA Gestion : un forfait mensuel tout compris, saisie par IA et cartes incluses, satisfait ou remboursé 14 jours. Forfait sur mesure sur demande.">
 <link rel="canonical" href="https://www.ggestionmaa.com/tarifs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAA Gestion">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Tarifs et soumission — MAA Gestion">
-<meta property="og:description" content="MAA Gestion se configure selon les modules et le nombre d'utilisateurs dont votre entreprise a besoin. Demandez une soumission.">
+<meta property="og:title" content="Tarifs — MAA Gestion">
+<meta property="og:description" content="Abonnement MAA Gestion : un forfait mensuel tout compris, saisie par IA et cartes incluses, satisfait ou remboursé 14 jours. Forfait sur mesure sur demande.">
 <meta property="og:url" content="https://www.ggestionmaa.com/tarifs.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Tarifs et soumission — MAA Gestion">
-<meta name="twitter:description" content="MAA Gestion se configure selon les modules et le nombre d'utilisateurs dont votre entreprise a besoin. Demandez une soumission.">
+<meta name="twitter:title" content="Tarifs — MAA Gestion">
+<meta name="twitter:description" content="Abonnement MAA Gestion : un forfait mensuel tout compris, saisie par IA et cartes incluses, satisfait ou remboursé 14 jours. Forfait sur mesure sur demande.">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
+
+<!-- =====================================================================
+     RÉGLAGES DE LA VENTE EN LIGNE — le SEUL endroit à modifier.
+     (Bloc de données JSON, pas un script : la politique de sécurité CSP du
+     site interdit les scripts écrits dans la page. Garder les guillemets
+     droits " et les virgules entre les lignes.)
+
+     prix_affiche        : prix affiché sur la page, tel quel (avant taxes).
+                           Le montant réellement facturé vient de Stripe
+                           (secret STRIPE_PRICES de la fonction creer-paiement) :
+                           les deux doivent concorder.
+     utilisateurs_inclus : texte affiché pour le nombre d'utilisateurs ; doit
+                           concorder avec "sieges_inclus" du forfait dans
+                           STRIPE_PRICES.
+     url_paiement        : fonction Supabase creer-paiement.
+     forfait             : clé du forfait dans STRIPE_PRICES (ex. "standard").
+     intervalle          : "mois" (mensuel) ou "annee" (annuel).
+     ===================================================================== -->
+<script type="application/json" id="config-vente">
+{
+  "prix_affiche": "50 $ / mois",
+  "utilisateurs_inclus": "[N] utilisateurs inclus",
+  "url_paiement": "https://fquwpdzceuqlxvewacxz.supabase.co/functions/v1/creer-paiement",
+  "forfait": "standard",
+  "intervalle": "mois"
+}
+</script>
 </head>
 <body>
 <header>
@@ -54,99 +84,107 @@
   <section class="hero" style="padding-bottom: 12px;">
     <div class="container" style="text-align:center; max-width: var(--max-narrow);">
       <span class="eyebrow">Tarifs</span>
-      <h1 style="font-size: 38px;">Vous payez seulement ce que vous utilisez</h1>
-      <p class="hero-lede" style="margin: 0 auto;">Chaque licence MAA Gestion est configurée selon les modules et le nombre d'utilisateurs dont votre entreprise a réellement besoin. Dites-nous ce qu'il vous faut, et nous vous préparons une soumission.</p>
+      <h1 style="font-size: 38px;">Un abonnement simple, tout compris</h1>
+      <p class="hero-lede" style="margin: 0 auto;">Abonnez-vous en ligne en quelques minutes : un seul forfait mensuel, avec la saisie assistée par IA et les cartes incluses. Il vous faut autre chose? Nous préparons un forfait sur mesure.</p>
     </div>
   </section>
 
   <section style="padding-top: 24px;">
     <div class="container">
-      <div class="price-factors">
-        <div class="factor">
-          <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-          <h3>Les modules choisis</h3>
-          <p>Dix modules, activés à la carte : une entreprise de transport n'a pas besoin des mêmes outils qu'un atelier. Les modules non retenus n'apparaissent tout simplement pas dans le logiciel.</p>
-        </div>
-        <div class="factor">
-          <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
-          <h3>Le nombre d'utilisateurs</h3>
-          <p>Plusieurs personnes de l'équipe partagent la même licence et les mêmes données, chacune avec son propre compte et seulement les accès qui la concernent.</p>
-        </div>
+      <div class="plan-grid">
+        <!-- Forfait vendu en ligne. Prix et utilisateurs : bloc « config-vente » dans le <head>. -->
+        <form class="quote-form plan-card" id="achat-form" novalidate aria-labelledby="plan-titre">
+          <div class="plan-head">
+            <div>
+              <h2 id="plan-titre">MAA Gestion</h2>
+              <p>Le logiciel de gestion complet pour votre entreprise. Abonnement mensuel renouvelé automatiquement.</p>
+            </div>
+            <div class="plan-price">
+              <span class="amount" data-config="prix_affiche"></span>
+              <span class="per">avant taxes</span>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-config="utilisateurs_inclus"></b>, chacun avec son compte et ses propres accès</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Modules Clients, Facturation, Employés, Fournisseurs, Projets, Décaissement et Achats</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Saisie assistée par IA et cartes incluses</b> (lecture des reçus, notes vocales, suggestions d'adresse), sans clé d'accès à fournir</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Tableau de bord, calendrier partagé et mises à jour automatiques</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Sauvegardes, import depuis Excel et connexion à QuickBooks Online</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Support en français par courriel</span></li>
+          </ul>
+
+          <div class="field">
+            <label for="a-email">Courriel du titulaire de la licence</label>
+            <input type="email" id="a-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="a-email-aide">
+            <p class="field-hint" id="a-email-aide">Seul ce courriel pourra activer le logiciel; il deviendra le compte administrateur. L'invitation pour choisir votre mot de passe y sera envoyée.</p>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="a-consent" name="consent" required>
+            <span>J'accepte, au nom de mon entreprise, les <a href="terms.html" target="_blank" rel="noopener">conditions d'utilisation</a> et le <a href="contrat-licence.html" target="_blank" rel="noopener">contrat de licence</a>.</span>
+          </label>
+
+          <p class="form-error" id="achat-erreur" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="achat-bouton">S'abonner</button>
+            <p class="tax-note">Taxes (TPS et TVQ, ou TVH selon la province) ajoutées à l'étape du paiement, sécurisé par Stripe.</p>
+            <p class="tax-note"><b>Vente réservée aux entreprises situées au Canada.</b></p>
+            <p class="form-hint">Vos renseignements servent uniquement à votre abonnement — voir notre <a href="privacy.html">politique de confidentialité</a>.</p>
+          </div>
+
+          <noscript>
+            <p class="form-error">JavaScript est requis pour l'achat en ligne. Vous pouvez aussi nous écrire à <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a>.</p>
+          </noscript>
+        </form>
+
+        <!-- Forfait sur mesure : l'ancre #soumission est utilisée par telecharger.html. -->
+        <aside class="factor plan-custom" id="soumission" aria-labelledby="sur-mesure-titre">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h2 id="sur-mesure-titre">Forfait sur mesure — contactez-nous</h2>
+          <p>Plus d'utilisateurs, modules spécialisés (Véhicules, Itinéraire, Maintenance, Inventaire, Rentabilité), aide à l'import de vos données : dites-nous ce qu'il vous faut et nous vous préparons une soumission, avec une courte démonstration si vous le souhaitez.</p>
+          <div class="plan-custom-actions">
+            <a class="btn btn-secondary btn-block" href="mailto:mathieuh@ggestionmaa.com?subject=Forfait%20sur%20mesure%20-%20MAA%20Gestion&amp;body=Bonjour%2C%0D%0A%0D%0AJ'aimerais%20recevoir%20une%20soumission%20pour%20un%20forfait%20sur%20mesure.%0D%0A%0D%0AEntreprise%20%3A%20%0D%0ANombre%20d'utilisateurs%20%3A%20%0D%0AModules%20souhait%C3%A9s%20%3A%20%0D%0A%0D%0AMerci!">Nous écrire</a>
+            <p class="form-hint"><a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a> · <a href="soutien.html">Page Soutien</a></p>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
   <section class="alt-bg">
     <div class="container">
-      <div class="included-grid">
-        <div>
-          <span class="eyebrow">Toujours inclus</span>
-          <h2 style="font-size: 26px;">Dans chaque licence, peu importe les modules</h2>
-          <ul class="checklist" style="margin-top: 18px;">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Tableau de bord et calendrier partagé</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Mises à jour automatiques, sans réinstallation</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Sauvegardes et restauration de vos données</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Import de vos données existantes depuis Excel</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Connexion à QuickBooks Online</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Gestion des accès par membre de l'équipe</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Support en français par courriel</span></li>
-          </ul>
-        </div>
-        <aside class="note-card">
-          <h3>Bon à savoir : la saisie par IA</h3>
-          <p>La lecture des reçus, les notes vocales et l'importation Excel assistées par IA, ainsi que les suggestions d'adresse et les itinéraires, sont incluses dans votre abonnement, sans clé d'accès à fournir. Chaque licence dispose d'un nombre d'utilisations par mois, indiqué dans les paramètres; nous pouvons l'ajuster sur demande. Cette fonction reste optionnelle : le logiciel fonctionne entièrement sans elle.</p>
-        </aside>
+      <div class="section-head center">
+        <span class="eyebrow">Bon à savoir</span>
+        <h2>Avant de vous abonner</h2>
       </div>
-    </div>
-  </section>
-
-  <section id="soumission">
-    <div class="container" style="max-width: var(--max-narrow);">
-      <div class="section-head">
-        <span class="eyebrow">Soumission</span>
-        <h2>Préparez votre demande</h2>
-        <p>Cochez ce qui vous intéresse — le bouton ouvre un courriel déjà rempli dans votre logiciel de messagerie, que vous pouvez relire avant de l'envoyer. Pas certain des modules? Laissez-les vides, on en discutera ensemble.</p>
+      <div class="price-factors">
+        <div class="factor">
+          <h3>Pas d'essai gratuit</h3>
+          <p>L'abonnement commence dès le paiement. Vous voulez voir le logiciel avant? <a href="mailto:mathieuh@ggestionmaa.com?subject=D%C3%A9monstration%20-%20MAA%20Gestion">Demandez une courte démonstration</a>.</p>
+        </div>
+        <div class="factor">
+          <h3>Satisfait ou remboursé 14 jours</h3>
+          <p>Lors d'un premier abonnement, annulez dans les 14 jours suivant son début et obtenez le remboursement complet. Détails à l'<a href="terms.html#remboursement">article 5 des conditions</a>.</p>
+        </div>
+        <div class="factor">
+          <h3>Taxes en sus</h3>
+          <p>Prix en dollars canadiens, avant taxes. La TPS et la TVQ (ou la TVH selon votre province) sont calculées et ajoutées à l'étape du paiement.</p>
+        </div>
+        <div class="factor">
+          <h3>Vente réservée aux entreprises situées au Canada</h3>
+          <p>L'adresse de facturation doit être au Canada. Un achat avec une adresse hors Canada est annulé et remboursé automatiquement.</p>
+        </div>
+        <div class="factor">
+          <h3>Renouvellement automatique</h3>
+          <p>L'abonnement se renouvelle chaque mois. Si un paiement échoue, vous avez 7 jours de grâce pour le régulariser; vos données sont toujours conservées. Voir les <a href="terms.html#abonnement">conditions d'utilisation</a>.</p>
+        </div>
+        <div class="factor">
+          <h3>IA et cartes incluses</h3>
+          <p>La saisie assistée par IA et les suggestions d'adresse sont comprises dans l'abonnement, avec un nombre d'utilisations par mois indiqué dans les paramètres. Le logiciel fonctionne aussi entièrement sans elles.</p>
+        </div>
       </div>
-
-      <form class="quote-form" id="quote-form" novalidate>
-        <fieldset>
-          <legend>Modules souhaités</legend>
-          <div class="check-grid">
-            <label class="check"><input type="checkbox" name="module" value="Clients (revenus, comptabilité)"><span><b>Clients</b> revenus, comptabilité</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Véhicules (revenus, dépenses, transport, courses)"><span><b>Véhicules</b> revenus, dépenses, transport, courses</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Maintenance (véhicules, machines, équipements)"><span><b>Maintenance</b> véhicules, machines, équipements</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Inventaire"><span><b>Inventaire</b> produits, revenus, dépenses</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Rentabilité (roulements de liquidité)"><span><b>Rentabilité</b> profit, roulements de liquidité</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Employés (feuille de temps)"><span><b>Employés</b> feuille de temps</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Fournisseurs (mandats)"><span><b>Fournisseurs</b> mandats</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Projets"><span><b>Projets</b> tâches, priorités</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Décaissement"><span><b>Décaissement</b> dépenses générales</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Itinéraire"><span><b>Itinéraire</b> distance, temps de trajet</span></label>
-          </div>
-        </fieldset>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="q-company">Nom de l'entreprise</label>
-            <input type="text" id="q-company" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="q-users">Nombre d'utilisateurs</label>
-            <input type="number" id="q-users" min="1" step="1" value="1" inputmode="numeric">
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="q-message">Précisions <span class="optional">(facultatif)</span></label>
-          <textarea id="q-message" rows="4" placeholder="Votre secteur d'activité, le nombre de véhicules, ce que vous utilisez aujourd'hui…"></textarea>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg">Préparer ma demande par courriel</button>
-          <p class="form-hint">Ou écrivez-nous directement : <a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></p>
-          <p class="form-hint">Vos renseignements servent uniquement à répondre à votre demande — voir notre <a href="privacy.html">politique de confidentialité</a>.</p>
-        </div>
-      </form>
     </div>
   </section>
 </main>
@@ -192,5 +230,6 @@
   </div>
 </footer>
 <script src="script.js"></script>
+<script src="achat.js"></script>
 </body>
 </html>
