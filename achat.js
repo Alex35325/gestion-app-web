@@ -17,6 +17,8 @@
 // https://checkout.stripe.com/ ; toute autre adresse affiche l'erreur générique.
 // 2026-11-28 (revue F7) : suggestion « Passer à Pro » quand Essentiel avec
 // utilisateurs et Flotte coûte autant ou plus que Pro (montants de config-vente).
+// 2026-11-28 : comparaison au total Pro pour le même nombre d'utilisateurs
+// (utilisateurs supplémentaires compris), donc aussi au-delà de 8.
 
 (function () {
   var COURRIEL_SOUTIEN = "mathieuh@ggestionmaa.com";
@@ -235,21 +237,29 @@
     });
     total.textContent = dollars(somme) + " " + per;
 
-    // Suggestion : le forfait cible (Pro) inclut Flotte et couvre ce nombre
-    // d'utilisateurs pour un prix égal ou inférieur au total choisi.
+    // Suggestion : total du forfait cible (Pro) pour le même nombre
+    // d'utilisateurs (forfait + utilisateurs au-delà de ses inclus, + Flotte
+    // s'il ne l'inclut pas), même intervalle ; affichée quand il est égal ou
+    // inférieur au total choisi, quel que soit le nombre d'utilisateurs.
     var cible = config.forfaits[CIBLE_SUGGESTION];
-    var suggerer = !!(suggestion && cible && cle !== CIBLE_SUGGESTION
-      && (cible.flotte_incluse || !avecFlotte)
-      && sieges <= cible.sieges_inclus
-      && somme >= cible[iv]);
+    var suggerer = false;
+    if (suggestion && cible && cle !== CIBLE_SUGGESTION) {
+      var extraCible = Math.max(0, sieges - cible.sieges_inclus);
+      var totalCible = cible[iv] + extraCible * config.siege[iv]
+        + (avecFlotte && !cible.flotte_incluse ? config.flotte[iv] : 0);
+      suggerer = somme >= totalCible;
+    }
     if (suggerer) {
-      var ecart = somme - cible[iv];
+      var ecart = somme - totalCible;
       var periode = iv === "annee" ? "par année" : "par mois";
       suggestionTitre.textContent = ecart > 0
         ? cible.nom + " vous coûterait " + dollars(ecart) + " de moins " + periode + "."
         : cible.nom + " est au même prix.";
-      suggestionDetail.textContent = dollars(cible[iv]) + " " + per + " pour jusqu'à "
-        + cible.sieges_inclus + " utilisateurs"
+      suggestionDetail.textContent = dollars(totalCible) + " " + per
+        + (extraCible > 0
+          ? " pour " + sieges + " utilisateurs (" + cible.sieges_inclus + " inclus + " + extraCible
+            + (extraCible > 1 ? " supplémentaires" : " supplémentaire") + ")"
+          : " pour jusqu'à " + cible.sieges_inclus + " utilisateurs")
         + (cible.flotte_incluse ? ", Flotte et entretien et Google Maps inclus, plus Rentabilité." : ".");
       suggestionBouton.textContent = "Passer à " + cible.nom;
     }
