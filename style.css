@@ -902,28 +902,6 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 
 [hidden] { display: none !important; }
 
-.plan-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-}
-.plan-head h2, .plan-head h3 { font-size: 22px; margin-bottom: 4px; }
-.plan-head p { font-size: 14px; color: var(--text-soft); margin: 0; max-width: 360px; }
-.plan-price { text-align: right; }
-.plan-price .amount {
-  font-family: "Fraunces", serif;
-  font-weight: 900;
-  font-size: 28px;
-  color: var(--accent-dark);
-  line-height: 1.1;
-}
-.plan-price .per { display: block; font-size: 13px; color: var(--text-faint); margin-top: 2px; }
-@media (max-width: 480px) { .plan-price { text-align: left; } }
-
 .segmented {
   display: inline-flex;
   background: var(--surface-alt);
@@ -1063,27 +1041,235 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 }
 .next-steps b { color: var(--accent-dark); }
 
-/* Page Tarifs (vente en ligne, 2026-11-27) : forfait achetable à gauche,
-   forfait sur mesure à droite ; une colonne sous 860 px. */
-.plan-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-  max-width: 980px;
-  margin: 0 auto;
+/* Page Tarifs (grille Essentiel / Pro, 2026-11-28) : bascule Mensuel /
+   Annuel, deux forfaits à cocher + Sur mesure sur une rangée, panneau de
+   commande pleine largeur dessous. Mobile d'abord : une colonne, ordre du
+   DOM (forfaits → commande → Sur mesure). */
+.offer { display: flex; flex-direction: column; gap: 22px; }
+.offer-interval { border: 0; padding: 0; margin: 0 auto; min-width: 0; text-align: center; }
+.offer-interval legend {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin: 0 auto 10px;
+  padding: 0;
 }
-.plan-grid > * { min-width: 0; }
-@media (max-width: 860px) { .plan-grid { grid-template-columns: minmax(0, 1fr); } }
-.plan-card { box-shadow: var(--shadow-md); }
-.plan-card .plan-head { flex-direction: column; gap: 12px; }
-.plan-card .plan-price { text-align: left; }
-.plan-card .checklist li:last-child { margin-bottom: 0; }
-.plan-card .form-actions { align-items: stretch; }
-.plan-custom h2 { font-size: 20px; margin: 14px 0 8px; }
+.segmented-note {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 12px;
+}
+.segmented-note:empty { display: none; }
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.offer-grid > * { min-width: 0; }
+.offer-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.offer-plans > * { min-width: 0; }
+
+.plan-option {
+  position: relative;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.plan-option.is-featured { box-shadow: var(--shadow-md); }
+.plan-option:hover { border-color: #D1C29C; }
+.plan-option:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.15), var(--shadow-md); }
+.plan-option:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 3px; }
+/* Toute la carte coche le forfait : l'étiquette s'étend sur la carte. */
+.plan-option-head { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.plan-option-head::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.plan-option-name { display: flex; align-items: center; gap: 10px; }
+.plan-option-name input { accent-color: var(--accent); width: 20px; height: 20px; margin: 0; flex-shrink: 0; }
+.plan-option-title {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--accent-dark);
+  line-height: 1.2;
+}
+.plan-option-price { margin-top: 6px; }
+.plan-option-price .amount {
+  font-family: "Fraunces", serif;
+  font-weight: 900;
+  font-size: 34px;
+  color: var(--accent-dark);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.plan-option-price .per { font-size: 14px; color: var(--text-soft); }
+.plan-option-save {
+  align-self: flex-start;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.plan-option-seats { font-size: 14px; color: var(--text-soft); }
+.plan-option-seats b { color: var(--text); }
+.plan-option-lede {
+  font-size: 14px;
+  color: var(--text-soft);
+  margin: 14px 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.plan-option-plus { font-size: 14px; font-weight: 700; color: var(--accent-dark); margin: 0 0 12px; }
+.plan-option .checklist li { font-size: 14px; margin-bottom: 9px; }
+.plan-option .checklist li:last-child { margin-bottom: 0; }
+.plan-badge {
+  position: absolute;
+  top: -13px;
+  right: 20px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.checkout {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.checkout h2 { font-size: 22px; margin: 0; }
+.checkout-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.checkout-cols > * { min-width: 0; }
+.checkout-options { display: flex; flex-direction: column; gap: 16px; }
+.checkout-included {
+  font-size: 14px;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  margin: 0;
+}
+.checkout-pay { display: flex; flex-direction: column; gap: 16px; }
+.checkout .form-actions { align-items: stretch; }
+/* Aides de la commande en texte doux (et non effacé) : 4,5:1 sur la carte. */
+.checkout .field-hint, .checkout .form-hint { color: var(--text-soft); }
+
+.stepper { display: inline-flex; align-items: stretch; gap: 6px; }
+.stepper-btn {
+  width: 46px;
+  min-height: 46px;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-dark);
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.stepper-btn:hover:not(:disabled) { border-color: var(--accent); }
+.stepper-btn:active:not(:disabled) { transform: scale(0.97); }
+.stepper-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.stepper-btn:disabled { color: var(--text-soft); opacity: 0.45; cursor: not-allowed; }
+.field .stepper input[type="number"] {
+  width: 84px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.field .field-hint.sur-mesure-hint { color: var(--text-soft); }
+
+.checkout-summary {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.recap { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.recap li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+.recap li span:last-child { color: var(--text); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.recap-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.recap-total output {
+  font-family: "Fraunces", serif;
+  font-weight: 900;
+  font-size: 28px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.refund-note {
+  font-size: 14px;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  margin: 0;
+}
+.refund-note a { color: var(--accent-dark); }
+
+.plan-custom { display: flex; flex-direction: column; scroll-margin-top: 96px; }
+.plan-custom h2 { font-size: 22px; margin: 14px 0 8px; }
 .plan-custom > p { margin-bottom: 18px; }
-.plan-custom-actions { display: flex; flex-direction: column; gap: 10px; }
-.plan-custom-actions .form-hint { text-align: center; }
+.plan-custom-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+
+@media (min-width: 640px) {
+  .offer-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checkout { padding: 28px; }
+}
+@media (min-width: 860px) {
+  .checkout-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+}
+@media (min-width: 1000px) {
+  /* Essentiel, Pro et Sur mesure sur une rangée; commande dessous. */
+  .offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .offer-plans { grid-column: 1 / span 2; grid-row: 1; }
+  .plan-custom { grid-column: 3; grid-row: 1; }
+  .checkout { grid-column: 1 / -1; grid-row: 2; }
+}
 .field input[aria-invalid="true"] { border-color: var(--brick); }
 .check:has(input[aria-invalid="true"]) { border-color: var(--brick); }
 
