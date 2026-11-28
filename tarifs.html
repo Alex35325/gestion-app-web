@@ -147,7 +147,7 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Inventaire</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Tableau de bord, calendrier et clavardage</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Appli mobile</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Saisie assistée par IA et Google Maps inclus</b></span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Saisie assistée par IA incluse</b></span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Connexion à QuickBooks Online</span></li>
               </ul>
             </div>
@@ -167,6 +167,7 @@
               <p class="plan-option-plus">Tout ce qu'offre Essentiel, plus :</p>
               <ul class="checklist">
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Flotte et entretien</b> : véhicules, itinéraire et maintenance</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Google Maps</b> : itinéraires et suggestions d'adresse</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Rentabilité</b> : profit réel et roulements de liquidité</span></li>
               </ul>
             </div>
@@ -191,9 +192,9 @@
 
                 <label class="check" id="a-flotte-bloc">
                   <input type="checkbox" id="a-flotte" name="flotte">
-                  <span><b>Option Flotte et entretien — <span data-prix-flotte></span></b>Véhicules, itinéraire et maintenance. Prix fixe, peu importe le nombre de véhicules.</span>
+                  <span><b>Option Flotte et entretien — <span data-prix-flotte></span></b>Véhicules, itinéraire et maintenance, avec Google Maps (itinéraires et suggestions d'adresse). Prix fixe, peu importe le nombre de véhicules.</span>
                 </label>
-                <p class="checkout-included" id="a-flotte-incluse" hidden>Flotte et entretien (véhicules, itinéraire, maintenance) : <b>inclus dans Pro</b>.</p>
+                <p class="checkout-included" id="a-flotte-incluse" hidden>Flotte et entretien (véhicules, itinéraire, maintenance) et Google Maps : <b>inclus dans Pro</b>.</p>
               </div>
 
               <div class="checkout-pay">
@@ -203,6 +204,13 @@
                     <span>Total estimé avant taxes</span>
                     <output id="a-total" for="a-sieges a-flotte" aria-live="polite"></output>
                   </p>
+                  <!-- Suggestion (2026-11-28, revue F7) : affichée par achat.js quand
+                       Essentiel + utilisateurs + Flotte coûte autant ou plus que Pro
+                       pour le même nombre d'utilisateurs. Montants tirés de config-vente. -->
+                  <div class="upsell" id="a-suggestion" role="status" hidden>
+                    <p><b id="a-suggestion-titre"></b> <span id="a-suggestion-detail"></span></p>
+                    <button type="button" class="btn btn-secondary btn-sm" id="a-suggestion-bouton">Passer à Pro</button>
+                  </div>
                   <p class="tax-note"><b>Taxes en sus</b> : TPS et TVQ (ou TVH selon la province), calculées à l'étape du paiement.</p>
                 </div>
 
@@ -276,8 +284,11 @@
           <p>L'abonnement se renouvelle chaque mois ou chaque année, selon la facturation choisie. Si un paiement échoue, vous avez 7 jours de grâce pour le régulariser; vos données sont toujours conservées. Voir les <a href="terms.html#abonnement">conditions d'utilisation</a>.</p>
         </div>
         <div class="factor">
-          <h3>IA et Google Maps inclus</h3>
-          <p>La saisie assistée par IA et les suggestions d'adresse sont comprises dans les deux forfaits, avec un nombre d'utilisations par mois indiqué dans les paramètres. Le logiciel fonctionne aussi entièrement sans elles.</p>
+          <!-- Google Maps : le serveur réserve les fonctions cartes (itinéraires ET
+               suggestions d'adresse) aux licences avec Itinéraire ou Véhicules,
+               donc Pro ou l'option Flotte (revue M4, 2026-11-28). -->
+          <h3>IA incluse, Google Maps avec Pro ou Flotte</h3>
+          <p>La saisie assistée par IA est comprise dans les deux forfaits. Google Maps (itinéraires et suggestions d'adresse) vient avec Pro ou avec l'option Flotte et entretien. Chaque fonction a un nombre d'utilisations par mois indiqué dans les paramètres; le logiciel fonctionne aussi entièrement sans elles.</p>
         </div>
       </div>
     </div>

@@ -1240,6 +1240,24 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
+/* Suggestion « Passer à Pro » (revue F7, 2026-11-28) : discrète, même filet
+   latéral que .refund-note mais en or (information), sur fond carte. */
+.upsell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+}
+.upsell[hidden] { display: none; }
+.upsell p { flex: 1 1 220px; min-width: 0; margin: 0; font-size: 14px; color: var(--text-soft); }
+.upsell p b { color: var(--text); }
+.upsell .btn { flex: 0 0 auto; }
 .refund-note {
   font-size: 14px;
   color: var(--accent-dark);

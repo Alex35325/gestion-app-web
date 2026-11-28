@@ -13,9 +13,16 @@
 // page : le total affiché ici n'est qu'une estimation pour le client.
 // Réponse de creer-paiement : { ok: true, url } (page de paiement Stripe) ou
 // { ok: false, message } (message déjà rédigé en français).
+// 2026-11-28 (revue F6) : redirection acceptée seulement vers
+// https://checkout.stripe.com/ ; toute autre adresse affiche l'erreur générique.
+// 2026-11-28 (revue F7) : suggestion « Passer à Pro » quand Essentiel avec
+// utilisateurs et Flotte coûte autant ou plus que Pro (montants de config-vente).
 
 (function () {
   var COURRIEL_SOUTIEN = "mathieuh@ggestionmaa.com";
+  var MESSAGE_GENERIQUE = "La page de paiement n'a pas pu être ouverte. Réessayez dans quelques minutes ou écrivez-nous à " + COURRIEL_SOUTIEN + ".";
+  // Forfait proposé par la suggestion (clé de config-vente).
+  var CIBLE_SUGGESTION = "pro";
 
   var form = document.getElementById("achat-form");
   if (!form) return;
@@ -32,6 +39,10 @@
   var flotteIncluse = document.getElementById("a-flotte-incluse");
   var recap = document.getElementById("a-recap");
   var total = document.getElementById("a-total");
+  var suggestion = document.getElementById("a-suggestion");
+  var suggestionTitre = document.getElementById("a-suggestion-titre");
+  var suggestionDetail = document.getElementById("a-suggestion-detail");
+  var suggestionBouton = document.getElementById("a-suggestion-bouton");
   var erreur = document.getElementById("achat-erreur");
   var bouton = document.getElementById("achat-bouton");
   var texteBouton = bouton.textContent;
@@ -223,6 +234,26 @@
       recap.appendChild(li);
     });
     total.textContent = dollars(somme) + " " + per;
+
+    // Suggestion : le forfait cible (Pro) inclut Flotte et couvre ce nombre
+    // d'utilisateurs pour un prix égal ou inférieur au total choisi.
+    var cible = config.forfaits[CIBLE_SUGGESTION];
+    var suggerer = !!(suggestion && cible && cle !== CIBLE_SUGGESTION
+      && (cible.flotte_incluse || !avecFlotte)
+      && sieges <= cible.sieges_inclus
+      && somme >= cible[iv]);
+    if (suggerer) {
+      var ecart = somme - cible[iv];
+      var periode = iv === "annee" ? "par année" : "par mois";
+      suggestionTitre.textContent = ecart > 0
+        ? cible.nom + " vous coûterait " + dollars(ecart) + " de moins " + periode + "."
+        : cible.nom + " est au même prix.";
+      suggestionDetail.textContent = dollars(cible[iv]) + " " + per + " pour jusqu'à "
+        + cible.sieges_inclus + " utilisateurs"
+        + (cible.flotte_incluse ? ", Flotte et entretien et Google Maps inclus, plus Rentabilité." : ".");
+      suggestionBouton.textContent = "Passer à " + cible.nom;
+    }
+    if (suggestion) suggestion.hidden = !suggerer;
   }
 
   // Valeurs de départ.
@@ -254,6 +285,15 @@
   }
   siegesMoins.addEventListener("click", function () { pas(-1); });
   siegesPlus.addEventListener("click", function () { pas(1); });
+  if (suggestionBouton) {
+    suggestionBouton.addEventListener("click", function () {
+      cocher(planInputs, CIBLE_SUGGESTION);
+      mettreAJour(true);
+      // Le bouton disparaît : on garde le focus sur le forfait choisi.
+      var radio = document.getElementById("a-plan-" + CIBLE_SUGGESTION);
+      if (radio) radio.focus();
+    });
+  }
 
   // Messages d'erreur : ceux du serveur sont déjà en français ; quelques
   // cas sont reformulés pour un client.
@@ -267,7 +307,18 @@
     if (data && typeof data.message === "string" && data.message) {
       return data.message;
     }
-    return "La page de paiement n'a pas pu être ouverte. Réessayez dans quelques minutes ou écrivez-nous à " + COURRIEL_SOUTIEN + ".";
+    return MESSAGE_GENERIQUE;
+  }
+
+  // Seule la page de paiement Stripe est une destination permise.
+  function urlPaiementPermise(adresse) {
+    if (typeof adresse !== "string") return false;
+    try {
+      var u = new URL(adresse);
+      return u.protocol === "https:" && u.hostname === "checkout.stripe.com";
+    } catch (e) {
+      return false;
+    }
   }
 
   emailInput.addEventListener("input", function () { emailInput.removeAttribute("aria-invalid"); });
@@ -323,9 +374,15 @@
         return res.json().catch(function () { return null; });
       })
       .then(function (data) {
-        if (data && data.ok && typeof data.url === "string" && /^https:\/\//.test(data.url)) {
-          window.location.href = data.url;
-          return; // le bouton reste désactivé pendant la redirection
+        if (data && data.ok) {
+          if (urlPaiementPermise(data.url)) {
+            window.location.href = data.url;
+            return; // le bouton reste désactivé pendant la redirection
+          }
+          // Réponse « ok » mais adresse inattendue : on ne suit pas.
+          occupe(false);
+          montrerErreur(MESSAGE_GENERIQUE);
+          return;
         }
         occupe(false);
         montrerErreur(messageServeur(status, data));
