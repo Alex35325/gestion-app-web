@@ -1291,6 +1291,72 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .field input[aria-invalid="true"] { border-color: var(--brick); }
 .check:has(input[aria-invalid="true"]) { border-color: var(--brick); }
 
+/* Message de retour du lien de confirmation de courriel (accueil, ajouté
+   par confirmation-courriel.js seulement quand l'adresse porte le résultat
+   de Supabase ; 2026-12-03). Carte reprise de .note-card / .form-success :
+   filet gauche sarcelle quand c'est confirmé, or (information) quand le
+   lien est déjà utilisé ou expiré ; badge d'icône .feature-icon. */
+.auth-notice-wrap.is-visible { padding-top: 28px; }
+.auth-notice-wrap.is-visible + .hero { padding-top: 40px; }
+.auth-notice:empty { border: 0; padding: 0; box-shadow: none; }
+.auth-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: var(--max-narrow);
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 20px 22px;
+}
+.auth-notice-info { border-left-color: var(--gold); }
+.auth-notice .feature-icon { flex-shrink: 0; margin: 2px 0 0; }
+.auth-notice-body { flex: 1 1 auto; min-width: 0; }
+.auth-notice-body p { font-size: 15px; color: var(--text-soft); margin: 0; }
+/* Titre : apparence d'un h2 du site (Fraunces 700, pin foncé), mais balisé
+   en <p><strong> parce qu'il précède le <h1> de la page. */
+.auth-notice-body .auth-notice-title {
+  font-family: "Fraunces", Constantia, Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-dark);
+  text-wrap: balance;
+  margin: 0 0 6px;
+}
+.auth-notice-title strong { font-weight: inherit; }
+.auth-notice-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: -6px -8px 0 0;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--accent-dark);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+.auth-notice-close:hover { border-color: var(--accent); background: var(--surface); }
+.auth-notice-close:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.auth-notice-close svg { width: 18px; height: 18px; }
+@media (max-width: 480px) {
+  .auth-notice-wrap.is-visible { padding-top: 20px; }
+  .auth-notice-wrap.is-visible + .hero { padding-top: 32px; }
+  /* Sur téléphone, le texte prend toute la largeur : badge et bouton
+     Fermer sur la première ligne, titre et phrase en dessous. */
+  .auth-notice { flex-wrap: wrap; gap: 12px; padding: 18px 16px; }
+  .auth-notice-close { order: 1; margin: -4px -4px 0 auto; }
+  .auth-notice-body { order: 2; flex-basis: 100%; }
+  .auth-notice-body .auth-notice-title { font-size: 18px; }
+}
+
 /* ---------- Mouvement (2026-11-12) ----------
    Durées et courbes : jetons --dur-* / --ease-* dans :root. Tout ce bloc est
    annulé par « prefers-reduced-motion: reduce » (fin de fichier). */
@@ -1316,6 +1382,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .status-card > [id^="etat-"],
 .status-card > form,
 .form-error,
+.auth-notice:not(:empty),
 .version.is-updated {
   animation: state-in var(--dur-state) var(--ease-out);
 }
