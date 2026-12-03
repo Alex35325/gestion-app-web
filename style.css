@@ -1087,8 +1087,19 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .auth-notice-info { border-left-color: var(--gold); }
 .auth-notice .feature-icon { flex-shrink: 0; margin: 2px 0 0; }
 .auth-notice-body { flex: 1 1 auto; min-width: 0; }
-.auth-notice-body h2 { font-size: 20px; margin: 0 0 6px; }
 .auth-notice-body p { font-size: 15px; color: var(--text-soft); margin: 0; }
+/* Titre : apparence d'un h2 du site (Fraunces 700, pin foncé), mais balisé
+   en <p><strong> parce qu'il précède le <h1> de la page. */
+.auth-notice-body .auth-notice-title {
+  font-family: "Fraunces", Constantia, Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-dark);
+  text-wrap: balance;
+  margin: 0 0 6px;
+}
+.auth-notice-title strong { font-weight: inherit; }
 .auth-notice-close {
   flex-shrink: 0;
   display: inline-flex;
@@ -1115,7 +1126,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   .auth-notice { flex-wrap: wrap; gap: 12px; padding: 18px 16px; }
   .auth-notice-close { order: 1; margin: -4px -4px 0 auto; }
   .auth-notice-body { order: 2; flex-basis: 100%; }
-  .auth-notice-body h2 { font-size: 18px; }
+  .auth-notice-body .auth-notice-title { font-size: 18px; }
 }
 
 /* ---------- Mouvement (2026-11-12) ----------
