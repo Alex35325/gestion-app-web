@@ -596,6 +596,58 @@ section[id] { scroll-margin-top: 40px; }
 
 @media (max-width: 600px) { .cta-band { padding: 40px 22px; } }
 
+/* ---------- Questions fréquentes (faq.html, 2026-12-07) ----------
+   Une carte repliable par question (<details>), mêmes bordure, fond et
+   rayon que .info-box ; le chevron tourne à l'ouverture. */
+
+.faq-group { margin-bottom: 40px; }
+.faq-group:last-child { margin-bottom: 0; }
+.faq-group h2 { font-size: 22px; margin-bottom: 14px; }
+.faq-group h3 { font-size: 19px; margin-bottom: 12px; }
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.faq-item:hover { border-color: #D8CBA8; }
+.faq-item[open] { border-color: #D8CBA8; box-shadow: var(--shadow-sm); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  font-family: "Fraunces", Constantia, Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: var(--accent-dark);
+  border-radius: var(--radius-md);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 9px; height: 9px;
+  margin-top: 5px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.faq-item[open] summary::after { transform: translateY(4px) rotate(-135deg); }
+.faq-item summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.faq-answer { padding: 0 18px 18px; }
+.faq-answer p, .faq-answer li { font-size: 15px; color: var(--text-soft); }
+.faq-answer ul { padding-left: 20px; margin: 0 0 14px; }
+.faq-answer li { margin-bottom: 6px; }
+.faq-answer strong { color: var(--text); }
+.faq-answer > :last-child { margin-bottom: 0; }
+
 /* ---------- Pied de page ---------- */
 
 footer { border-top: 1px solid var(--border); background: var(--surface-alt); }

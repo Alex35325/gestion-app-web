@@ -16,9 +16,14 @@
 <meta property="og:title" content="MAA Gestion — Logiciel de gestion d'entreprise tout-en-un">
 <meta property="og:description" content="MAA Gestion, le logiciel de gestion de Groupe Gestion MAA pour PME : clients, véhicules, employés, inventaire et comptabilité, en complément de QuickBooks.">
 <meta property="og:url" content="https://www.ggestionmaa.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de MAA Gestion avec la phrase « Votre entreprise, dans un seul logiciel. »">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MAA Gestion — Logiciel de gestion d'entreprise tout-en-un">
 <meta name="twitter:description" content="MAA Gestion, le logiciel de gestion de Groupe Gestion MAA pour PME : clients, véhicules, employés, inventaire et comptabilité, en complément de QuickBooks.">
+<meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -29,6 +34,12 @@
    "name": "Groupe Gestion MAA",
    "legalName": "MAA Gestion Inc.",
    "url": "https://www.ggestionmaa.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.ggestionmaa.com/logo-512.png",
+    "width": 512,
+    "height": 512
+   },
    "email": "mathieuh@ggestionmaa.com",
    "address": {
     "@type": "PostalAddress",
@@ -37,6 +48,10 @@
     "addressRegion": "QC",
     "postalCode": "J7K 3C3",
     "addressCountry": "CA"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
    }
   },
   {
@@ -54,10 +69,30 @@
    "@type": "SoftwareApplication",
    "@id": "https://www.ggestionmaa.com/#software",
    "name": "MAA Gestion",
+   "description": "Logiciel de gestion pour PME, en complément de QuickBooks : clients, véhicules, employés et feuilles de temps, inventaire, maintenance, rentabilité et projets.",
    "applicationCategory": "BusinessApplication",
-   "operatingSystem": "Windows, Android",
+   "operatingSystem": "Windows 10, Windows 11 (64 bits)",
+   "inLanguage": [
+    "fr",
+    "en",
+    "es"
+   ],
    "url": "https://www.ggestionmaa.com/",
+   "downloadUrl": "https://www.ggestionmaa.com/telecharger.html",
+   "image": "https://www.ggestionmaa.com/og-image.png",
+   "publisher": {
+    "@id": "https://www.ggestionmaa.com/#organization"
+   }
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://www.ggestionmaa.com/#mobile",
+   "name": "MAA Gestion (appli mobile)",
+   "description": "Appli Android qui accompagne le logiciel MAA Gestion : pointage des heures, reçus, fiches clients, entretiens et calendrier.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Android",
    "inLanguage": "fr-CA",
+   "installUrl": "https://play.google.com/store/apps/details?id=com.maagestion.mobile",
    "publisher": {
     "@id": "https://www.ggestionmaa.com/#organization"
    }
@@ -176,12 +211,12 @@
       <div class="feature-grid">
         <div class="feature-card">
           <div class="feature-icon ic-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
-          <h3>Clients &amp; facturation</h3>
+          <h3>Clients &amp; comptabilité</h3>
           <p>Fiches clients, revenus, statut de paiement et suivi de comptabilité par client et par année.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon ic-terracotta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 100 4 2 2 0 000-4zm14 0a2 2 0 100 4 2 2 0 000-4zM5 17V9l2-5h10l2 5v8M3 9h18"/></svg></div>
-          <h3>Véhicules &amp; flotte</h3>
+          <h3>Véhicules &amp; transport</h3>
           <p>Revenus, dépenses, transport et courses par véhicule — avec suivi de consommation.</p>
         </div>
         <div class="feature-card">
@@ -190,9 +225,19 @@
           <p>Suivi des produits, quantités et mouvements, liés directement aux revenus et dépenses.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg></div>
+          <h3>Achats</h3>
+          <p>Des pièces à commander jusqu'à la réception&nbsp;: demandes de soumission aux fournisseurs, bons d'achat, stock mis à jour à la réception.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon ic-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+          <h3>Facturation</h3>
+          <p>Factures PDF avec TPS et TVQ envoyées par courriel, notes de crédit et paiements; envoyées à QuickBooks si vous le souhaitez.</p>
+        </div>
+        <div class="feature-card">
           <div class="feature-icon ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></div>
-          <h3>Rentabilité &amp; liquidité</h3>
-          <p>Profit réel, roulements de liquidité et objectifs d'affaires calculés à partir des vraies données.</p>
+          <h3>Rentabilité &amp; flux de trésorerie</h3>
+          <p>Profit réel, flux de trésorerie et objectifs d'affaires calculés à partir des vraies données.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon ic-plum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></div>
@@ -212,13 +257,27 @@
         <div class="feature-card">
           <div class="feature-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg></div>
           <h3>Intégration QuickBooks</h3>
-          <p>Envoi des revenus et dépenses vers QuickBooks, et retour automatique du statut payé.</p>
+          <p>Revenus et dépenses reçus de QuickBooks; vos factures MAA envoyées vers QuickBooks.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div>
-          <h3>Décaissement &amp; itinéraires</h3>
-          <p>Dépenses générales de l'entreprise et calcul d'itinéraires (distance, temps de trajet).</p>
+          <h3>Revenus et dépenses &amp; itinéraires</h3>
+          <p>Le journal des revenus et des dépenses, frais généraux compris, et le calcul d'itinéraires (distance, temps de trajet).</p>
         </div>
+      </div>
+
+      <div class="section-head center" style="margin: 40px auto 0;">
+        <h3>Par métier</h3>
+        <p>Ce que MAA Gestion apporte à votre secteur, et ce qu'il ne fait pas.</p>
+        <div class="hero-ctas" style="justify-content: center; margin: 18px 0 0;">
+          <a class="btn btn-secondary" href="taxi.html">Taxi</a>
+          <a class="btn btn-secondary" href="transport.html">Transport et camionnage</a>
+          <a class="btn btn-secondary" href="garage.html">Garage</a>
+        </div>
+      </div>
+
+      <div class="section-head center" style="margin: 32px auto 0;">
+        <p>MAA Gestion complète votre logiciel comptable et vos systèmes obligatoires, sans les remplacer : il ne tient pas votre comptabilité officielle et ne remplace ni le SEV du taxi ni le DCE des véhicules lourds. <a href="fonctionnalites.html#ne-remplace-pas">Voir ce que MAA Gestion ne remplace pas</a>.</p>
       </div>
     </div>
   </section>
@@ -233,7 +292,7 @@
         <div class="step">
           <div class="step-num">1</div>
           <h3>Téléchargez et installez</h3>
-          <p>Un installateur Windows classique, avec mises à jour automatiques par la suite.</p>
+          <p>Un installateur pour Windows 10 et 11 (64 bits), avec mises à jour automatiques par la suite. Le logiciel s'utilise en français, en anglais ou en espagnol.</p>
         </div>
         <div class="step">
           <div class="step-num">2</div>
@@ -244,6 +303,19 @@
           <div class="step-num">3</div>
           <h3>Gérez au quotidien</h3>
           <p>Activez seulement les modules dont vous avez besoin; le reste de l'équipe voit uniquement ce qui le concerne.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-head center" style="margin-bottom: 0;">
+        <span class="eyebrow">Appli mobile</span>
+        <h2>Aussi dans la poche de votre équipe</h2>
+        <p>L'appli Android accompagne le logiciel : pointer ses heures, photographier un reçu, consulter une fiche client ou marquer un entretien comme fait, selon les accès ouverts par l'administrateur. Elle s'adresse aux entreprises qui utilisent déjà le logiciel MAA Gestion.</p>
+        <div class="hero-ctas" style="justify-content: center; margin: 24px 0 0;">
+          <a class="btn btn-secondary btn-lg" href="https://play.google.com/store/apps/details?id=com.maagestion.mobile" target="_blank" rel="noopener">Obtenir l'appli sur Google Play</a>
         </div>
       </div>
     </div>
@@ -287,10 +359,12 @@
       <h4>Entreprise</h4>
       <a href="contact.html">Nous joindre</a>
       <a href="soutien.html">Soutien</a>
+      <a href="faq.html">Questions fréquentes</a>
     </div>
     <div class="footer-col">
       <h4>Légal</h4>
       <a href="privacy.html">Confidentialité</a>
+      <a href="securite.html">Sécurité</a>
       <a href="terms.html">Conditions d'utilisation</a>
       <a href="contrat-licence.html">Contrat de licence</a>
       <a href="suppression-compte.html">Supprimer mon compte</a>
