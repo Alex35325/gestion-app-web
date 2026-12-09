@@ -8,17 +8,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Fonctionnalités du logiciel de gestion — MAA Gestion</title>
-<meta name="description" content="Découvrez tous les modules de MAA Gestion : clients, véhicules, comptabilité, employés, inventaire, maintenance, intégration QuickBooks et saisie assistée par IA.">
+<meta name="description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, achats, facturation, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
 <link rel="canonical" href="https://www.ggestionmaa.com/fonctionnalites.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAA Gestion">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Fonctionnalités du logiciel de gestion — MAA Gestion">
-<meta property="og:description" content="Découvrez tous les modules de MAA Gestion : clients, véhicules, comptabilité, employés, inventaire, maintenance, intégration QuickBooks et saisie assistée par IA.">
+<meta property="og:description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, achats, facturation, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
 <meta property="og:url" content="https://www.ggestionmaa.com/fonctionnalites.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de MAA Gestion avec la phrase « Votre entreprise, dans un seul logiciel. »">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fonctionnalités du logiciel de gestion — MAA Gestion">
-<meta name="twitter:description" content="Découvrez tous les modules de MAA Gestion : clients, véhicules, comptabilité, employés, inventaire, maintenance, intégration QuickBooks et saisie assistée par IA.">
+<meta name="twitter:description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, achats, facturation, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
+<meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -125,6 +130,38 @@
       </div>
 
       <div class="module">
+        <div class="module-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg></div>
+        <div>
+          <h3>Achats</h3>
+          <p>Le parcours d'achat des pièces de l'inventaire, de la demande de soumission au fournisseur jusqu'à la réception.</p>
+          <ul>
+            <li>Depuis Inventaire › À commander, les pièces sous le minimum se regroupent en une demande de soumission par fournisseur</li>
+            <li>Demande envoyée au fournisseur par courriel depuis le logiciel; sa réponse est rangée avec la demande</li>
+            <li>Quantités et prix corrigés selon la soumission reçue, puis « Accepter commande » crée le bon d'achat (ou « Rejeter soumission » ferme la demande)</li>
+            <li>Réception complète ou partielle : le stock de chaque pièce monte tout seul, puis le bon passe « à payer » et se marque payé</li>
+            <li>Historiques des soumissions et des achats en lecture seule; module réservé aux administrateurs et aux gestionnaires</li>
+          </ul>
+          <p style="margin: 10px 0 0;">Un outil de suivi : un bon d'achat ne crée ni dépense ni écriture dans QuickBooks, qui reste votre comptabilité.</p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-icon ic-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+        <div>
+          <h3>Facturation</h3>
+          <p>Vos factures aux clients, préparées et envoyées depuis MAA Gestion — avec ou sans QuickBooks Online.</p>
+          <ul>
+            <li>Factures PDF avec votre logo et vos numéros de TPS et de TVQ, taxes calculées sur les lignes taxables, numéro attribué à l'envoi</li>
+            <li>Envoi par courriel au nom de votre entreprise (les réponses vous arrivent directement), avec le journal des courriels envoyés</li>
+            <li>Brouillon, envoyée, en retard, payée ou annulée : une facture envoyée ne se modifie plus, elle s'annule ou se corrige par une note de crédit</li>
+            <li>« Marquer payée » inscrit le revenu; les factures impayées comptent dans l'âge des comptes clients</li>
+            <li>Avec QuickBooks Online : la facture, ses notes de crédit et son paiement y sont envoyés (une case à cocher par facture)</li>
+            <li>Module réservé aux administrateurs et aux gestionnaires</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module">
         <div class="module-icon ic-plum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></div>
         <div>
           <h3>Employés &amp; feuille de temps</h3>
@@ -139,11 +176,11 @@
       <div class="module">
         <div class="module-icon ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></div>
         <div>
-          <h3>Rentabilité &amp; roulements de liquidité</h3>
+          <h3>Rentabilité &amp; flux de trésorerie</h3>
           <p>Le profit réel de l'entreprise d'un côté, l'argent qui a vraiment bougé dans le compte de l'autre.</p>
           <ul>
             <li>Tableau de bord avec objectifs d'affaires (hebdomadaire, mensuel ou annuel)</li>
-            <li>Roulements de liquidité calculés à partir des transactions marquées « payées », semaine par semaine</li>
+            <li>Flux de trésorerie calculé à partir des transactions marquées « payées », semaine par semaine</li>
           </ul>
         </div>
       </div>
@@ -170,8 +207,8 @@
           <h3>Intégration QuickBooks</h3>
           <p>Connectez votre compte QuickBooks Online directement depuis le logiciel — aucune ressaisie manuelle.</p>
           <ul>
-            <li>Envoi manuel (un ou plusieurs revenus/dépenses à la fois) vers QuickBooks comme facture, reçu de vente ou dépense</li>
-            <li>Retour automatique du statut « payé » et importation des transactions créées directement dans QuickBooks</li>
+            <li>De QuickBooks vers MAA Gestion : vos revenus et vos dépenses, avec leur statut « payé », au démarrage ou sur demande</li>
+            <li>De MAA Gestion vers QuickBooks : vos factures MAA (une case à cocher par facture), leurs notes de crédit et leurs paiements</li>
             <li>Catégorie reprise automatiquement lors de l'importation, avec ajout aux listes déroulantes si nouvelle</li>
           </ul>
         </div>
@@ -193,8 +230,23 @@
       <div class="module">
         <div class="module-icon ic-brick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div>
         <div>
-          <h3>Décaissement &amp; itinéraires</h3>
-          <p>Les dépenses générales de l'entreprise (sans client ni véhicule associé) d'un côté, un calculateur d'itinéraire (distance, temps de trajet) de l'autre.</p>
+          <h3>Revenus et dépenses &amp; itinéraires</h3>
+          <p>Le journal des revenus et des dépenses de l'entreprise, liés à un client, un véhicule, un produit ou un projet, ou sans lien pour les frais généraux, d'un côté; un calculateur d'itinéraire (distance, temps de trajet) de l'autre.</p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <div>
+          <h3>Appli mobile Android</h3>
+          <p>L'appli accompagne le logiciel sur le terrain : ce qui y est saisi arrive aussitôt dans le logiciel au bureau.</p>
+          <ul>
+            <li>Pointage des heures (entrée, sortie, pause et tâche), qui remplit la feuille de temps</li>
+            <li>Ajout d'un revenu ou d'une dépense, avec photo du reçu</li>
+            <li>Fiches clients, entretiens à faire et calendrier de la semaine</li>
+            <li>Chaque personne voit seulement ce que l'administrateur lui a ouvert; les comptes se créent dans le logiciel Windows</li>
+          </ul>
+          <p style="margin: 10px 0 0;"><a href="https://play.google.com/store/apps/details?id=com.maagestion.mobile" target="_blank" rel="noopener">Obtenir l'appli sur Google Play</a> · en français, pour Android seulement</p>
         </div>
       </div>
 
@@ -206,11 +258,25 @@
           <ul>
             <li>Connexion sécurisée par courriel et mot de passe, données isolées par entreprise</li>
             <li>Accès par module configurable pour chaque membre de l'équipe</li>
-            <li>Sauvegardes et restauration intégrées, thème clair/sombre, trois langues (français, anglais, espagnol)</li>
+            <li>Sauvegardes et restauration intégrées, thème clair/sombre, logiciel offert en trois langues (français, anglais, espagnol)</li>
           </ul>
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section id="ne-remplace-pas" style="padding-top: 0;">
+    <div class="container" style="max-width: var(--max-narrow);">
+      <div class="info-box">
+        <h3>Ce que MAA Gestion ne remplace pas</h3>
+        <p>MAA Gestion sert à gérer l'entreprise au quotidien. Il complète vos outils officiels, il ne les remplace pas :</p>
+        <ul>
+          <li><strong>Votre logiciel comptable.</strong> MAA Gestion fonctionne en complément de QuickBooks Online et ne tient pas votre comptabilité officielle : vos livres et vos états financiers restent dans votre logiciel comptable, avec votre comptable.</li>
+          <li><strong>Le SEV du taxi.</strong> MAA Gestion n'est pas un système d'enregistrement des ventes (SEV) : il ne remplace pas le SEV certifié exigé par Revenu Québec pour le transport rémunéré de personnes.</li>
+          <li><strong>Le DCE des véhicules lourds.</strong> La feuille de temps de MAA Gestion suit les heures travaillées; elle ne tient pas le registre légal des heures de conduite et de repos, qui demeure dans votre dispositif de consignation électronique (DCE).</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -252,10 +318,12 @@
       <h4>Entreprise</h4>
       <a href="contact.html">Nous joindre</a>
       <a href="soutien.html">Soutien</a>
+      <a href="faq.html">Questions fréquentes</a>
     </div>
     <div class="footer-col">
       <h4>Légal</h4>
       <a href="privacy.html">Confidentialité</a>
+      <a href="securite.html">Sécurité</a>
       <a href="terms.html">Conditions d'utilisation</a>
       <a href="contrat-licence.html">Contrat de licence</a>
       <a href="suppression-compte.html">Supprimer mon compte</a>
