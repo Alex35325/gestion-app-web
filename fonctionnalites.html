@@ -8,13 +8,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Fonctionnalités du logiciel de gestion — MAA Gestion</title>
-<meta name="description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
+<meta name="description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, achats, facturation, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
 <link rel="canonical" href="https://www.ggestionmaa.com/fonctionnalites.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAA Gestion">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Fonctionnalités du logiciel de gestion — MAA Gestion">
-<meta property="og:description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
+<meta property="og:description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, achats, facturation, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
 <meta property="og:url" content="https://www.ggestionmaa.com/fonctionnalites.html">
 <meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Logo de MAA Gestion avec la phrase « Votre entreprise, dans un seul logiciel. »">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fonctionnalités du logiciel de gestion — MAA Gestion">
-<meta name="twitter:description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
+<meta name="twitter:description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, achats, facturation, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
 <meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
@@ -125,6 +125,38 @@
           <ul>
             <li>Revenus et dépenses par produit d'inventaire</li>
             <li>Quantités toujours à jour, sans feuille de calcul séparée</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg></div>
+        <div>
+          <h3>Achats</h3>
+          <p>Le parcours d'achat des pièces de l'inventaire, de la demande de soumission au fournisseur jusqu'à la réception.</p>
+          <ul>
+            <li>Depuis Inventaire › À commander, les pièces sous le minimum se regroupent en une demande de soumission par fournisseur</li>
+            <li>Demande envoyée au fournisseur par courriel depuis le logiciel; sa réponse est rangée avec la demande</li>
+            <li>Quantités et prix corrigés selon la soumission reçue, puis « Accepter commande » crée le bon d'achat (ou « Rejeter soumission » ferme la demande)</li>
+            <li>Réception complète ou partielle : le stock de chaque pièce monte tout seul, puis le bon passe « à payer » et se marque payé</li>
+            <li>Historiques des soumissions et des achats en lecture seule; module réservé aux administrateurs et aux gestionnaires</li>
+          </ul>
+          <p style="margin: 10px 0 0;">Un outil de suivi : un bon d'achat ne crée ni dépense ni écriture dans QuickBooks, qui reste votre comptabilité.</p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-icon ic-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+        <div>
+          <h3>Facturation</h3>
+          <p>Vos factures aux clients, préparées et envoyées depuis MAA Gestion — avec ou sans QuickBooks Online.</p>
+          <ul>
+            <li>Factures PDF avec votre logo et vos numéros de TPS et de TVQ, taxes calculées sur les lignes taxables, numéro attribué à l'envoi</li>
+            <li>Envoi par courriel au nom de votre entreprise (les réponses vous arrivent directement), avec le journal des courriels envoyés</li>
+            <li>Brouillon, envoyée, en retard, payée ou annulée : une facture envoyée ne se modifie plus, elle s'annule ou se corrige par une note de crédit</li>
+            <li>« Marquer payée » inscrit le revenu; les factures impayées comptent dans l'âge des comptes clients</li>
+            <li>Avec QuickBooks Online : la facture, ses notes de crédit et son paiement y sont envoyés (une case à cocher par facture)</li>
+            <li>Module réservé aux administrateurs et aux gestionnaires</li>
           </ul>
         </div>
       </div>
