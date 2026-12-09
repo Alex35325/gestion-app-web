@@ -603,6 +603,7 @@ section[id] { scroll-margin-top: 40px; }
 .faq-group { margin-bottom: 40px; }
 .faq-group:last-child { margin-bottom: 0; }
 .faq-group h2 { font-size: 22px; margin-bottom: 14px; }
+.faq-group h3 { font-size: 19px; margin-bottom: 12px; }
 .faq-item {
   background: var(--card);
   border: 1px solid var(--border);
