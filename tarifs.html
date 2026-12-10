@@ -140,7 +140,7 @@
 
       <div class="hero-ctas" style="justify-content: center; margin: 28px 0 18px;">
         <a class="btn btn-primary btn-lg" href="contact.html">Demander une démo</a>
-        <a class="btn btn-secondary btn-lg" href="#soumission">Préparer une soumission</a>
+        <a class="btn btn-secondary btn-lg" href="#soumission">Demander une soumission</a>
       </div>
 
       <p class="tax-note" style="text-align: center; max-width: var(--max-narrow); margin: 0 auto;"><b>Taxes en sus</b> : prix en dollars canadiens, avant TPS et TVQ (ou TVH selon la province), ajoutées à la facture. Abonnement à renouvellement automatique : voir l'<a href="terms.html#abonnement">article 3 des conditions</a>. Service réservé aux entreprises situées au Canada. MAA Gestion complète QuickBooks Online, offert séparément par Intuit.</p>
@@ -175,51 +175,78 @@
     <div class="container" style="max-width: var(--max-narrow);">
       <div class="section-head">
         <span class="eyebrow">Soumission</span>
-        <h2>Préparez votre demande</h2>
-        <p>Plus de 20 utilisateurs, plusieurs compagnies ou une démonstration à prévoir? Nous préparons un forfait adapté à votre entreprise. Cochez ce qui vous intéresse — le bouton ouvre un courriel déjà rempli dans votre logiciel de messagerie, que vous pouvez relire avant de l'envoyer. Pas certain des modules? Laissez-les vides, on en discutera ensemble.</p>
+        <h2>Demandez une démonstration ou une soumission</h2>
+        <p>Plus de 20 utilisateurs, plusieurs compagnies ou une démonstration à prévoir? Nous préparons un forfait adapté à votre entreprise. Remplissez ce court formulaire : nous vous écrivons d'ici un jour ouvrable. Pas certain des modules? Laissez le message vide, on en discutera ensemble.</p>
       </div>
 
-      <form class="quote-form" id="quote-form" novalidate>
-        <fieldset>
-          <legend>Modules souhaités</legend>
-          <div class="check-grid">
-            <label class="check"><input type="checkbox" name="module" value="Clients (revenus, comptabilité)"><span><b>Clients</b> revenus, comptabilité</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Véhicules (revenus, dépenses, transport, courses)"><span><b>Véhicules</b> revenus, dépenses, transport, courses</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Maintenance (véhicules, machines, équipements)"><span><b>Maintenance</b> véhicules, machines, équipements</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Inventaire"><span><b>Inventaire</b> produits, revenus, dépenses</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Achats (soumissions, bons d'achat, réception)"><span><b>Achats</b> soumissions, bons d'achat, réception</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Facturation (factures, notes de crédit)"><span><b>Facturation</b> factures PDF, TPS et TVQ</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Rentabilité (roulements de liquidité)"><span><b>Rentabilité</b> profit, roulements de liquidité</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Employés (feuille de temps)"><span><b>Employés</b> feuille de temps</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Fournisseurs (mandats)"><span><b>Fournisseurs</b> mandats</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Projets"><span><b>Projets</b> tâches, priorités</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Revenus et dépenses"><span><b>Revenus et dépenses</b> frais généraux</span></label>
-            <label class="check"><input type="checkbox" name="module" value="Itinéraire"><span><b>Itinéraire</b> distance, temps de trajet</span></label>
-          </div>
-        </fieldset>
-
-        <div class="field-row">
+      <!-- Formulaire de démo (W4, 2026-12-10, décision d'Alex : formulaire court,
+           sans infolettre). Envoyé par script.js à la fonction Supabase
+           « demande-demo », qui transmet la demande par courriel à notre équipe ;
+           rien n'est gardé dans une base de données. Caché tant que JavaScript
+           n'a pas démarré : sans JavaScript, le lien courriel ci-dessous suffit. -->
+      <form class="quote-form demo-form" id="demo-form" novalidate hidden>
+        <div class="field-row field-row-half">
           <div class="field">
-            <label for="q-company">Nom de l'entreprise</label>
-            <input type="text" id="q-company" autocomplete="organization">
+            <label for="d-nom">Nom</label>
+            <input type="text" id="d-nom" name="nom" autocomplete="name" required minlength="2" maxlength="80">
           </div>
           <div class="field">
-            <label for="q-users">Nombre d'utilisateurs</label>
-            <input type="number" id="q-users" min="1" step="1" value="1" inputmode="numeric">
+            <label for="d-entreprise">Entreprise</label>
+            <input type="text" id="d-entreprise" name="entreprise" autocomplete="organization" required minlength="2" maxlength="120">
           </div>
         </div>
-
+        <div class="field-row field-row-half">
+          <div class="field">
+            <label for="d-courriel">Courriel</label>
+            <input type="email" id="d-courriel" name="courriel" autocomplete="email" required maxlength="254" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="d-secteur">Votre secteur</label>
+            <select id="d-secteur" name="secteur" required>
+              <option value="">Choisissez…</option>
+              <option value="taxi">Taxi</option>
+              <option value="transport">Transport</option>
+              <option value="garage">Garage</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row field-row-half">
+          <div class="field">
+            <label for="d-telephone">Téléphone <span class="optional">(facultatif)</span></label>
+            <input type="tel" id="d-telephone" name="telephone" autocomplete="tel" maxlength="20" inputmode="tel" aria-describedby="d-telephone-aide">
+            <p class="field-hint" id="d-telephone-aide">Chiffres, espaces, + et tirets.</p>
+          </div>
+          <div class="field">
+            <label for="d-utilisateurs">Nombre d'utilisateurs prévu <span class="optional">(facultatif)</span></label>
+            <select id="d-utilisateurs" name="utilisateurs">
+              <option value="">Je ne sais pas encore</option>
+              <option value="1-3">1 à 3</option>
+              <option value="4-8">4 à 8</option>
+              <option value="plus-de-8">Plus de 8</option>
+            </select>
+          </div>
+        </div>
         <div class="field">
-          <label for="q-message">Précisions <span class="optional">(facultatif)</span></label>
-          <textarea id="q-message" rows="4" placeholder="Votre secteur d'activité, le nombre de véhicules, ce que vous utilisez aujourd'hui…"></textarea>
+          <label for="d-message">Message <span class="optional">(facultatif)</span></label>
+          <textarea id="d-message" name="message" rows="4" maxlength="1000" aria-describedby="d-message-aide"></textarea>
+          <p class="field-hint" id="d-message-aide">1 000 caractères au plus. Par exemple : les modules qui vous intéressent, ce que vous utilisez aujourd'hui.</p>
         </div>
+        <!-- Piège à robots : invisible pour les personnes, ignoré par les lecteurs d'écran. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="d-site-web">Site web (laisser vide)</label>
+          <input type="text" id="d-site-web" name="site_web" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form-error" id="demo-erreur" role="alert" hidden></p>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg">Préparer ma demande par courriel</button>
-          <p class="form-hint">Ou écrivez-nous directement : <a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></p>
-          <p class="form-hint">Vos renseignements servent uniquement à répondre à votre demande — voir notre <a href="privacy.html">politique de confidentialité</a>.</p>
+          <button type="submit" class="btn btn-primary btn-lg">Demander ma démonstration</button>
+          <p class="form-hint">En envoyant ce formulaire, vous nous demandez de vous joindre pour une démonstration de MAA Gestion. Groupe Gestion MAA utilise ces renseignements seulement pour vous répondre et planifier la démonstration. Ils sont transmis par notre fournisseur d'envoi de courriels (Resend) et reçus dans notre messagerie (Google), dont les serveurs peuvent être situés à l'extérieur du Québec. Nous les supprimons au plus tard 12 mois après notre dernier échange si vous ne devenez pas client. Vous pouvez demander à les consulter, les corriger ou les supprimer en écrivant à <a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a>. <a href="privacy.html#site-web">Politique de confidentialité</a></p>
         </div>
       </form>
+      <p class="form-success demo-merci" id="demo-merci" role="status" tabindex="-1" hidden>Merci. Nous vous écrivons d'ici un jour ouvrable.</p>
+      <p class="form-hint demo-secours">Le formulaire ne fonctionne pas? Écrivez-nous directement à <a href="mailto:alexandrepoupart@ggestionmaa.com?subject=Demande%20de%20d%C3%A9monstration%20-%20MAA%20Gestion">alexandrepoupart@ggestionmaa.com</a>.</p>
     </div>
   </section>
 </main>
