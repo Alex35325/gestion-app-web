@@ -155,7 +155,10 @@ function pulserConfirmation(el) {
 
     occupe(true);
     var arret = typeof AbortController === "function" ? new AbortController() : null;
-    var minuterie = arret ? setTimeout(function () { arret.abort(); }, 20000) : null;
+    // 35 s : plus long que le délai de la fonction (base, puis 20 s pour
+    // l'envoi du courriel). Sinon la page pourrait annoncer un échec alors
+    // que la demande est partie, et la personne l'enverrait en double.
+    var minuterie = arret ? setTimeout(function () { arret.abort(); }, 35000) : null;
     fetch(ADRESSE, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
