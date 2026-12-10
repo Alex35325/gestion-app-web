@@ -55,4 +55,29 @@
     <lastmod>2026-12-07</lastmod>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://www.ggestionmaa.com/privacy.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.ggestionmaa.com/terms.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.ggestionmaa.com/contrat-licence.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.ggestionmaa.com/suppression-compte.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.ggestionmaa.com/avis-employes.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>
