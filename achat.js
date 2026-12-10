@@ -19,12 +19,25 @@
 // utilisateurs et Flotte coûte autant ou plus que Pro (montants de config-vente).
 // 2026-11-28 : comparaison au total Pro pour le même nombre d'utilisateurs
 // (utilisateurs supplémentaires compris), donc aussi au-delà de 8.
+// 2026-12-10 : grille en trois colonnes (W1, décision du propriétaire) :
+// Essentiel, Essentiel + Flotte et Pro. La case « option Flotte » disparaît :
+// la colonne choisie donne le forfait et l'option (voir COLONNES). La requête
+// envoyée à creer-paiement est inchangée pour ces trois combinaisons.
 
 (function () {
   var COURRIEL_SOUTIEN = "mathieuh@ggestionmaa.com";
   var MESSAGE_GENERIQUE = "La page de paiement n'a pas pu être ouverte. Réessayez dans quelques minutes ou écrivez-nous à " + COURRIEL_SOUTIEN + ".";
   // Forfait proposé par la suggestion (clé de config-vente).
   var CIBLE_SUGGESTION = "pro";
+  // Colonnes de la grille (valeur du bouton radio name="plan") → forfait de
+  // config-vente envoyé à creer-paiement + option Flotte et entretien.
+  // L'option n'est jamais ajoutée à un forfait qui l'inclut (flotte_incluse).
+  var COLONNES = {
+    "essentiel": { forfait: "essentiel", flotte: false },
+    "essentiel-flotte": { forfait: "essentiel", flotte: true },
+    "pro": { forfait: "pro", flotte: false }
+  };
+  var CLES_COLONNES = ["essentiel", "essentiel-flotte", "pro"];
 
   var form = document.getElementById("achat-form");
   if (!form) return;
@@ -36,9 +49,6 @@
   var siegesPlus = document.getElementById("a-sieges-plus");
   var siegesAide = document.getElementById("a-sieges-aide");
   var siegesSurMesure = document.getElementById("a-sieges-sur-mesure");
-  var flotteInput = document.getElementById("a-flotte");
-  var flotteBloc = document.getElementById("a-flotte-bloc");
-  var flotteIncluse = document.getElementById("a-flotte-incluse");
   var recap = document.getElementById("a-recap");
   var total = document.getElementById("a-total");
   var suggestion = document.getElementById("a-suggestion");
@@ -142,9 +152,23 @@
   function cocher(inputs, valeur) {
     for (var i = 0; i < inputs.length; i++) inputs[i].checked = inputs[i].value === valeur;
   }
-  function planCourant() {
-    var p = valeurCochee(planInputs);
-    return config.forfaits[p] ? p : CLES_FORFAITS[0];
+  function colonneCourante() {
+    var c = valeurCochee(planInputs);
+    return COLONNES[c] ? c : CLES_COLONNES[0];
+  }
+  function planCourant() { return COLONNES[colonneCourante()].forfait; }
+  // Option Flotte achetée : seulement si la colonne la prévoit et que le
+  // forfait ne l'inclut pas déjà (Pro).
+  function avecFlotteColonne(c) {
+    return COLONNES[c].flotte && !config.forfaits[COLONNES[c].forfait].flotte_incluse;
+  }
+  function nomColonne(c) {
+    var f = config.forfaits[COLONNES[c].forfait];
+    return COLONNES[c].flotte && !f.flotte_incluse ? f.nom + " + Flotte" : f.nom;
+  }
+  // Prix d'une colonne pour l'intervalle (forfait + option s'il y a lieu).
+  function prixColonne(c, iv) {
+    return config.forfaits[COLONNES[c].forfait][iv] + (avecFlotteColonne(c) ? config.flotte[iv] : 0);
   }
   function intervalleCourant() {
     return valeurCochee(intervalInputs) === "annee" ? "annee" : "mois";
@@ -160,37 +184,51 @@
   }
 
   // Textes fixes tirés des réglages.
-  CLES_FORFAITS.forEach(function (cle) {
-    var f = config.forfaits[cle];
-    remplir('[data-nom="' + cle + '"]', f.nom);
-    remplir('[data-inclus="' + cle + '"]', String(f.sieges_inclus));
+  CLES_COLONNES.forEach(function (c) {
+    remplir('[data-nom="' + c + '"]', nomColonne(c));
+    remplir('[data-inclus="' + c + '"]', String(config.forfaits[COLONNES[c].forfait].sieges_inclus));
   });
   remplir("[data-sur-mesure]", String(config.sur_mesure_au_dela_de));
-  var economieMax = Math.max.apply(null, CLES_FORFAITS.map(function (c) { return moisGratuits(config.forfaits[c]); }));
+  remplir('[data-siege="mois"]', dollars(config.siege.mois));
+  remplir('[data-siege="annee"]', dollars(config.siege.annee));
+  function moisGratuitsColonne(c) {
+    return moisGratuits({ mois: prixColonne(c, "mois"), annee: prixColonne(c, "annee") });
+  }
+  var economieMax = Math.max.apply(null, CLES_COLONNES.map(moisGratuitsColonne));
   remplir("[data-economie-max]", economieMax > 0 ? texteMoisGratuits(economieMax) : "");
+  // « 10 mois payés pour 12 » : affiché seulement si toutes les colonnes ont
+  // la même économie annuelle.
+  var economieMin = Math.min.apply(null, CLES_COLONNES.map(moisGratuitsColonne));
+  remplir("[data-mois-payes]", String(12 - economieMax));
+  document.querySelectorAll("[data-mois-payes-bloc]").forEach(function (el) {
+    el.hidden = !(economieMax > 0 && economieMin === economieMax);
+  });
 
   // reecrire : ramener le champ dans les limites (changement de forfait,
   // champ quitté). Pendant la frappe, on ne touche pas au champ (taper « 12 »
   // passe par « 1 », sous le minimum) : le total utilise la valeur bornée.
   function mettreAJour(reecrire) {
+    var colonne = colonneCourante();
     var cle = planCourant();
     var f = config.forfaits[cle];
     var iv = intervalleCourant();
     var per = parPeriode(iv);
 
-    // Prix des cartes.
-    CLES_FORFAITS.forEach(function (c) {
-      var fc = config.forfaits[c];
-      remplir('[data-prix="' + c + '"]', dollars(fc[iv]));
+    // Prix des cartes (colonne Essentiel + Flotte = forfait + option).
+    CLES_COLONNES.forEach(function (c) {
+      remplir('[data-prix="' + c + '"]', dollars(prixColonne(c, iv)));
       var eco = document.querySelector('[data-economie="' + c + '"]');
-      var n = moisGratuits(fc);
+      var n = moisGratuitsColonne(c);
       if (eco) {
         eco.hidden = !(iv === "annee" && n > 0);
         eco.textContent = n > 0 ? texteMoisGratuits(n) : "";
       }
     });
+    CLES_FORFAITS.forEach(function (c) {
+      remplir('[data-prix-base="' + c + '"]', dollars(config.forfaits[c][iv]));
+    });
     remplir("[data-par]", per);
-    remplir("[data-prix-flotte]", dollars(config.flotte[iv]) + " " + per);
+    remplir("[data-prix-option-flotte]", dollars(config.flotte[iv]));
 
     // Utilisateurs : minimum = inclus du forfait, maximum = sieges_max.
     var min = f.sieges_inclus;
@@ -208,11 +246,8 @@
       + config.sieges_max + " en ligne.";
     siegesSurMesure.hidden = !(sieges > config.sur_mesure_au_dela_de);
 
-    // Option Flotte : seulement si le forfait ne l'inclut pas.
-    var flottePossible = !f.flotte_incluse;
-    flotteBloc.hidden = !flottePossible;
-    flotteIncluse.hidden = flottePossible;
-    var avecFlotte = flottePossible && flotteInput.checked;
+    // Option Flotte : selon la colonne choisie.
+    var avecFlotte = avecFlotteColonne(colonne);
 
     // Récapitulatif et total estimé.
     var lignes = [[f.nom + " (" + min + " utilisateurs inclus)", f[iv]]];
@@ -267,7 +302,7 @@
   }
 
   // Valeurs de départ.
-  var defPlan = config.forfaits[config.forfait_par_defaut] ? config.forfait_par_defaut : CLES_FORFAITS[0];
+  var defPlan = COLONNES[config.forfait_par_defaut] ? config.forfait_par_defaut : CLES_COLONNES[0];
   if (!valeurCochee(planInputs)) cocher(planInputs, defPlan);
   if (!valeurCochee(intervalInputs)) cocher(intervalInputs, config.intervalle_par_defaut === "annee" ? "annee" : "mois");
   mettreAJour(true);
@@ -277,7 +312,6 @@
   function rafraichir() { mettreAJour(true); }
   planInputs.forEach(function (i) { i.addEventListener("change", rafraichir); });
   intervalInputs.forEach(function (i) { i.addEventListener("change", rafraichir); });
-  flotteInput.addEventListener("change", rafraichir);
   siegesInput.addEventListener("input", function () {
     siegesTouches = true;
     siegesInput.removeAttribute("aria-invalid");
@@ -374,8 +408,9 @@
         plan: plan,
         interval: intervalleCourant(),
         seats: sieges,
-        // Option achetée seulement si le forfait ne l'inclut pas déjà (Pro).
-        flotte: !f.flotte_incluse && flotteInput.checked,
+        // Option achetée seulement avec la colonne Essentiel + Flotte (jamais
+        // si le forfait l'inclut déjà, comme Pro).
+        flotte: avecFlotteColonne(colonneCourante()),
         email: email
       })
     })

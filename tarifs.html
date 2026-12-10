@@ -53,14 +53,17 @@
        sieges_inclus       : utilisateurs compris dans le prix (= minimum
                              du sélecteur d'utilisateurs).
        flotte_incluse      : true si « Flotte et entretien » est compris
-                             (la case de l'option est alors masquée).
+                             (Pro). La colonne « Essentiel + Flotte » de la
+                             page = forfait essentiel + option flotte (son prix
+                             affiché est la somme des deux).
      siege                 : prix d'un utilisateur supplémentaire (mois / annee).
      flotte                : prix de l'option Flotte et entretien (mois / annee),
                              fixe peu importe le nombre de véhicules.
      sieges_max            : nombre maximal d'utilisateurs achetables en ligne.
      sur_mesure_au_dela_de : au-delà de ce nombre d'utilisateurs, la page
                              suggère le forfait sur mesure.
-     forfait_par_defaut    : forfait coché à l'ouverture de la page.
+     forfait_par_defaut    : colonne cochée à l'ouverture de la page :
+                             "essentiel", "essentiel-flotte" ou "pro".
      intervalle_par_defaut : "mois" (mensuel) ou "annee" (annuel).
      ===================================================================== -->
 <script type="application/json" id="config-vente">
@@ -111,16 +114,18 @@
   <section class="hero" style="padding-bottom: 12px;">
     <div class="container" style="text-align:center; max-width: var(--max-narrow);">
       <span class="eyebrow">Tarifs</span>
-      <h1 style="font-size: 38px;">Deux forfaits, tout compris</h1>
-      <p class="hero-lede" style="margin: 0 auto;">Choisissez Essentiel ou Pro, payez au mois ou à l'année et ajoutez des utilisateurs au besoin. Prix en dollars canadiens, taxes en sus.</p>
+      <h1 style="font-size: 38px;">Un prix clair, selon la taille de votre équipe</h1>
+      <p class="hero-lede" style="margin: 0 auto;">Choisissez Essentiel, Essentiel + Flotte ou Pro, payez au mois ou à l'année et ajoutez des utilisateurs au besoin. Prix en dollars canadiens, taxes en sus.</p>
     </div>
   </section>
 
-  <section style="padding-top: 24px;">
+  <section id="prix" style="padding-top: 24px;">
     <div class="container">
-      <!-- Grille 2026-11-28. Tous les montants et nombres d'utilisateurs
-           viennent du bloc « config-vente » du <head> (rempli par achat.js) :
-           ne pas les écrire ici. -->
+      <!-- Grille du 2026-11-28 (décision du propriétaire), affichée en trois
+           colonnes le 2026-12-09 (W1) : Essentiel, Essentiel + Flotte (forfait
+           essentiel avec l'option Flotte et entretien) et Pro (Flotte comprise).
+           Tous les montants et nombres d'utilisateurs viennent du bloc
+           « config-vente » du <head> (rempli par achat.js) : ne pas les écrire ici. -->
       <form class="offer" id="achat-form" novalidate aria-label="Abonnement à MAA Gestion">
 
         <fieldset class="offer-interval">
@@ -132,6 +137,8 @@
         </fieldset>
 
         <div class="offer-grid">
+          <!-- name="plan" : la valeur est la COLONNE choisie (achat.js la traduit
+               en forfait + option Flotte pour creer-paiement). -->
           <div class="offer-plans" role="radiogroup" aria-label="Forfait">
             <div class="plan-option">
               <label class="plan-option-head">
@@ -155,6 +162,26 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Saisie assistée par IA incluse</b></span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Connexion à QuickBooks Online</span></li>
               </ul>
+              <p class="plan-option-note">Véhicules, itinéraire et maintenance : choisissez Essentiel + Flotte ou Pro.</p>
+            </div>
+
+            <div class="plan-option">
+              <label class="plan-option-head">
+                <span class="plan-option-name">
+                  <input type="radio" name="plan" value="essentiel-flotte" id="a-plan-essentiel-flotte">
+                  <span class="plan-option-title" data-nom="essentiel-flotte"></span>
+                </span>
+                <span class="plan-option-price"><span class="amount" data-prix="essentiel-flotte"></span> <span class="per" data-par></span></span>
+                <span class="plan-option-save" data-economie="essentiel-flotte" hidden></span>
+                <span class="plan-option-seats"><b data-inclus="essentiel-flotte"></b> utilisateurs inclus</span>
+              </label>
+              <p class="plan-option-lede">Pour les entreprises qui ont des véhicules : taxi, transport, garage.</p>
+              <p class="plan-option-plus">Tout ce qu'offre Essentiel, plus :</p>
+              <ul class="checklist">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Flotte et entretien</b> : véhicules, itinéraire et maintenance</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Google Maps</b> : itinéraires et suggestions d'adresse</span></li>
+              </ul>
+              <p class="plan-option-note"><span data-prix-base="essentiel"></span> (Essentiel) + <span data-prix-option-flotte></span> (option Flotte et entretien). Prix fixe, peu importe le nombre de véhicules.</p>
             </div>
 
             <div class="plan-option is-featured">
@@ -178,7 +205,21 @@
             </div>
           </div>
 
-          <!-- Panneau de commande : options, total estimé, courriel, paiement. -->
+          <div class="offer-notes">
+            <div class="badge-list" style="justify-content: center; margin-top: 0;">
+              <span>Utilisateur supplémentaire : <b data-siege="mois"></b> par mois (<b data-siege="annee"></b> par année), sur tous les forfaits</span>
+              <span data-mois-payes-bloc>Prix annuel : <b data-mois-payes></b> mois payés pour 12</span>
+              <span>Saisie assistée par IA incluse dans tous les forfaits</span>
+            </div>
+
+            <!-- Garantie (W2, 2026-12-09) : formulation fidèle à l'article 5 de terms.html. -->
+            <aside class="note-card" style="max-width: var(--max-narrow); margin: 20px auto 0; text-align: center;">
+              <h3 style="font-size: 22px;">Remboursé dans les 14 jours</h3>
+              <p>Lors d'un premier abonnement, annulez dans les 14 jours suivant son début et nous vous remboursons au complet. <a href="terms.html#remboursement">Voir les conditions</a>.</p>
+            </aside>
+          </div>
+
+          <!-- Panneau de commande : utilisateurs, total estimé, courriel, paiement. -->
           <div class="checkout" role="group" aria-labelledby="checkout-titre">
             <h2 id="checkout-titre">Votre abonnement</h2>
 
@@ -194,12 +235,6 @@
                   <p class="field-hint" id="a-sieges-aide"></p>
                   <p class="field-hint sur-mesure-hint" id="a-sieges-sur-mesure" hidden>Plus de <span data-sur-mesure></span> utilisateurs? Un <a href="#soumission">forfait sur mesure</a> peut mieux vous convenir.</p>
                 </div>
-
-                <label class="check" id="a-flotte-bloc">
-                  <input type="checkbox" id="a-flotte" name="flotte">
-                  <span><b>Option Flotte et entretien — <span data-prix-flotte></span></b>Véhicules, itinéraire et maintenance, avec Google Maps (itinéraires et suggestions d'adresse). Prix fixe, peu importe le nombre de véhicules.</span>
-                </label>
-                <p class="checkout-included" id="a-flotte-incluse" hidden>Flotte et entretien (véhicules, itinéraire, maintenance) et Google Maps : <b>inclus dans Pro</b>.</p>
               </div>
 
               <div class="checkout-pay">
@@ -207,19 +242,24 @@
                   <ul class="recap" id="a-recap"></ul>
                   <p class="recap-total">
                     <span>Total estimé avant taxes</span>
-                    <output id="a-total" for="a-sieges a-flotte" aria-live="polite"></output>
+                    <output id="a-total" for="a-sieges" aria-live="polite"></output>
                   </p>
                   <!-- Suggestion (2026-11-28, revue F7) : affichée par achat.js quand
-                       Essentiel + utilisateurs + Flotte coûte autant ou plus que Pro
-                       pour le même nombre d'utilisateurs (utilisateurs supplémentaires
-                       de Pro compris, jusqu'au maximum). Montants tirés de config-vente. -->
+                       la colonne choisie (avec ses utilisateurs supplémentaires) coûte
+                       autant ou plus que Pro pour le même nombre d'utilisateurs
+                       (utilisateurs supplémentaires de Pro compris, jusqu'au maximum).
+                       Montants tirés de config-vente. -->
                   <div class="upsell" id="a-suggestion" role="status" hidden>
                     <p><b id="a-suggestion-titre"></b> <span id="a-suggestion-detail"></span></p>
                     <button type="button" class="btn btn-secondary btn-sm" id="a-suggestion-bouton">Passer à Pro</button>
                   </div>
                   <p class="tax-note"><b>Taxes en sus</b> : TPS et TVQ (ou TVH selon la province), calculées à l'étape du paiement.</p>
                 </div>
+              </div>
+            </div>
 
+            <div class="checkout-cols">
+              <div class="checkout-options">
                 <div class="field">
                   <label for="a-email">Courriel du titulaire de la licence</label>
                   <input type="email" id="a-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="a-email-aide">
@@ -230,7 +270,9 @@
                   <input type="checkbox" id="a-consent" name="consent" required>
                   <span>J'accepte, au nom de mon entreprise, les <a href="terms.html" target="_blank" rel="noopener">conditions d'utilisation</a> et le <a href="contrat-licence.html" target="_blank" rel="noopener">contrat de licence</a>.</span>
                 </label>
+              </div>
 
+              <div class="checkout-pay">
                 <p class="form-error" id="achat-erreur" role="alert" hidden></p>
 
                 <div class="form-actions">
@@ -248,11 +290,13 @@
             </noscript>
           </div>
 
-          <!-- Forfait sur mesure : l'ancre #soumission est utilisée par index.html et telecharger.html. -->
+          <!-- Forfait sur mesure : l'ancre #soumission est utilisée par index.html, telecharger.html et faq.html. -->
           <aside class="factor plan-custom" id="soumission" aria-labelledby="sur-mesure-titre">
             <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-            <h2 id="sur-mesure-titre">Sur mesure</h2>
-            <p>Plus de <span data-sur-mesure></span> utilisateurs ou plusieurs compagnies? Nous préparons un forfait adapté à votre entreprise, avec une courte démonstration si vous le souhaitez.</p>
+            <div class="plan-custom-text">
+              <h2 id="sur-mesure-titre">Sur mesure</h2>
+              <p>Plus de <span data-sur-mesure></span> utilisateurs ou plusieurs compagnies? Nous préparons un forfait adapté à votre entreprise, avec une courte démonstration si vous le souhaitez.</p>
+            </div>
             <div class="plan-custom-actions">
               <a class="btn btn-secondary btn-block" href="contact.html">Contactez-nous</a>
             </div>

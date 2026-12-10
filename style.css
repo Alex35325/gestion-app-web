@@ -1093,10 +1093,11 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 }
 .next-steps b { color: var(--accent-dark); }
 
-/* Page Tarifs (grille Essentiel / Pro, 2026-11-28) : bascule Mensuel /
-   Annuel, deux forfaits à cocher + Sur mesure sur une rangée, panneau de
-   commande pleine largeur dessous. Mobile d'abord : une colonne, ordre du
-   DOM (forfaits → commande → Sur mesure). */
+/* Page Tarifs (grille du 2026-11-28, trois colonnes depuis le 2026-12-09) :
+   bascule Mensuel / Annuel, trois colonnes à cocher (Essentiel, Essentiel +
+   Flotte, Pro) sur une rangée, remboursement en vue, panneau de commande
+   pleine largeur dessous, puis Sur mesure. Mobile d'abord : une colonne,
+   ordre du DOM. */
 .offer { display: flex; flex-direction: column; gap: 22px; }
 .offer-interval { border: 0; padding: 0; margin: 0 auto; min-width: 0; text-align: center; }
 .offer-interval legend {
@@ -1182,6 +1183,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .plan-option-plus { font-size: 14px; font-weight: 700; color: var(--accent-dark); margin: 0 0 12px; }
 .plan-option .checklist li { font-size: 14px; margin-bottom: 9px; }
 .plan-option .checklist li:last-child { margin-bottom: 0; }
+.plan-option-note { font-size: 13.5px; color: var(--text-soft); margin: 14px 0 0; }
 .plan-badge {
   position: absolute;
   top: -13px;
@@ -1210,14 +1212,6 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .checkout-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .checkout-cols > * { min-width: 0; }
 .checkout-options { display: flex; flex-direction: column; gap: 16px; }
-.checkout-included {
-  font-size: 14px;
-  color: var(--accent-dark);
-  background: var(--accent-soft);
-  border-radius: var(--radius-sm);
-  padding: 11px 13px;
-  margin: 0;
-}
 .checkout-pay { display: flex; flex-direction: column; gap: 16px; }
 .checkout .form-actions { align-items: stretch; }
 /* Aides de la commande en texte doux (et non effacé) : 4,5:1 sur la carte. */
@@ -1321,24 +1315,25 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 }
 .refund-note a { color: var(--accent-dark); }
 
-.plan-custom { display: flex; flex-direction: column; scroll-margin-top: 96px; }
-.plan-custom h2 { font-size: 22px; margin: 14px 0 8px; }
-.plan-custom > p { margin-bottom: 18px; }
-.plan-custom-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.plan-custom { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 96px; }
+.plan-custom .pillar-icon { margin: 0; }
+.plan-custom h2 { font-size: 22px; margin: 0 0 8px; }
+.plan-custom-actions { display: flex; flex-direction: column; gap: 10px; }
 
 @media (min-width: 640px) {
-  .offer-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .checkout { padding: 28px; }
 }
 @media (min-width: 860px) {
   .checkout-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+  /* Sur mesure en bandeau : icône, texte, bouton. */
+  .plan-custom { flex-direction: row; align-items: center; gap: 22px; }
+  .plan-custom .pillar-icon { flex-shrink: 0; }
+  .plan-custom-text { flex: 1 1 auto; min-width: 0; }
+  .plan-custom-actions { flex: 0 0 220px; }
 }
-@media (min-width: 1000px) {
-  /* Essentiel, Pro et Sur mesure sur une rangée; commande dessous. */
-  .offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .offer-plans { grid-column: 1 / span 2; grid-row: 1; }
-  .plan-custom { grid-column: 3; grid-row: 1; }
-  .checkout { grid-column: 1 / -1; grid-row: 2; }
+@media (min-width: 940px) {
+  /* Essentiel, Essentiel + Flotte et Pro sur une rangée. */
+  .offer-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .field input[aria-invalid="true"] { border-color: var(--brick); }
 .check:has(input[aria-invalid="true"]) { border-color: var(--brick); }
