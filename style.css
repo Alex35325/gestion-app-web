@@ -905,9 +905,12 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .check:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 .field-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
-@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+/* Formulaire de démo : deux champs de même largeur par rangée. */
+.field-row.field-row-half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.field-row > * { min-width: 0; }
+@media (max-width: 560px) { .field-row, .field-row.field-row-half { grid-template-columns: 1fr; } }
 
-.field input, .field textarea {
+.field input, .field textarea, .field select {
   width: 100%;
   font-family: inherit;
   font-size: 15px;
@@ -919,7 +922,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .field textarea { resize: vertical; min-height: 96px; }
-.field input:focus, .field textarea:focus {
+.field input:focus, .field textarea:focus, .field select:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.15);
@@ -927,6 +930,17 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 
 .form-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .form-hint { font-size: 13px; color: var(--text-faint); margin: 0; }
+
+/* Formulaire de démo (contact.html, tarifs.html#soumission) */
+.field [aria-invalid="true"] { border-color: var(--brick); }
+.demo-form .form-hint a, .demo-secours a { overflow-wrap: anywhere; }
+.demo-secours { margin-top: 14px; text-align: center; }
+.form-success.demo-merci { font-size: 16px; padding: 18px 20px; }
+.form-success.demo-merci:focus { outline: none; }
+/* Piège à robots : hors de l'écran (pas display:none, que certains robots repèrent). */
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.demo-form { position: relative; }
+.demo-form button[aria-busy="true"] { opacity: 0.75; cursor: progress; }
 @media (max-width: 480px) { .quote-form { padding: 20px; } }
 
 .btn:focus-visible, .nav-link:focus-visible, .nav-toggle:focus-visible {
@@ -1429,6 +1443,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .status-card > [id^="etat-"],
 .status-card > form,
 .form-error,
+.demo-merci,
 .auth-notice:not(:empty),
 .version.is-updated {
   animation: state-in var(--dur-state) var(--ease-out);

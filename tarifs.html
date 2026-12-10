@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés, d'où ces balises meta.
      frame-ancestors (anti-clickjacking) est ignoré dans une meta CSP : il faudrait un en-tête HTTP (hébergeur/CDN). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tarifs — MAA Gestion</title>
 <meta name="description" content="Abonnement MAA Gestion : forfaits Essentiel et Pro, facturation mensuelle ou annuelle, utilisateurs supplémentaires et option Flotte et entretien. Prix avant taxes. Forfait sur mesure sur demande.">
@@ -287,15 +287,15 @@
             </noscript>
           </div>
 
-          <!-- Forfait sur mesure : l'ancre #soumission est utilisée par index.html, telecharger.html et faq.html. -->
-          <aside class="factor plan-custom" id="soumission" aria-labelledby="sur-mesure-titre">
+          <!-- Forfait sur mesure : renvoie au formulaire de démo et de soumission (#soumission, plus bas). -->
+          <aside class="factor plan-custom" id="sur-mesure" aria-labelledby="sur-mesure-titre">
             <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
             <div class="plan-custom-text">
               <h2 id="sur-mesure-titre">Sur mesure</h2>
               <p>Plus de <span data-sur-mesure></span> utilisateurs ou plusieurs compagnies? Nous préparons un forfait adapté à votre entreprise, avec une courte démonstration si vous le souhaitez.</p>
             </div>
             <div class="plan-custom-actions">
-              <a class="btn btn-secondary btn-block" href="contact.html">Contactez-nous</a>
+              <a class="btn btn-secondary btn-block" href="#soumission">Demander une soumission</a>
             </div>
           </aside>
         </div>
@@ -338,6 +338,85 @@
           <p>La saisie assistée par IA est comprise dans les deux forfaits. Google Maps (itinéraires et suggestions d'adresse) vient avec Pro ou avec l'option Flotte et entretien. Chaque fonction a un nombre d'utilisations par mois indiqué dans les paramètres; le logiciel fonctionne aussi entièrement sans elles.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="soumission">
+    <div class="container" style="max-width: var(--max-narrow);">
+      <div class="section-head">
+        <span class="eyebrow">Soumission</span>
+        <h2>Demandez une démonstration ou une soumission</h2>
+        <p>Plus de 20 utilisateurs, plusieurs compagnies ou une démonstration à prévoir? Nous préparons un forfait adapté à votre entreprise. Remplissez ce court formulaire : nous vous écrivons d'ici un jour ouvrable. Pas certain des modules? Laissez le message vide, on en discutera ensemble.</p>
+      </div>
+
+      <!-- Formulaire de démo (W4, 2026-12-10, décision d'Alex : formulaire court,
+           sans infolettre). Envoyé par script.js à la fonction Supabase
+           « demande-demo », qui transmet la demande par courriel à notre équipe ;
+           rien n'est gardé dans une base de données. Caché tant que JavaScript
+           n'a pas démarré : sans JavaScript, le lien courriel ci-dessous suffit. -->
+      <form class="quote-form demo-form" id="demo-form" novalidate hidden>
+        <div class="field-row field-row-half">
+          <div class="field">
+            <label for="d-nom">Nom</label>
+            <input type="text" id="d-nom" name="nom" autocomplete="name" required minlength="2" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="d-entreprise">Entreprise</label>
+            <input type="text" id="d-entreprise" name="entreprise" autocomplete="organization" required minlength="2" maxlength="120">
+          </div>
+        </div>
+        <div class="field-row field-row-half">
+          <div class="field">
+            <label for="d-courriel">Courriel</label>
+            <input type="email" id="d-courriel" name="courriel" autocomplete="email" required maxlength="254" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="d-secteur">Votre secteur</label>
+            <select id="d-secteur" name="secteur" required>
+              <option value="">Choisissez…</option>
+              <option value="taxi">Taxi</option>
+              <option value="transport">Transport</option>
+              <option value="garage">Garage</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row field-row-half">
+          <div class="field">
+            <label for="d-telephone">Téléphone <span class="optional">(facultatif)</span></label>
+            <input type="tel" id="d-telephone" name="telephone" autocomplete="tel" maxlength="20" inputmode="tel" aria-describedby="d-telephone-aide">
+            <p class="field-hint" id="d-telephone-aide">Chiffres, espaces, + et tirets.</p>
+          </div>
+          <div class="field">
+            <label for="d-utilisateurs">Nombre d'utilisateurs prévu <span class="optional">(facultatif)</span></label>
+            <select id="d-utilisateurs" name="utilisateurs">
+              <option value="">Je ne sais pas encore</option>
+              <option value="1-3">1 à 3</option>
+              <option value="4-8">4 à 8</option>
+              <option value="plus-de-8">Plus de 8</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="d-message">Message <span class="optional">(facultatif)</span></label>
+          <textarea id="d-message" name="message" rows="4" maxlength="1000" aria-describedby="d-message-aide"></textarea>
+          <p class="field-hint" id="d-message-aide">1 000 caractères au plus. Par exemple : les modules qui vous intéressent, ce que vous utilisez aujourd'hui.</p>
+        </div>
+        <!-- Piège à robots : invisible pour les personnes, ignoré par les lecteurs d'écran. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="d-site-web">Site web (laisser vide)</label>
+          <input type="text" id="d-site-web" name="site_web" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form-error" id="demo-erreur" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg">Demander ma démonstration</button>
+          <p class="form-hint">En envoyant ce formulaire, vous nous demandez de vous joindre pour une démonstration de MAA Gestion. Groupe Gestion MAA utilise ces renseignements seulement pour vous répondre et planifier la démonstration. Ils sont transmis par notre fournisseur d'envoi de courriels (Resend) et reçus dans notre messagerie (Google), dont les serveurs peuvent être situés à l'extérieur du Québec. Nous les supprimons au plus tard 12 mois après notre dernier échange si vous ne devenez pas client. Vous pouvez demander à les consulter, les corriger ou les supprimer en écrivant à <a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a>. <a href="privacy.html#site-web">Politique de confidentialité</a></p>
+        </div>
+      </form>
+      <p class="form-success demo-merci" id="demo-merci" role="status" tabindex="-1" hidden>Merci. Nous vous écrivons d'ici un jour ouvrable.</p>
+      <p class="form-hint demo-secours">Le formulaire ne fonctionne pas? Écrivez-nous directement à <a href="mailto:alexandrepoupart@ggestionmaa.com?subject=Demande%20de%20d%C3%A9monstration%20-%20MAA%20Gestion">alexandrepoupart@ggestionmaa.com</a>.</p>
     </div>
   </section>
 </main>
