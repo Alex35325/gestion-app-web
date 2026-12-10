@@ -51,43 +51,145 @@ function pulserConfirmation(el) {
   });
 })();
 
-// Page Tarifs : le site est statique (GitHub Pages, aucun serveur pour
-// recevoir un formulaire), donc la "soumission" ouvre un courriel déjà
-// rempli dans la messagerie du visiteur plutôt que d'envoyer quoi que ce
-// soit elle-même.
+// Formulaire de demande de démonstration (contact.html et
+// tarifs.html#soumission ; W4, 2026-12-10). Envoyé à la fonction Supabase
+// « demande-demo », qui transmet la demande par courriel à notre équipe.
+// Aucune clé dans cette page : la fonction n'en demande pas et n'accepte
+// que les appels venant du site. Les mêmes règles sont revérifiées par la
+// fonction ; celles d'ici ne servent qu'à répondre tout de suite.
+// Sans JavaScript, le formulaire reste caché et le lien courriel de
+// secours (sous le formulaire) suffit.
 (function () {
-  var form = document.getElementById("quote-form");
+  var form = document.getElementById("demo-form");
   if (!form) return;
+  var ADRESSE = "https://fquwpdzceuqlxvewacxz.supabase.co/functions/v1/demande-demo";
+  var COURRIEL = "alexandrepoupart@ggestionmaa.com";
+  var erreur = document.getElementById("demo-erreur");
+  var merci = document.getElementById("demo-merci");
+  var bouton = form.querySelector('button[type="submit"]');
+  var texteBouton = bouton.textContent;
+  var champs = {
+    nom: document.getElementById("d-nom"),
+    entreprise: document.getElementById("d-entreprise"),
+    courriel: document.getElementById("d-courriel"),
+    secteur: document.getElementById("d-secteur"),
+    telephone: document.getElementById("d-telephone"),
+    utilisateurs: document.getElementById("d-utilisateurs"),
+    message: document.getElementById("d-message")
+  };
+  var MESSAGES = {
+    nom: "Entrez votre nom (2 à 80 caractères).",
+    entreprise: "Entrez le nom de votre entreprise (2 à 120 caractères).",
+    courriel: "Entrez une adresse courriel valide.",
+    secteur: "Choisissez votre secteur dans la liste.",
+    telephone: "Le téléphone ne peut contenir que des chiffres, des espaces, le signe + et des tirets (20 caractères au plus).",
+    message: "Le message ne doit pas dépasser 1 000 caractères."
+  };
+
+  form.hidden = false;
+
+  function longueur(v) { return Array.from(v).length; }
+
+  // Premier champ fautif (nom de clé) ou null. Mêmes règles que la fonction.
+  function verifier() {
+    var nom = champs.nom.value.trim().replace(/\s+/g, " ");
+    if (longueur(nom) < 2 || longueur(nom) > 80) return "nom";
+    var ent = champs.entreprise.value.trim().replace(/\s+/g, " ");
+    if (longueur(ent) < 2 || longueur(ent) > 120) return "entreprise";
+    var c = champs.courriel.value.trim();
+    if (!c || c.length > 254 || !/^[^\s@<>",;()\[\]\\]+@[^\s@<>",;()\[\]\\]+\.[^\s@<>",;()\[\]\\]{2,}$/.test(c)) return "courriel";
+    if (!champs.secteur.value) return "secteur";
+    var t = champs.telephone.value.replace(/[().]/g, "").replace(/\s+/g, " ").trim();
+    if (t && (t.length > 20 || !/^[0-9 +-]+$/.test(t) || (t.match(/[0-9]/g) || []).length < 7)) return "telephone";
+    if (longueur(champs.message.value.trim()) > 1000) return "message";
+    return null;
+  }
+
+  function effacerErreur() {
+    erreur.hidden = true;
+    erreur.textContent = "";
+    Object.keys(champs).forEach(function (k) { champs[k].removeAttribute("aria-invalid"); });
+  }
+
+  // Message d'erreur ; avecCourriel : ajoute le lien courriel de secours.
+  function montrerErreur(texte, champ, avecCourriel) {
+    erreur.textContent = texte + (avecCourriel ? " " : "");
+    if (avecCourriel) {
+      var lien = document.createElement("a");
+      lien.href = "mailto:" + COURRIEL + "?subject=" + encodeURIComponent("Demande de démonstration - MAA Gestion");
+      lien.textContent = COURRIEL;
+      erreur.appendChild(document.createTextNode("Courriel : "));
+      erreur.appendChild(lien);
+    }
+    erreur.hidden = false;
+    if (champ && champs[champ]) {
+      champs[champ].setAttribute("aria-invalid", "true");
+      champs[champ].setAttribute("aria-describedby",
+        ((champs[champ].getAttribute("aria-describedby") || "").replace(/\s*demo-erreur/g, "") + " demo-erreur").trim());
+      champs[champ].focus();
+    }
+  }
+
+  function occupe(oui) {
+    bouton.disabled = oui;
+    bouton.setAttribute("aria-busy", oui ? "true" : "false");
+    bouton.textContent = oui ? "Envoi en cours…" : texteBouton;
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var modules = Array.prototype.map.call(
-      form.querySelectorAll('input[name="module"]:checked'),
-      function (cb) { return "- " + cb.value; }
-    );
-    var company = document.getElementById("q-company").value.trim();
-    var users = parseInt(document.getElementById("q-users").value, 10);
-    var message = document.getElementById("q-message").value.trim().replace(/\r?\n/g, "\r\n");
+    effacerErreur();
+    var fautif = verifier();
+    if (fautif) { montrerErreur(MESSAGES[fautif], fautif, false); return; }
 
-    var lines = [
-      "Bonjour,",
-      "",
-      "J'aimerais recevoir une soumission pour MAA Gestion.",
-      "",
-      "Entreprise : " + (company || "(à préciser)"),
-      "Nombre d'utilisateurs : " + (users > 0 ? users : "(à préciser)"),
-      "",
-      "Modules souhaités :"
-    ];
-    lines = lines.concat(modules.length ? modules : ["- À déterminer ensemble"]);
-    if (message) lines.push("", "Précisions :", message);
-    lines.push("", "Merci!");
+    var corps = {
+      nom: champs.nom.value.trim(),
+      entreprise: champs.entreprise.value.trim(),
+      courriel: champs.courriel.value.trim(),
+      secteur: champs.secteur.value,
+      telephone: champs.telephone.value.trim(),
+      utilisateurs: champs.utilisateurs.value,
+      message: champs.message.value.trim(),
+      site_web: form.elements.site_web ? form.elements.site_web.value : ""
+    };
 
-    pulserConfirmation(form.querySelector('button[type="submit"]'));
-
-    var subject = "Demande de soumission - MAA Gestion" + (company ? " (" + company + ")" : "");
-    window.location.href = "mailto:alexandrepoupart@ggestionmaa.com"
-      + "?subject=" + encodeURIComponent(subject)
-      + "&body=" + encodeURIComponent(lines.join("\r\n"));
+    occupe(true);
+    var arret = typeof AbortController === "function" ? new AbortController() : null;
+    var minuterie = arret ? setTimeout(function () { arret.abort(); }, 20000) : null;
+    fetch(ADRESSE, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corps),
+      credentials: "omit",
+      referrerPolicy: "strict-origin-when-cross-origin",
+      signal: arret ? arret.signal : undefined
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (json) { return { res: res, json: json }; });
+      })
+      .then(function (r) {
+        if (minuterie) clearTimeout(minuterie);
+        if (r.res.ok && r.json && r.json.ok) {
+          form.hidden = true;
+          merci.hidden = false;
+          merci.focus();
+          pulserConfirmation(merci);
+          return;
+        }
+        occupe(false);
+        var j = r.json || {};
+        var champ = typeof j.champ === "string" && champs[j.champ] ? j.champ : null;
+        var texte = typeof j.message === "string" && j.message
+          ? j.message
+          : "La demande n'a pas pu être envoyée. Réessayez dans quelques minutes ou écrivez-nous directement.";
+        // Erreur de saisie : on montre le champ. Autre erreur : le courriel de secours.
+        montrerErreur(texte, champ, !champ);
+      })
+      .catch(function () {
+        if (minuterie) clearTimeout(minuterie);
+        occupe(false);
+        montrerErreur("La demande n'a pas pu être envoyée (connexion impossible). Réessayez dans quelques minutes ou écrivez-nous directement.", null, true);
+      });
   });
 })();
 
