@@ -2,14 +2,29 @@
 <html lang="fr-CA">
 <head>
 <meta charset="UTF-8">
+<!-- Le lien d'invitation porte des jetons de connexion dans l'adresse : jamais de Referer. -->
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés, d'où ces balises meta.
      frame-ancestors (anti-clickjacking) est ignoré dans une meta CSP : il faudrait un en-tête HTTP (hébergeur/CDN). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <title>Bienvenue — MAA Gestion</title>
 <meta name="description" content="Choisissez le mot de passe de votre compte MAA Gestion.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAA Gestion">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Bienvenue — MAA Gestion">
+<meta property="og:description" content="Choisissez le mot de passe de votre compte MAA Gestion.">
+<meta property="og:url" content="https://www.ggestionmaa.com/bienvenue.html">
+<meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de MAA Gestion avec la phrase « Votre entreprise, dans un seul logiciel. »">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bienvenue — MAA Gestion">
+<meta name="twitter:description" content="Choisissez le mot de passe de votre compte MAA Gestion.">
+<meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -87,8 +102,8 @@
           <h2 style="margin-top: 22px;">Prochaines étapes</h2>
           <ol class="next-steps">
             <li><b>Téléchargez le logiciel</b> pour Windows depuis la page <a href="telecharger.html">Téléchargement</a> et installez-le.</li>
+            <li><b>Ouvrez le logiciel et entrez votre clé de licence</b>, une seule fois (elle figure aussi dans votre courriel d'invitation).</li>
             <li><b>Connectez-vous</b> avec <span id="fini-courriel">votre courriel</span> et le mot de passe que vous venez de choisir.</li>
-            <li><b>Entrez votre clé de licence</b> si le logiciel la demande (elle figure aussi dans votre courriel d'invitation).</li>
           </ol>
           <p class="form-hint">Vous pouvez fermer cette page.</p>
         </div>
@@ -103,7 +118,7 @@
             <li>À l'écran de connexion, cliquez sur <b>« Mot de passe oublié »</b> et entrez le courriel utilisé lors de l'achat.</li>
             <li>Entrez le code reçu par courriel, puis choisissez votre mot de passe.</li>
           </ol>
-          <p class="form-hint">Toujours bloqué? Écrivez-nous à <a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a>.</p>
+          <p class="form-hint">Toujours bloqué? Écrivez-nous à <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a>.</p>
         </div>
 
         <noscript>
@@ -128,7 +143,7 @@
         </svg>
         <span class="brand-word"><b>MAA</b><span> Gestion</span></span>
       </a>
-      <p>Logiciel de gestion tout-en-un pour la PME : clients, véhicules, employés, inventaire, comptabilité et projets, avec saisie assistée par intelligence artificielle.</p>
+      <p>Logiciel de gestion tout-en-un pour la PME : clients, véhicules, employés, inventaire, facturation et projets, avec saisie assistée par intelligence artificielle.</p>
     </div>
     <div class="footer-col">
       <h4>Produit</h4>

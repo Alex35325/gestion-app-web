@@ -2,14 +2,32 @@
 <html lang="fr-CA">
 <head>
 <meta charset="UTF-8">
+<!-- L'adresse de cette page contient session_id, qui suffit pour obtenir la clé de licence pendant
+     une heure : elle ne doit jamais partir en Referer (voir STRIPE.md § 7). GitHub Pages ne permet pas
+     l'en-tête Referrer-Policy, d'où cette balise, placée avant toute ressource. Aucun script, image ni
+     police tiers sur cette page. -->
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés, d'où ces balises meta.
      frame-ancestors (anti-clickjacking) est ignoré dans une meta CSP : il faudrait un en-tête HTTP (hébergeur/CDN). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <title>Merci — MAA Gestion</title>
 <meta name="description" content="Confirmation de votre achat MAA Gestion et clé de licence.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAA Gestion">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Merci — MAA Gestion">
+<meta property="og:description" content="Confirmation de votre achat MAA Gestion et clé de licence.">
+<meta property="og:url" content="https://www.ggestionmaa.com/merci.html">
+<meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de MAA Gestion avec la phrase « Votre entreprise, dans un seul logiciel. »">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Merci — MAA Gestion">
+<meta name="twitter:description" content="Confirmation de votre achat MAA Gestion et clé de licence.">
+<meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -45,60 +63,59 @@
   <section class="hero" style="padding-bottom: 64px;">
     <div class="container" style="max-width: var(--max-narrow);">
       <span class="eyebrow">Merci</span>
-      <h1 style="font-size: 36px;">Merci pour votre achat!</h1>
-      <p class="hero-lede" style="max-width: none;">Votre abonnement à MAA Gestion est en cours d'activation.</p>
+      <h1 style="font-size: 36px;" id="merci-titre">Merci pour votre achat!</h1>
+      <p class="hero-lede" style="max-width: none;" id="merci-lede">Votre abonnement à MAA Gestion est en cours d'activation.</p>
 
       <div class="status-card">
         <!-- 1. Attente : le webhook Stripe crée la licence en quelques secondes. -->
         <div id="etat-attente">
           <div class="spinner" aria-hidden="true"></div>
           <h2>Préparation de votre licence…</h2>
-          <p role="status">Le paiement est confirmé par Stripe et votre clé de licence est en cours de création. Cela prend habituellement quelques secondes : gardez cette page ouverte.</p>
+          <p role="status">Votre paiement est en cours de confirmation et votre clé de licence est en cours de création. Cela prend habituellement quelques secondes : gardez cette page ouverte.</p>
         </div>
 
         <!-- 2. Clé prête. -->
         <div id="etat-pret" hidden>
-          <h2>Votre clé de licence</h2>
-          <p>Conservez-la précieusement : vous en aurez besoin pour activer le logiciel.</p>
+          <h2 tabindex="-1" id="pret-titre">Votre clé de licence</h2>
+          <p>Copiez-la maintenant : pour votre sécurité, cette page cesse de l'afficher une heure après l'achat. Elle figure aussi dans le courriel d'invitation envoyé aux nouveaux clients.</p>
           <div class="license-box">
             <code id="cle-licence"></code>
-            <button type="button" class="btn btn-secondary btn-sm" id="copier-cle" data-copy-target="cle-licence" data-copy-status="copie-statut">Copier</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="copier-cle" data-copy-target="cle-licence" data-copy-status="copie-statut" aria-label="Copier la clé de licence">Copier</button>
           </div>
           <p class="form-hint" id="copie-statut" role="status" aria-live="polite">&nbsp;</p>
-          <p id="courriel-achat" hidden>Licence au nom de : <b id="courriel-valeur"></b></p>
+          <p id="courriel-achat" hidden>Licence au nom de : <b class="js-courriel"></b></p>
         </div>
 
-        <!-- 3. Délai dépassé ou erreur. -->
-        <div id="etat-delai" hidden>
-          <h2 id="delai-titre">Votre licence prend plus de temps que prévu</h2>
-          <p id="delai-message">Pas d'inquiétude : si votre paiement a été accepté, votre licence sera créée. Votre clé de licence vous sera aussi envoyée par courriel.</p>
+        <!-- 3. Refus, clé expirée, délai dépassé ou erreur : titre et texte remplis par merci.js. -->
+        <div id="etat-message" hidden>
+          <h2 tabindex="-1" id="message-titre"></h2>
+          <p id="message-texte"></p>
           <div class="hero-ctas" style="margin: 16px 0 0;">
-            <button type="button" class="btn btn-primary" id="reessayer">Vérifier de nouveau</button>
-            <a class="btn btn-secondary" id="lien-soutien" href="mailto:alexandrepoupart@ggestionmaa.com">Nous écrire</a>
+            <button type="button" class="btn btn-primary" id="reessayer" hidden>Vérifier de nouveau</button>
+            <a class="btn btn-secondary" id="lien-soutien" href="mailto:mathieuh@ggestionmaa.com">Nous écrire</a>
+            <a class="btn btn-ghost" id="lien-tarifs" href="tarifs.html" hidden>Retour aux tarifs</a>
           </div>
-          <p class="form-hint" style="margin-top: 14px;">En nous écrivant, indiquez le courriel utilisé lors de l'achat. Aucun montant ne vous sera facturé deux fois.</p>
+          <p class="form-hint" style="margin-top: 14px;" id="message-note">En nous écrivant, indiquez le courriel utilisé lors de l'achat. Si vous craignez d'avoir payé deux fois, écrivez-nous : nous corrigeons et remboursons le doublon.</p>
         </div>
 
         <noscript>
-          <p class="form-error">JavaScript est requis pour afficher votre clé de licence ici. Elle vous sera aussi envoyée par courriel.</p>
+          <p class="form-error">JavaScript est requis pour afficher votre clé de licence ici. Elle se trouve aussi dans votre courriel d'invitation.</p>
         </noscript>
       </div>
 
-      <div class="status-card" style="margin-top: 24px;">
+      <div class="status-card" style="margin-top: 24px;" id="etapes">
         <h2>Prochaines étapes</h2>
         <ol class="next-steps">
-          <li><b>Téléchargez le logiciel</b> pour Windows depuis la page <a href="telecharger.html">Téléchargement</a> et installez-le.</li>
-          <li><b>Nouveau client?</b> Ouvrez le courriel d'invitation de MAA Gestion (vérifiez les courriels indésirables) et cliquez sur le lien pour choisir votre mot de passe.</li>
-          <li><b>Connectez-vous avec le courriel utilisé lors de l'achat</b> : seul ce courriel peut activer la licence, et il devient le compte administrateur. Entrez votre clé de licence si le logiciel la demande.</li>
-          <li><b>Invitez votre équipe</b> depuis « Gérer les accès » dans le logiciel, selon le nombre d'utilisateurs de votre abonnement.</li>
+          <li><b>Téléchargez le logiciel</b> pour Windows 10 ou 11 : <a href="https://github.com/Alex35325/gestion-app-releases/releases/latest/download/GestionApp-Setup.exe">GestionApp-Setup.exe</a> (voir aussi la page <a href="telecharger.html">Téléchargement</a>), puis installez-le.</li>
+          <li><b>Choisissez votre mot de passe.</b> Ouvrez le courriel d'invitation de MAA Gestion envoyé à <span class="js-courriel">l'adresse utilisée lors de l'achat</span> (vérifiez les courriels indésirables) et cliquez sur le lien. Vous aviez déjà un compte MAA Gestion avec ce courriel? Gardez votre mot de passe actuel.</li>
+          <li><b>Ouvrez le logiciel et entrez votre clé de licence</b>, une seule fois. Connectez-vous ensuite (ou créez votre compte) avec <span class="js-courriel">le courriel utilisé lors de l'achat</span> : seul ce courriel peut activer la licence, et il devient le compte administrateur.</li>
+          <li><b>Invitez votre équipe</b> dans Paramètres › Employés et accès (« Inviter une personne »), selon le nombre d'utilisateurs de votre abonnement.</li>
         </ol>
         <p class="form-hint" style="margin-top: 8px;">Besoin d'aide? Consultez la page <a href="soutien.html">Soutien</a>.</p>
       </div>
     </div>
   </section>
 </main>
-
-
 
 <footer>
   <div class="footer-top">
@@ -112,7 +129,7 @@
         </svg>
         <span class="brand-word"><b>MAA</b><span> Gestion</span></span>
       </a>
-      <p>Logiciel de gestion tout-en-un pour la PME : clients, véhicules, employés, inventaire, comptabilité et projets, avec saisie assistée par intelligence artificielle.</p>
+      <p>Logiciel de gestion tout-en-un pour la PME : clients, véhicules, employés, inventaire, facturation et projets, avec saisie assistée par intelligence artificielle.</p>
     </div>
     <div class="footer-col">
       <h4>Produit</h4>
@@ -142,7 +159,7 @@
     </div>
   </div>
 </footer>
-<script src="script.js"></script>
 <script src="merci.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
