@@ -7,23 +7,26 @@
      frame-ancestors (anti-clickjacking) est ignoré dans une meta CSP : il faudrait un en-tête HTTP (hébergeur/CDN). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>MAA Gestion — Logiciel de gestion d'entreprise tout-en-un</title>
-<meta name="description" content="MAA Gestion, le logiciel de gestion de Groupe Gestion MAA pour PME : clients, véhicules, employés, inventaire, facturation et rentabilité, en complément de QuickBooks.">
+<title>MAA Gestion — Logiciel de gestion pour PME du Québec, en complément de QuickBooks Online</title>
+<meta name="description" content="Logiciel de gestion pour PME du Québec, sur Windows et Android : clients, facturation, inventaire, véhicules, employés et projets, en complément de QuickBooks Online. À partir de 149 $ par mois, taxes en sus.">
 <link rel="canonical" href="https://www.ggestionmaa.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAA Gestion">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="MAA Gestion — Logiciel de gestion d'entreprise tout-en-un">
-<meta property="og:description" content="MAA Gestion, le logiciel de gestion de Groupe Gestion MAA pour PME : clients, véhicules, employés, inventaire, facturation et rentabilité, en complément de QuickBooks.">
+<meta property="og:title" content="MAA Gestion — Logiciel de gestion pour PME du Québec, en complément de QuickBooks Online">
+<meta property="og:description" content="Logiciel de gestion pour PME du Québec, sur Windows et Android : clients, facturation, inventaire, véhicules, employés et projets, en complément de QuickBooks Online. À partir de 149 $ par mois, taxes en sus.">
 <meta property="og:url" content="https://www.ggestionmaa.com/">
 <meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de MAA Gestion avec la phrase « Votre entreprise, dans un seul logiciel. »">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MAA Gestion — Logiciel de gestion d'entreprise tout-en-un">
-<meta name="twitter:description" content="MAA Gestion, le logiciel de gestion de Groupe Gestion MAA pour PME : clients, véhicules, employés, inventaire, facturation et rentabilité, en complément de QuickBooks.">
+<meta name="twitter:title" content="MAA Gestion — Logiciel de gestion pour PME du Québec, en complément de QuickBooks Online">
+<meta name="twitter:description" content="Logiciel de gestion pour PME du Québec, sur Windows et Android : clients, facturation, inventaire, véhicules, employés et projets, en complément de QuickBooks Online. À partir de 149 $ par mois, taxes en sus.">
 <meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
+<!-- Données structurées (schema.org). Prix repris de config-vente (tarifs.html) :
+     si un prix change, le changer aussi ici, dans faq.html, tarifs.html (JSON-LD)
+     et llms.txt. legalName = nom légal (MAA Gestion Inc., NEQ 1182555509). -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -32,6 +35,13 @@
    "@type": "Organization",
    "@id": "https://www.ggestionmaa.com/#organization",
    "name": "Groupe Gestion MAA",
+   "legalName": "MAA Gestion Inc.",
+   "alternateName": "MAA Gestion",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "NEQ",
+    "value": "1182555509"
+   },
    "url": "https://www.ggestionmaa.com/",
    "logo": {
     "@type": "ImageObject",
@@ -48,6 +58,24 @@
     "postalCode": "J7K 3C3",
     "addressCountry": "CA"
    },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer support",
+     "email": "mathieuh@ggestionmaa.com",
+     "areaServed": "CA",
+     "availableLanguage": "fr",
+     "url": "https://www.ggestionmaa.com/soutien.html"
+    },
+    {
+     "@type": "ContactPoint",
+     "contactType": "sales",
+     "email": "alexandrepoupart@ggestionmaa.com",
+     "areaServed": "CA",
+     "availableLanguage": "fr",
+     "url": "https://www.ggestionmaa.com/contact.html"
+    }
+   ],
    "areaServed": {
     "@type": "Country",
     "name": "Canada"
@@ -68,7 +96,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://www.ggestionmaa.com/#software",
    "name": "MAA Gestion",
-   "description": "Logiciel de gestion pour PME, en complément de QuickBooks : clients, véhicules, employés et feuilles de temps, inventaire, maintenance, rentabilité et projets.",
+   "description": "Logiciel de gestion pour les PME du Québec, pour Windows 10 et 11 (64 bits) avec une appli Android, qui complète QuickBooks Online sans le remplacer : il ne tient pas la comptabilité officielle. Inclus dans les deux forfaits : clients et fournisseurs; revenus, dépenses et facturation; achats (demandes de prix et bons de commande); inventaire; tableau de bord, calendrier et clavardage; appli mobile Android; saisie assistée par IA; connexion à QuickBooks Online. En option avec le forfait Essentiel, et comprises dans le forfait Pro : Flotte et entretien (véhicules, itinéraire et maintenance, avec Google Maps), Projets, Employés (feuille de temps et paie estimée). Réservé au forfait Pro : rentabilité et flux de trésorerie.",
    "applicationCategory": "BusinessApplication",
    "operatingSystem": "Windows 10, Windows 11 (64 bits)",
    "inLanguage": [
@@ -82,33 +110,196 @@
    "offers": [
     {
      "@type": "Offer",
+     "@id": "https://www.ggestionmaa.com/#offre-essentiel",
      "name": "Essentiel",
-     "description": "Abonnement mensuel, 3 utilisateurs inclus, taxes en sus. Options au choix : Flotte et entretien (54 $ par mois), Projets (28 $ par mois), Employés (22 $ par mois).",
+     "description": "Abonnement mensuel ou annuel (10 mois payés pour 12), 3 utilisateurs inclus, taxes en sus. Options au choix : Flotte et entretien, Projets, Employés.",
      "price": "149",
      "priceCurrency": "CAD",
-     "priceSpecification": {
-      "@type": "UnitPriceSpecification",
-      "price": "149",
-      "priceCurrency": "CAD",
-      "unitText": "mois",
-      "valueAddedTaxIncluded": false
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "149",
+       "priceCurrency": "CAD",
+       "unitCode": "MON",
+       "unitText": "mois",
+       "valueAddedTaxIncluded": false
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "1490",
+       "priceCurrency": "CAD",
+       "unitCode": "ANN",
+       "unitText": "année",
+       "valueAddedTaxIncluded": false
+      }
+     ],
+     "eligibleRegion": {
+      "@type": "Country",
+      "name": "CA"
      },
-     "url": "https://www.ggestionmaa.com/tarifs.html#prix"
+     "url": "https://www.ggestionmaa.com/tarifs.html#prix",
+     "addOn": [
+      {
+       "@type": "Offer",
+       "@id": "https://www.ggestionmaa.com/#option-flotte",
+       "name": "Option Flotte et entretien (forfait Essentiel)",
+       "description": "Véhicules, itinéraire et maintenance, avec Google Maps. Prix fixe, peu importe le nombre de véhicules. Comprise dans le forfait Pro. Taxes en sus.",
+       "price": "54",
+       "priceCurrency": "CAD",
+       "priceSpecification": [
+        {
+         "@type": "UnitPriceSpecification",
+         "price": "54",
+         "priceCurrency": "CAD",
+         "unitCode": "MON",
+         "unitText": "mois",
+         "valueAddedTaxIncluded": false
+        },
+        {
+         "@type": "UnitPriceSpecification",
+         "price": "540",
+         "priceCurrency": "CAD",
+         "unitCode": "ANN",
+         "unitText": "année",
+         "valueAddedTaxIncluded": false
+        }
+       ],
+       "eligibleRegion": {
+        "@type": "Country",
+        "name": "CA"
+       },
+       "url": "https://www.ggestionmaa.com/tarifs.html#prix"
+      },
+      {
+       "@type": "Offer",
+       "@id": "https://www.ggestionmaa.com/#option-projets",
+       "name": "Option Projets (forfait Essentiel)",
+       "description": "Suivi de projets : client, responsable, échéance, tâches et progression. Comprise dans le forfait Pro. Taxes en sus.",
+       "price": "28",
+       "priceCurrency": "CAD",
+       "priceSpecification": [
+        {
+         "@type": "UnitPriceSpecification",
+         "price": "28",
+         "priceCurrency": "CAD",
+         "unitCode": "MON",
+         "unitText": "mois",
+         "valueAddedTaxIncluded": false
+        },
+        {
+         "@type": "UnitPriceSpecification",
+         "price": "280",
+         "priceCurrency": "CAD",
+         "unitCode": "ANN",
+         "unitText": "année",
+         "valueAddedTaxIncluded": false
+        }
+       ],
+       "eligibleRegion": {
+        "@type": "Country",
+        "name": "CA"
+       },
+       "url": "https://www.ggestionmaa.com/tarifs.html#prix"
+      },
+      {
+       "@type": "Offer",
+       "@id": "https://www.ggestionmaa.com/#option-employes",
+       "name": "Option Employés (forfait Essentiel)",
+       "description": "Fiches des employés, feuille de temps (aussi par pointage dans l'appli Android) et paie estimée. Comprise dans le forfait Pro. Taxes en sus.",
+       "price": "22",
+       "priceCurrency": "CAD",
+       "priceSpecification": [
+        {
+         "@type": "UnitPriceSpecification",
+         "price": "22",
+         "priceCurrency": "CAD",
+         "unitCode": "MON",
+         "unitText": "mois",
+         "valueAddedTaxIncluded": false
+        },
+        {
+         "@type": "UnitPriceSpecification",
+         "price": "220",
+         "priceCurrency": "CAD",
+         "unitCode": "ANN",
+         "unitText": "année",
+         "valueAddedTaxIncluded": false
+        }
+       ],
+       "eligibleRegion": {
+        "@type": "Country",
+        "name": "CA"
+       },
+       "url": "https://www.ggestionmaa.com/tarifs.html#prix"
+      },
+      {
+       "@type": "Offer",
+       "@id": "https://www.ggestionmaa.com/#offre-utilisateur-supplementaire",
+       "name": "Utilisateur supplémentaire",
+       "description": "Utilisateur supplémentaire, sur tous les forfaits, taxes en sus.",
+       "price": "25",
+       "priceCurrency": "CAD",
+       "priceSpecification": [
+        {
+         "@type": "UnitPriceSpecification",
+         "price": "25",
+         "priceCurrency": "CAD",
+         "unitCode": "MON",
+         "unitText": "mois",
+         "valueAddedTaxIncluded": false
+        },
+        {
+         "@type": "UnitPriceSpecification",
+         "price": "250",
+         "priceCurrency": "CAD",
+         "unitCode": "ANN",
+         "unitText": "année",
+         "valueAddedTaxIncluded": false
+        }
+       ],
+       "eligibleRegion": {
+        "@type": "Country",
+        "name": "CA"
+       },
+       "url": "https://www.ggestionmaa.com/tarifs.html#prix"
+      }
+     ]
     },
     {
      "@type": "Offer",
+     "@id": "https://www.ggestionmaa.com/#offre-pro",
      "name": "Pro",
-     "description": "Abonnement mensuel, 8 utilisateurs inclus, options Flotte et entretien, Projets et Employés comprises, taxes en sus.",
+     "description": "Abonnement mensuel ou annuel (10 mois payés pour 12), 8 utilisateurs inclus, options Flotte et entretien, Projets et Employés comprises, plus la rentabilité et le flux de trésorerie, taxes en sus.",
      "price": "299",
      "priceCurrency": "CAD",
-     "priceSpecification": {
-      "@type": "UnitPriceSpecification",
-      "price": "299",
-      "priceCurrency": "CAD",
-      "unitText": "mois",
-      "valueAddedTaxIncluded": false
+     "priceSpecification": [
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "299",
+       "priceCurrency": "CAD",
+       "unitCode": "MON",
+       "unitText": "mois",
+       "valueAddedTaxIncluded": false
+      },
+      {
+       "@type": "UnitPriceSpecification",
+       "price": "2990",
+       "priceCurrency": "CAD",
+       "unitCode": "ANN",
+       "unitText": "année",
+       "valueAddedTaxIncluded": false
+      }
+     ],
+     "eligibleRegion": {
+      "@type": "Country",
+      "name": "CA"
      },
-     "url": "https://www.ggestionmaa.com/tarifs.html#prix"
+     "url": "https://www.ggestionmaa.com/tarifs.html#prix",
+     "addOn": [
+      {
+       "@id": "https://www.ggestionmaa.com/#offre-utilisateur-supplementaire"
+      }
+     ]
     }
    ],
    "publisher": {
@@ -124,6 +315,7 @@
    "operatingSystem": "Android",
    "inLanguage": "fr-CA",
    "installUrl": "https://play.google.com/store/apps/details?id=com.maagestion.mobile",
+   "sameAs": "https://play.google.com/store/apps/details?id=com.maagestion.mobile",
    "publisher": {
     "@id": "https://www.ggestionmaa.com/#organization"
    }
@@ -168,7 +360,13 @@
       <div>
         <span class="eyebrow">Logiciel de gestion tout-en-un</span>
         <h1>Votre entreprise, dans un seul logiciel.</h1>
-        <p class="hero-lede">Clients, véhicules, inventaire, équipe et projets — tout au même endroit. MAA Gestion remplace le chapelet de fichiers Excel et de petits logiciels séparés par un seul outil, pensé pour la PME québécoise.</p>
+        <!-- Phrase « réponse directe » (2026-12-12, demandé explicitement) : ce
+             qu'est le produit, pour qui, plateformes, lien avec QuickBooks, prix
+             d'entrée et éditeur, en une phrase que les moteurs et les assistants
+             IA peuvent citer telle quelle. Reprise mot pour mot dans llms.txt.
+             Si le prix d'Essentiel change (config-vente de tarifs.html), la
+             changer ici aussi. -->
+        <p class="hero-lede">MAA Gestion est un logiciel de gestion pour les PME du Québec, sur Windows 10 et 11 avec une appli Android, qui complète QuickBooks Online sans le remplacer; il est offert à partir de 149&nbsp;$ par mois pour 3 utilisateurs (taxes en sus) et édité par Groupe Gestion MAA, à Mascouche (Québec).</p>
         <div class="hero-ctas">
           <a class="btn btn-primary btn-lg" href="telecharger.html">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
@@ -183,10 +381,13 @@
       </div>
 
       <div class="hero-art">
-        <div class="mock" role="img" aria-label="Illustration du tableau de bord. Les chiffres sont des exemples.">
+        <!-- Maquette décorative aux chiffres fictifs (2026-12-12) : aria-hidden
+             pour les lecteurs d'écran, data-nosnippet pour que les moteurs ne
+             citent pas ces montants comme des chiffres réels. -->
+        <div class="mock" aria-hidden="true" data-nosnippet>
           <div class="mock-bar">
             <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span style="margin-left: auto; font-size: 11px; color: var(--text-faint);">Illustration. Les chiffres sont des exemples.</span>
+            <span style="margin-left: auto; font-size: 11px; color: var(--text-faint);">Exemple · données fictives</span>
           </div>
           <div class="mock-grid">
             <div class="mock-stat"><div class="k">Revenus</div><div class="v">48 210 $</div></div>
@@ -355,11 +556,14 @@
   <section>
     <div class="container">
       <div class="cta-band">
+        <!-- Reformulé le 2026-12-12 : l'ancien « Téléchargez le logiciel dès
+             maintenant » laissait croire à un essai gratuit. Texte fidèle à la
+             FAQ (#essai) et à l'article 5 des conditions (remboursement). -->
         <h2>Prêt à voir MAA Gestion?</h2>
-        <p>Téléchargez le logiciel dès maintenant, ou demandez une démonstration ou une soumission pour un forfait sur mesure.</p>
+        <p>Il n'y a pas d'essai gratuit, mais nous pouvons vous présenter le logiciel lors d'une courte démonstration adaptée à votre entreprise. Lors d'un premier abonnement, annulez dans les 14 jours suivant son début et nous vous remboursons au complet.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="telecharger.html">Télécharger</a>
-          <a class="btn btn-secondary btn-lg" href="tarifs.html#soumission">Demander une soumission</a>
+          <a class="btn btn-primary btn-lg" href="contact.html#demande-demo">Demander une démonstration</a>
+          <a class="btn btn-secondary btn-lg" href="tarifs.html#prix">Voir les tarifs</a>
         </div>
       </div>
     </div>
@@ -385,9 +589,11 @@
       <a href="fonctionnalites.html">Fonctionnalités</a>
       <a href="tarifs.html">Tarifs</a>
       <a href="telecharger.html">Téléchargement</a>
+      <a href="quickbooks.html">MAA Gestion et QuickBooks</a>
     </div>
     <div class="footer-col">
       <h4>Entreprise</h4>
+      <a href="a-propos.html">À propos</a>
       <a href="contact.html">Nous joindre</a>
       <a href="soutien.html">Soutien</a>
       <a href="faq.html">Questions fréquentes</a>
@@ -403,7 +609,7 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-inner">
-      <span>© 2026 Groupe Gestion MAA (MAA Gestion) · NEQ 1182555509. Tous droits réservés.</span>
+      <span>© 2026 Groupe Gestion MAA (MAA Gestion) · NEQ 1182555509. Tous droits réservés.<br>2736, chemin Saint-Henri, Mascouche (Québec) J7K 3C3</span>
       <span><a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></span>
     </div>
   </div>

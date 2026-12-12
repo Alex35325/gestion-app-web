@@ -24,6 +24,53 @@
 <meta name="twitter:title" content="Fonctionnalités du logiciel de gestion — MAA Gestion">
 <meta name="twitter:description" content="Les modules de MAA Gestion : clients, véhicules, employés, inventaire, achats, facturation, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.">
 <meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
+<!-- Données structurées (schema.org) : page et fil d'Ariane; « about » renvoie au
+     logiciel (SoftwareApplication) décrit sur l'accueil (index.html, @id #software). -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.ggestionmaa.com/fonctionnalites.html#webpage",
+   "url": "https://www.ggestionmaa.com/fonctionnalites.html",
+   "name": "Fonctionnalités du logiciel de gestion — MAA Gestion",
+   "description": "Les modules de MAA Gestion : clients, véhicules, employés, inventaire, achats, facturation, maintenance, intégration QuickBooks, saisie assistée par IA et appli mobile Android.",
+   "inLanguage": "fr-CA",
+   "isPartOf": {
+    "@id": "https://www.ggestionmaa.com/#website"
+   },
+   "about": {
+    "@id": "https://www.ggestionmaa.com/#software"
+   },
+   "publisher": {
+    "@id": "https://www.ggestionmaa.com/#organization"
+   },
+   "breadcrumb": {
+    "@id": "https://www.ggestionmaa.com/fonctionnalites.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://www.ggestionmaa.com/fonctionnalites.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://www.ggestionmaa.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Fonctionnalités",
+     "item": "https://www.ggestionmaa.com/fonctionnalites.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -211,6 +258,7 @@
             <li>De MAA Gestion vers QuickBooks : vos factures MAA (une case à cocher par facture), leurs notes de crédit et leurs paiements et, si vous l'activez, les courses payées sur place (reçus de vente)</li>
             <li>Catégorie reprise automatiquement lors de l'importation, avec ajout aux listes déroulantes si nouvelle</li>
           </ul>
+          <p style="margin: 10px 0 0;"><a href="quickbooks.html">MAA Gestion et QuickBooks Online : qui fait quoi</a></p>
         </div>
       </div>
 
@@ -272,7 +320,7 @@
         <h3>Ce que MAA Gestion ne remplace pas</h3>
         <p>MAA Gestion sert à gérer l'entreprise au quotidien. Il complète vos outils officiels, il ne les remplace pas :</p>
         <ul>
-          <li><strong>Votre logiciel comptable.</strong> MAA Gestion fonctionne en complément de QuickBooks Online et ne tient pas votre comptabilité officielle : vos livres et vos états financiers restent dans votre logiciel comptable, avec votre comptable.</li>
+          <li><strong>Votre logiciel comptable.</strong> MAA Gestion fonctionne en complément de QuickBooks Online et ne tient pas votre comptabilité officielle : vos livres et vos états financiers restent dans votre logiciel comptable, avec votre comptable (<a href="quickbooks.html">voir qui fait quoi</a>).</li>
           <li><strong>Le SEV du taxi.</strong> MAA Gestion n'est pas un système d'enregistrement des ventes (SEV) : il ne remplace pas le SEV certifié exigé par Revenu Québec pour le transport rémunéré de personnes.</li>
           <li><strong>Le DCE des véhicules lourds.</strong> La feuille de temps de MAA Gestion suit les heures travaillées; elle ne tient pas le registre légal des heures de conduite et de repos, qui demeure dans votre dispositif de consignation électronique (DCE).</li>
         </ul>
@@ -313,9 +361,11 @@
       <a href="fonctionnalites.html">Fonctionnalités</a>
       <a href="tarifs.html">Tarifs</a>
       <a href="telecharger.html">Téléchargement</a>
+      <a href="quickbooks.html">MAA Gestion et QuickBooks</a>
     </div>
     <div class="footer-col">
       <h4>Entreprise</h4>
+      <a href="a-propos.html">À propos</a>
       <a href="contact.html">Nous joindre</a>
       <a href="soutien.html">Soutien</a>
       <a href="faq.html">Questions fréquentes</a>
@@ -331,7 +381,7 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-inner">
-      <span>© 2026 Groupe Gestion MAA (MAA Gestion) · NEQ 1182555509. Tous droits réservés.</span>
+      <span>© 2026 Groupe Gestion MAA (MAA Gestion) · NEQ 1182555509. Tous droits réservés.<br>2736, chemin Saint-Henri, Mascouche (Québec) J7K 3C3</span>
       <span><a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></span>
     </div>
   </div>
