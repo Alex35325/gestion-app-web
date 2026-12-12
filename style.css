@@ -124,6 +124,17 @@ a:hover { color: var(--teal); }
 
 img, svg { max-width: 100%; display: block; }
 
+/* Chiffres tabulaires (2026-12-12, demandé explicitement) là où des chiffres
+   se comparent ou changent : prix et récapitulatif de Tarifs (anciennes et
+   nouvelles classes de la grille), statistiques de l'aperçu, tableaux. Pas
+   sur le texte courant. Note : Fraunces (fonts/) n'a pas de chiffres
+   tabulaires dans le sous-ensemble hébergé ; la règle agit sur la police
+   système et ne change rien aux grands chiffres en Fraunces. */
+.plan-price, .plan-option-price, .plan-option-seats, .addon-price,
+.recap, .recap-total, .mock-stat .v, .legal-table td, .req-table td {
+  font-variant-numeric: tabular-nums;
+}
+
 .container {
   max-width: var(--max);
   margin: 0 auto;
