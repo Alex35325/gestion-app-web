@@ -8,13 +8,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Tarifs — MAA Gestion</title>
-<meta name="description" content="Abonnement MAA Gestion : forfaits Essentiel et Pro, facturation mensuelle ou annuelle, utilisateurs supplémentaires et option Flotte et entretien. Prix avant taxes. Forfait sur mesure sur demande.">
+<meta name="description" content="Abonnement MAA Gestion : forfaits Essentiel et Pro, options Flotte et entretien, Projets et Employés, facturation mensuelle ou annuelle et utilisateurs supplémentaires. Prix avant taxes. Forfait sur mesure sur demande.">
 <link rel="canonical" href="https://www.ggestionmaa.com/tarifs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAA Gestion">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:title" content="Tarifs — MAA Gestion">
-<meta property="og:description" content="Abonnement MAA Gestion : forfaits Essentiel et Pro, facturation mensuelle ou annuelle, utilisateurs supplémentaires et option Flotte et entretien. Prix avant taxes. Forfait sur mesure sur demande.">
+<meta property="og:description" content="Abonnement MAA Gestion : forfaits Essentiel et Pro, options Flotte et entretien, Projets et Employés, facturation mensuelle ou annuelle et utilisateurs supplémentaires. Prix avant taxes. Forfait sur mesure sur demande.">
 <meta property="og:url" content="https://www.ggestionmaa.com/tarifs.html">
 <meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Logo de MAA Gestion avec la phrase « Votre entreprise, dans un seul logiciel. »">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tarifs — MAA Gestion">
-<meta name="twitter:description" content="Abonnement MAA Gestion : forfaits Essentiel et Pro, facturation mensuelle ou annuelle, utilisateurs supplémentaires et option Flotte et entretien. Prix avant taxes. Forfait sur mesure sur demande.">
+<meta name="twitter:description" content="Abonnement MAA Gestion : forfaits Essentiel et Pro, options Flotte et entretien, Projets et Employés, facturation mensuelle ou annuelle et utilisateurs supplémentaires. Prix avant taxes. Forfait sur mesure sur demande.">
 <meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
@@ -34,7 +34,9 @@
      droits " et les virgules entre les lignes. Montants en dollars
      canadiens, avant taxes, nombres entiers sans « $ » ni espace.)
 
-     Grille du 2026-11-28 (décision du propriétaire).
+     Grille du 2026-11-28 (décision du propriétaire), revue le 2026-12-12 :
+     deux forfaits (Essentiel, Pro) et trois options à cocher sous Essentiel
+     (Flotte et entretien, Projets, Employés), toutes comprises dans Pro.
 
      Les montants servent UNIQUEMENT à l'affichage et au total estimé de la
      page. Le montant réellement facturé vient de Stripe (secret
@@ -49,29 +51,32 @@
        mois / annee        : prix du forfait par mois / par année.
        sieges_inclus       : utilisateurs compris dans le prix (= minimum
                              du sélecteur d'utilisateurs).
-       flotte_incluse      : true si « Flotte et entretien » est compris
-                             (Pro). La colonne « Essentiel + Flotte » de la
-                             page = forfait essentiel + option flotte (son prix
-                             affiché est la somme des deux).
+       options_incluses    : true si les trois options sont comprises (Pro) :
+                             elles ne sont alors ni cochables ni facturées.
      siege                 : prix d'un utilisateur supplémentaire (mois / annee).
-     flotte                : prix de l'option Flotte et entretien (mois / annee),
-                             fixe peu importe le nombre de véhicules.
+     flotte, projets,
+     employes              : options d'Essentiel (nom affiché, prix mois /
+                             annee), fixes peu importe le nombre
+                             d'utilisateurs ou de véhicules. La clé est le
+                             nom du booléen envoyé à creer-paiement.
      sieges_max            : nombre maximal d'utilisateurs achetables en ligne.
      sur_mesure_au_dela_de : au-delà de ce nombre d'utilisateurs, la page
                              suggère le forfait sur mesure.
-     forfait_par_defaut    : colonne cochée à l'ouverture de la page :
-                             "essentiel", "essentiel-flotte" ou "pro".
+     forfait_par_defaut    : forfait coché à l'ouverture de la page :
+                             "essentiel" ou "pro".
      intervalle_par_defaut : "mois" (mensuel) ou "annee" (annuel).
      ===================================================================== -->
 <script type="application/json" id="config-vente">
 {
   "url_paiement": "https://fquwpdzceuqlxvewacxz.supabase.co/functions/v1/creer-paiement",
   "forfaits": {
-    "essentiel": { "nom": "Essentiel", "mois": 149, "annee": 1490, "sieges_inclus": 3, "flotte_incluse": false },
-    "pro": { "nom": "Pro", "mois": 299, "annee": 2990, "sieges_inclus": 8, "flotte_incluse": true }
+    "essentiel": { "nom": "Essentiel", "mois": 149, "annee": 1490, "sieges_inclus": 3, "options_incluses": false },
+    "pro": { "nom": "Pro", "mois": 299, "annee": 2990, "sieges_inclus": 8, "options_incluses": true }
   },
   "siege": { "mois": 25, "annee": 250 },
-  "flotte": { "mois": 54, "annee": 540 },
+  "flotte": { "nom": "Flotte et entretien", "mois": 54, "annee": 540 },
+  "projets": { "nom": "Projets", "mois": 28, "annee": 280 },
+  "employes": { "nom": "Employés", "mois": 22, "annee": 220 },
   "sieges_max": 50,
   "sur_mesure_au_dela_de": 20,
   "forfait_par_defaut": "essentiel",
@@ -112,17 +117,20 @@
     <div class="container" style="text-align:center; max-width: var(--max-narrow);">
       <span class="eyebrow">Tarifs</span>
       <h1 style="font-size: 38px;">Un prix clair, selon la taille de votre équipe</h1>
-      <p class="hero-lede" style="margin: 0 auto;">Choisissez Essentiel, Essentiel + Flotte ou Pro, payez au mois ou à l'année et ajoutez des utilisateurs au besoin. Prix en dollars canadiens, taxes en sus.</p>
+      <p class="hero-lede" style="margin: 0 auto;">Choisissez Essentiel avec les options dont vous avez besoin, ou Pro, tout compris. Payez au mois ou à l'année et ajoutez des utilisateurs au besoin. Prix en dollars canadiens, taxes en sus.</p>
     </div>
   </section>
 
   <section id="prix" style="padding-top: 24px;">
     <div class="container">
-      <!-- Grille du 2026-11-28 (décision du propriétaire), affichée en trois
-           colonnes le 2026-12-09 (W1) : Essentiel, Essentiel + Flotte (forfait
-           essentiel avec l'option Flotte et entretien) et Pro (Flotte comprise).
-           Tous les montants et nombres d'utilisateurs viennent du bloc
-           « config-vente » du <head> (rempli par achat.js) : ne pas les écrire ici. -->
+      <!-- Grille du 2026-11-28 (décision du propriétaire), revue le 2026-12-12 :
+           deux colonnes, Essentiel (avec trois options à cocher : Flotte et
+           entretien, Projets, Employés) et Pro (les trois options comprises).
+           Contenu des options : modules du logiciel (ModuleCatalog) — Flotte =
+           vehicules, itineraire, maintenance; Projets = projets; Employés =
+           employes (Feuille de temps, Paie). Tous les montants, noms d'options
+           et nombres d'utilisateurs viennent du bloc « config-vente » du
+           <head> (rempli par achat.js) : ne pas les écrire ici. -->
       <form class="offer" id="achat-form" novalidate aria-label="Abonnement à MAA Gestion">
 
         <fieldset class="offer-interval">
@@ -134,8 +142,8 @@
         </fieldset>
 
         <div class="offer-grid">
-          <!-- name="plan" : la valeur est la COLONNE choisie (achat.js la traduit
-               en forfait + option Flotte pour creer-paiement). -->
+          <!-- name="plan" : forfait envoyé à creer-paiement; les cases des
+               options donnent les booléens flotte, projets et employes. -->
           <div class="offer-plans" role="radiogroup" aria-label="Forfait">
             <div class="plan-option">
               <label class="plan-option-head">
@@ -147,10 +155,9 @@
                 <span class="plan-option-save" data-economie="essentiel" hidden></span>
                 <span class="plan-option-seats"><b data-inclus="essentiel"></b> utilisateurs inclus</span>
               </label>
-              <p class="plan-option-lede">Tout pour gérer l'entreprise au quotidien.</p>
+              <p class="plan-option-lede">Tout pour gérer l'entreprise au quotidien, avec les options dont vous avez besoin.</p>
               <ul class="checklist">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Clients, fournisseurs et projets</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Employés et feuilles de temps</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Clients et fournisseurs</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Revenus, dépenses et facturation</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Achats : demandes de prix et bons de commande</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Inventaire</span></li>
@@ -159,30 +166,37 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Saisie assistée par IA incluse</b></span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Connexion à QuickBooks Online</span></li>
               </ul>
-              <p class="plan-option-note">Véhicules, itinéraire et maintenance : choisissez Essentiel + Flotte ou Pro.</p>
-            </div>
-
-            <div class="plan-option">
-              <label class="plan-option-head">
-                <span class="plan-option-name">
-                  <input type="radio" name="plan" value="essentiel-flotte" id="a-plan-essentiel-flotte">
-                  <span class="plan-option-title" data-nom="essentiel-flotte"></span>
-                </span>
-                <span class="plan-option-price"><span class="amount" data-prix="essentiel-flotte"></span> <span class="per" data-par></span></span>
-                <span class="plan-option-save" data-economie="essentiel-flotte" hidden></span>
-                <span class="plan-option-seats"><b data-inclus="essentiel-flotte"></b> utilisateurs inclus</span>
-              </label>
-              <p class="plan-option-lede">Pour les entreprises qui ont leurs propres véhicules, machines ou équipements à suivre.</p>
-              <p class="plan-option-plus">Tout ce qu'offre Essentiel, plus :</p>
-              <ul class="checklist">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Flotte et entretien</b> : véhicules, itinéraire et maintenance</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Google Maps</b> : itinéraires et suggestions d'adresse</span></li>
-              </ul>
-              <p class="plan-option-note"><span data-prix-base="essentiel"></span> (Essentiel) + <span data-prix-option-flotte></span> (option Flotte et entretien). Prix fixe, peu importe le nombre de véhicules.</p>
+              <!-- Options : désactivées quand Pro est choisi (elles y sont
+                   comprises); un clic dessus choisit alors Essentiel. -->
+              <fieldset class="plan-addons" id="a-options" aria-describedby="a-options-aide">
+                <legend>Options</legend>
+                <label class="check addon">
+                  <input type="checkbox" name="flotte" id="a-option-flotte" value="oui">
+                  <span class="addon-text">
+                    <span class="addon-head"><b data-option-nom="flotte"></b> <span class="addon-price">+&nbsp;<span data-prix-option="flotte"></span> <span data-par></span></span></span>
+                    <span class="addon-desc">Véhicules, itinéraire et maintenance, avec Google Maps. Prix fixe, peu importe le nombre de véhicules.</span>
+                  </span>
+                </label>
+                <label class="check addon">
+                  <input type="checkbox" name="projets" id="a-option-projets" value="oui">
+                  <span class="addon-text">
+                    <span class="addon-head"><b data-option-nom="projets"></b> <span class="addon-price">+&nbsp;<span data-prix-option="projets"></span> <span data-par></span></span></span>
+                    <span class="addon-desc">Suivi de projets : client, responsable, échéance, tâches et progression.</span>
+                  </span>
+                </label>
+                <label class="check addon">
+                  <input type="checkbox" name="employes" id="a-option-employes" value="oui">
+                  <span class="addon-text">
+                    <span class="addon-head"><b data-option-nom="employes"></b> <span class="addon-price">+&nbsp;<span data-prix-option="employes"></span> <span data-par></span></span></span>
+                    <span class="addon-desc">Fiches des employés, feuille de temps (aussi par pointage dans l'appli Android) et paie estimée.</span>
+                  </span>
+                </label>
+                <p class="field-hint" id="a-options-aide">Cochez les options voulues; leur prix s'ajoute au total.</p>
+              </fieldset>
             </div>
 
             <div class="plan-option is-featured">
-              <span class="plan-badge">Le plus complet</span>
+              <span class="plan-badge">Tout compris</span>
               <label class="plan-option-head">
                 <span class="plan-option-name">
                   <input type="radio" name="plan" value="pro" id="a-plan-pro">
@@ -192,11 +206,13 @@
                 <span class="plan-option-save" data-economie="pro" hidden></span>
                 <span class="plan-option-seats"><b data-inclus="pro"></b> utilisateurs inclus</span>
               </label>
-              <p class="plan-option-lede">Pour les entreprises qui gèrent des véhicules et suivent leurs marges.</p>
+              <p class="plan-option-lede">Pour les entreprises qui gèrent véhicules, projets et équipe, et suivent leurs marges.</p>
               <p class="plan-option-plus">Tout ce qu'offre Essentiel, plus :</p>
               <ul class="checklist">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Flotte et entretien</b> : véhicules, itinéraire et maintenance</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="flotte"></b> (option comprise) : véhicules, itinéraire et maintenance</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Google Maps</b> : itinéraires et suggestions d'adresse</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="projets"></b> (option comprise) : suivi de projets et de leurs tâches</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="employes"></b> (option comprise) : feuille de temps et paie estimée</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Rentabilité</b> : profit réel et flux de trésorerie</span></li>
               </ul>
             </div>
@@ -242,8 +258,8 @@
                     <output id="a-total" for="a-sieges" aria-live="polite"></output>
                   </p>
                   <!-- Suggestion (2026-11-28, revue F7) : affichée par achat.js quand
-                       la colonne choisie (avec ses utilisateurs supplémentaires) coûte
-                       autant ou plus que Pro pour le même nombre d'utilisateurs
+                       Essentiel (avec ses options et ses utilisateurs supplémentaires)
+                       coûte autant ou plus que Pro pour le même nombre d'utilisateurs
                        (utilisateurs supplémentaires de Pro compris, jusqu'au maximum).
                        Montants tirés de config-vente. -->
                   <div class="upsell" id="a-suggestion" role="status" hidden>

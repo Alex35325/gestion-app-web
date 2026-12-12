@@ -1107,11 +1107,11 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 }
 .next-steps b { color: var(--accent-dark); }
 
-/* Page Tarifs (grille du 2026-11-28, trois colonnes depuis le 2026-12-09) :
-   bascule Mensuel / Annuel, trois colonnes à cocher (Essentiel, Essentiel +
-   Flotte, Pro) sur une rangée, remboursement en vue, panneau de commande
-   pleine largeur dessous, puis Sur mesure. Mobile d'abord : une colonne,
-   ordre du DOM. */
+/* Page Tarifs (grille du 2026-11-28, revue le 2026-12-12) : bascule
+   Mensuel / Annuel, deux colonnes à cocher (Essentiel avec ses trois options,
+   Pro) sur une rangée, remboursement en vue, panneau de commande pleine
+   largeur dessous, puis Sur mesure. Mobile d'abord : une colonne, ordre du
+   DOM. */
 .offer { display: flex; flex-direction: column; gap: 22px; }
 .offer-interval { border: 0; padding: 0; margin: 0 auto; min-width: 0; text-align: center; }
 .offer-interval legend {
@@ -1198,6 +1198,37 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .plan-option .checklist li { font-size: 14px; margin-bottom: 9px; }
 .plan-option .checklist li:last-child { margin-bottom: 0; }
 .plan-option-note { font-size: 13.5px; color: var(--text-soft); margin: 14px 0 0; }
+/* Options d'Essentiel (2026-12-12) : cases .check au-dessus de l'étiquette
+   qui couvre la carte. Désactivées (Pro choisi), elles laissent passer le
+   clic à la carte, qui choisit alors Essentiel. */
+.plan-addons {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  padding: 16px 0 0;
+  margin: 16px 0 0;
+  min-width: 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-addons legend {
+  float: left;
+  width: 100%;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin: 0 0 2px;
+  padding: 0;
+}
+.plan-addons:disabled { pointer-events: none; }
+.plan-addons:disabled .check { opacity: 0.55; }
+.plan-addons .field-hint { font-size: 12.5px; margin: 2px 0 0; color: var(--text-soft); }
+.addon-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.addon-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; }
+.check .addon-head b { display: inline; }
+.addon-price { font-weight: 700; color: var(--accent-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .plan-badge {
   position: absolute;
   top: -13px;
@@ -1346,8 +1377,8 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   .plan-custom-actions { flex: 0 0 220px; }
 }
 @media (min-width: 940px) {
-  /* Essentiel, Essentiel + Flotte et Pro sur une rangée. */
-  .offer-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Essentiel (avec ses options) et Pro sur une rangée. */
+  .offer-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .field input[aria-invalid="true"] { border-color: var(--brick); }
 .check:has(input[aria-invalid="true"]) { border-color: var(--brick); }

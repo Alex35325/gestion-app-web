@@ -8,7 +8,8 @@
 // le bloc JSON « config-vente » du <head> de tarifs.html : c'est le SEUL
 // endroit à modifier.
 //
-// Le site envoie à creer-paiement { plan, interval, seats, flotte, email }.
+// Le site envoie à creer-paiement { plan, seats, interval, email, flotte,
+// projets, employes } (options : booléens, toujours false avec Pro).
 // Le montant facturé vient du serveur (secret STRIPE_PRICES), jamais de cette
 // page : le total affiché ici n'est qu'une estimation pour le client.
 // Réponse de creer-paiement : { ok: true, url } (page de paiement Stripe) ou
@@ -21,23 +22,22 @@
 // (utilisateurs supplémentaires compris), donc aussi au-delà de 8.
 // 2026-12-10 : grille en trois colonnes (W1, décision du propriétaire) :
 // Essentiel, Essentiel + Flotte et Pro. La case « option Flotte » disparaît :
-// la colonne choisie donne le forfait et l'option (voir COLONNES). La requête
+// la colonne choisie donnait le forfait et l'option. La requête
 // envoyée à creer-paiement est inchangée pour ces trois combinaisons.
+// 2026-12-12 : grille en deux colonnes (décision du propriétaire) : Essentiel
+// avec trois options à cocher (Flotte et entretien, Projets, Employés) et Pro,
+// qui les comprend toutes (options_incluses). Les cases sont désactivées
+// quand Pro est choisi et jamais envoyées à true avec Pro.
 
 (function () {
   var COURRIEL_SOUTIEN = "mathieuh@ggestionmaa.com";
   var MESSAGE_GENERIQUE = "La page de paiement n'a pas pu être ouverte. Réessayez dans quelques minutes ou écrivez-nous à " + COURRIEL_SOUTIEN + ".";
   // Forfait proposé par la suggestion (clé de config-vente).
   var CIBLE_SUGGESTION = "pro";
-  // Colonnes de la grille (valeur du bouton radio name="plan") → forfait de
-  // config-vente envoyé à creer-paiement + option Flotte et entretien.
-  // L'option n'est jamais ajoutée à un forfait qui l'inclut (flotte_incluse).
-  var COLONNES = {
-    "essentiel": { forfait: "essentiel", flotte: false },
-    "essentiel-flotte": { forfait: "essentiel", flotte: true },
-    "pro": { forfait: "pro", flotte: false }
-  };
-  var CLES_COLONNES = ["essentiel", "essentiel-flotte", "pro"];
+  // Options d'Essentiel : clé de config-vente = nom de la case (name) = nom
+  // du booléen envoyé à creer-paiement. Jamais ajoutées à un forfait qui les
+  // comprend (options_incluses).
+  var CLES_OPTIONS = ["flotte", "projets", "employes"];
 
   var form = document.getElementById("achat-form");
   if (!form) return;
@@ -57,6 +57,8 @@
   var suggestionBouton = document.getElementById("a-suggestion-bouton");
   var erreur = document.getElementById("achat-erreur");
   var bouton = document.getElementById("achat-bouton");
+  var optionsBloc = document.getElementById("a-options");
+  var optionsAide = document.getElementById("a-options-aide");
   var texteBouton = bouton.textContent;
 
   function montrerErreur(message, champ) {
@@ -96,10 +98,14 @@
   var configOk = !!(config
     && typeof config.url_paiement === "string" && /^https:\/\//.test(config.url_paiement)
     && config.forfaits && typeof config.forfaits === "object"
-    && prixOk(config.siege) && prixOk(config.flotte)
+    && prixOk(config.siege)
     && entier(config.sieges_max)
     && entier(config.sur_mesure_au_dela_de));
   if (configOk) {
+    CLES_OPTIONS.forEach(function (cle) {
+      var o = config[cle];
+      if (!(prixOk(o) && typeof o.nom === "string" && o.nom)) configOk = false;
+    });
     CLES_FORFAITS.forEach(function (cle) {
       var f = config.forfaits[cle];
       if (!(f && typeof f.nom === "string" && prixOk(f) && entier(f.sieges_inclus)
@@ -142,6 +148,8 @@
   // ---------- État de la page ----------
 
   var planInputs = form.querySelectorAll('input[name="plan"]');
+  var optionInputs = {};
+  CLES_OPTIONS.forEach(function (cle) { optionInputs[cle] = document.getElementById("a-option-" + cle); });
   var intervalInputs = form.querySelectorAll('input[name="interval"]');
   var siegesTouches = false; // le client a-t-il changé le nombre lui-même?
 
@@ -152,23 +160,14 @@
   function cocher(inputs, valeur) {
     for (var i = 0; i < inputs.length; i++) inputs[i].checked = inputs[i].value === valeur;
   }
-  function colonneCourante() {
+  function planCourant() {
     var c = valeurCochee(planInputs);
-    return COLONNES[c] ? c : CLES_COLONNES[0];
+    return config.forfaits[c] && CLES_FORFAITS.indexOf(c) >= 0 ? c : CLES_FORFAITS[0];
   }
-  function planCourant() { return COLONNES[colonneCourante()].forfait; }
-  // Option Flotte achetée : seulement si la colonne la prévoit et que le
-  // forfait ne l'inclut pas déjà (Pro).
-  function avecFlotteColonne(c) {
-    return COLONNES[c].flotte && !config.forfaits[COLONNES[c].forfait].flotte_incluse;
-  }
-  function nomColonne(c) {
-    var f = config.forfaits[COLONNES[c].forfait];
-    return COLONNES[c].flotte && !f.flotte_incluse ? f.nom + " + Flotte" : f.nom;
-  }
-  // Prix d'une colonne pour l'intervalle (forfait + option s'il y a lieu).
-  function prixColonne(c, iv) {
-    return config.forfaits[COLONNES[c].forfait][iv] + (avecFlotteColonne(c) ? config.flotte[iv] : 0);
+  // Option achetée : cochée, et le forfait ne la comprend pas déjà (Pro).
+  function optionAchetee(cle) {
+    var input = optionInputs[cle];
+    return !!(input && input.checked && !config.forfaits[planCourant()].options_incluses);
   }
   function intervalleCourant() {
     return valeurCochee(intervalInputs) === "annee" ? "annee" : "mois";
@@ -184,21 +183,22 @@
   }
 
   // Textes fixes tirés des réglages.
-  CLES_COLONNES.forEach(function (c) {
-    remplir('[data-nom="' + c + '"]', nomColonne(c));
-    remplir('[data-inclus="' + c + '"]', String(config.forfaits[COLONNES[c].forfait].sieges_inclus));
+  CLES_FORFAITS.forEach(function (c) {
+    remplir('[data-nom="' + c + '"]', config.forfaits[c].nom);
+    remplir('[data-inclus="' + c + '"]', String(config.forfaits[c].sieges_inclus));
   });
+  CLES_OPTIONS.forEach(function (c) { remplir('[data-option-nom="' + c + '"]', config[c].nom); });
   remplir("[data-sur-mesure]", String(config.sur_mesure_au_dela_de));
   remplir('[data-siege="mois"]', dollars(config.siege.mois));
   remplir('[data-siege="annee"]', dollars(config.siege.annee));
-  function moisGratuitsColonne(c) {
-    return moisGratuits({ mois: prixColonne(c, "mois"), annee: prixColonne(c, "annee") });
-  }
-  var economieMax = Math.max.apply(null, CLES_COLONNES.map(moisGratuitsColonne));
+  // Économie de l'annuel, en mois, de chaque forfait et de chaque option.
+  var economies = CLES_FORFAITS.map(function (c) { return moisGratuits(config.forfaits[c]); })
+    .concat(CLES_OPTIONS.map(function (c) { return moisGratuits(config[c]); }));
+  var economieMax = Math.max.apply(null, economies);
   remplir("[data-economie-max]", economieMax > 0 ? texteMoisGratuits(economieMax) : "");
-  // « 10 mois payés pour 12 » : affiché seulement si toutes les colonnes ont
-  // la même économie annuelle.
-  var economieMin = Math.min.apply(null, CLES_COLONNES.map(moisGratuitsColonne));
+  // « 10 mois payés pour 12 » : affiché seulement si forfaits et options ont
+  // tous la même économie annuelle.
+  var economieMin = Math.min.apply(null, economies);
   remplir("[data-mois-payes]", String(12 - economieMax));
   document.querySelectorAll("[data-mois-payes-bloc]").forEach(function (el) {
     el.hidden = !(economieMax > 0 && economieMin === economieMax);
@@ -208,27 +208,32 @@
   // champ quitté). Pendant la frappe, on ne touche pas au champ (taper « 12 »
   // passe par « 1 », sous le minimum) : le total utilise la valeur bornée.
   function mettreAJour(reecrire) {
-    var colonne = colonneCourante();
     var cle = planCourant();
     var f = config.forfaits[cle];
     var iv = intervalleCourant();
     var per = parPeriode(iv);
 
-    // Prix des cartes (colonne Essentiel + Flotte = forfait + option).
-    CLES_COLONNES.forEach(function (c) {
-      remplir('[data-prix="' + c + '"]', dollars(prixColonne(c, iv)));
+    // Prix des cartes et des options.
+    CLES_FORFAITS.forEach(function (c) {
+      remplir('[data-prix="' + c + '"]', dollars(config.forfaits[c][iv]));
       var eco = document.querySelector('[data-economie="' + c + '"]');
-      var n = moisGratuitsColonne(c);
+      var n = moisGratuits(config.forfaits[c]);
       if (eco) {
         eco.hidden = !(iv === "annee" && n > 0);
         eco.textContent = n > 0 ? texteMoisGratuits(n) : "";
       }
     });
-    CLES_FORFAITS.forEach(function (c) {
-      remplir('[data-prix-base="' + c + '"]', dollars(config.forfaits[c][iv]));
-    });
+    CLES_OPTIONS.forEach(function (c) { remplir('[data-prix-option="' + c + '"]', dollars(config[c][iv])); });
     remplir("[data-par]", per);
-    remplir("[data-prix-option-flotte]", dollars(config.flotte[iv]));
+
+    // Options : cochables seulement si le forfait ne les comprend pas (la
+    // case garde son état pour un retour à Essentiel).
+    if (optionsBloc) optionsBloc.disabled = !!f.options_incluses;
+    if (optionsAide) {
+      optionsAide.textContent = f.options_incluses
+        ? "Les trois options sont comprises dans " + f.nom + ". Choisissez " + config.forfaits[CLES_FORFAITS[0]].nom + " pour les ajouter une à une."
+        : "Cochez les options voulues; leur prix s'ajoute au total.";
+    }
 
     // Utilisateurs : minimum = inclus du forfait, maximum = sieges_max.
     var min = f.sieges_inclus;
@@ -246,9 +251,6 @@
       + config.sieges_max + " en ligne.";
     siegesSurMesure.hidden = !(sieges > config.sur_mesure_au_dela_de);
 
-    // Option Flotte : selon la colonne choisie.
-    var avecFlotte = avecFlotteColonne(colonne);
-
     // Récapitulatif et total estimé.
     var lignes = [[f.nom + " (" + min + " utilisateurs inclus)", f[iv]]];
     var extra = Math.max(0, sieges - min);
@@ -256,7 +258,9 @@
       lignes.push([extra + (extra > 1 ? " utilisateurs supplémentaires" : " utilisateur supplémentaire")
         + " × " + dollars(config.siege[iv]), extra * config.siege[iv]]);
     }
-    if (avecFlotte) lignes.push(["Option Flotte et entretien", config.flotte[iv]]);
+    CLES_OPTIONS.forEach(function (c) {
+      if (optionAchetee(c)) lignes.push(["Option " + config[c].nom, config[c][iv]]);
+    });
     recap.textContent = "";
     var somme = 0;
     lignes.forEach(function (l) {
@@ -273,15 +277,18 @@
     total.textContent = dollars(somme) + " " + per;
 
     // Suggestion : total du forfait cible (Pro) pour le même nombre
-    // d'utilisateurs (forfait + utilisateurs au-delà de ses inclus, + Flotte
-    // s'il ne l'inclut pas), même intervalle ; affichée quand il est égal ou
-    // inférieur au total choisi, quel que soit le nombre d'utilisateurs.
+    // d'utilisateurs (forfait + utilisateurs au-delà de ses inclus, + options
+    // cochées s'il ne les comprend pas), même intervalle ; affichée quand il
+    // est égal ou inférieur au total choisi, quel que soit le nombre
+    // d'utilisateurs.
     var cible = config.forfaits[CIBLE_SUGGESTION];
     var suggerer = false;
     if (suggestion && cible && cle !== CIBLE_SUGGESTION) {
       var extraCible = Math.max(0, sieges - cible.sieges_inclus);
-      var totalCible = cible[iv] + extraCible * config.siege[iv]
-        + (avecFlotte && !cible.flotte_incluse ? config.flotte[iv] : 0);
+      var totalCible = cible[iv] + extraCible * config.siege[iv];
+      if (!cible.options_incluses) {
+        CLES_OPTIONS.forEach(function (c) { if (optionAchetee(c)) totalCible += config[c][iv]; });
+      }
       suggerer = somme >= totalCible;
     }
     if (suggerer) {
@@ -295,14 +302,17 @@
           ? " pour " + sieges + " utilisateurs (" + cible.sieges_inclus + " inclus + " + extraCible
             + (extraCible > 1 ? " supplémentaires" : " supplémentaire") + ")"
           : " pour jusqu'à " + cible.sieges_inclus + " utilisateurs")
-        + (cible.flotte_incluse ? ", Flotte et entretien et Google Maps inclus, plus Rentabilité." : ".");
+        + (cible.options_incluses
+          ? ", options " + config.flotte.nom + ", " + config.projets.nom + " et " + config.employes.nom
+            + " comprises, Google Maps et Rentabilité inclus."
+          : ".");
       suggestionBouton.textContent = "Passer à " + cible.nom;
     }
     if (suggestion) suggestion.hidden = !suggerer;
   }
 
   // Valeurs de départ.
-  var defPlan = COLONNES[config.forfait_par_defaut] ? config.forfait_par_defaut : CLES_COLONNES[0];
+  var defPlan = CLES_FORFAITS.indexOf(config.forfait_par_defaut) >= 0 ? config.forfait_par_defaut : CLES_FORFAITS[0];
   if (!valeurCochee(planInputs)) cocher(planInputs, defPlan);
   if (!valeurCochee(intervalInputs)) cocher(intervalInputs, config.intervalle_par_defaut === "annee" ? "annee" : "mois");
   mettreAJour(true);
@@ -312,6 +322,9 @@
   function rafraichir() { mettreAJour(true); }
   planInputs.forEach(function (i) { i.addEventListener("change", rafraichir); });
   intervalInputs.forEach(function (i) { i.addEventListener("change", rafraichir); });
+  CLES_OPTIONS.forEach(function (c) {
+    if (optionInputs[c]) optionInputs[c].addEventListener("change", rafraichir);
+  });
   siegesInput.addEventListener("input", function () {
     siegesTouches = true;
     siegesInput.removeAttribute("aria-invalid");
@@ -404,14 +417,16 @@
     fetch(config.url_paiement, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      // Options : true seulement si cochées et que le forfait ne les
+      // comprend pas déjà (toujours false avec Pro).
       body: JSON.stringify({
         plan: plan,
-        interval: intervalleCourant(),
         seats: sieges,
-        // Option achetée seulement avec la colonne Essentiel + Flotte (jamais
-        // si le forfait l'inclut déjà, comme Pro).
-        flotte: avecFlotteColonne(colonneCourante()),
-        email: email
+        interval: intervalleCourant(),
+        email: email,
+        flotte: optionAchetee("flotte"),
+        projets: optionAchetee("projets"),
+        employes: optionAchetee("employes")
       })
     })
       .then(function (res) {
