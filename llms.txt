@@ -2,7 +2,15 @@
 
 > MAA Gestion est un logiciel de gestion pour les PME du Québec, sur Windows 10 et 11 avec une appli Android, qui complète QuickBooks Online sans le remplacer; il est offert à partir de 149 $ par mois pour 3 utilisateurs (taxes en sus) et édité par Groupe Gestion MAA, à Mascouche (Québec).
 
-Éditeur : Groupe Gestion MAA (nom légal : MAA Gestion Inc., NEQ 1182555509), 2736, chemin Saint-Henri, Mascouche (Québec) J7K 3C3. Soutien : mathieuh@ggestionmaa.com. Ventes et protection des renseignements personnels : alexandrepoupart@ggestionmaa.com. Site et soutien en français. Vente réservée aux entreprises situées au Canada. Pas d'essai gratuit : démonstration sur demande, et remboursement complet si un premier abonnement est annulé dans les 14 jours suivant son début.
+Éditeur : Groupe Gestion MAA (NEQ 1182555509), 2736, chemin Saint-Henri, Mascouche (Québec) J7K 3C3. Soutien : mathieuh@ggestionmaa.com. Ventes et protection des renseignements personnels : alexandrepoupart@ggestionmaa.com. Site et soutien en français. Vente réservée aux entreprises situées au Canada. Pas d'essai gratuit : démonstration sur demande, et remboursement complet si un premier abonnement est annulé dans les 14 jours suivant son début, sur demande écrite à mathieuh@ggestionmaa.com dans ce délai.
+
+Ce que MAA Gestion ne fait pas :
+
+- Il ne tient pas la comptabilité officielle et ne remplace pas QuickBooks Online ni votre logiciel comptable : vos livres et vos états financiers restent dans votre logiciel comptable, avec votre comptable.
+- Il n'est pas un système d'enregistrement des ventes (SEV) : il ne remplace pas le SEV certifié exigé par Revenu Québec pour le transport rémunéré de personnes.
+- Il ne tient pas le registre légal des heures de conduite et de repos des véhicules lourds, qui demeure dans votre dispositif de consignation électronique (DCE).
+- Il ne calcule ni les retenues à la source ni le salaire net : il estime la paie et prépare un fichier pour votre fournisseur de paie, qui s'en charge.
+- Il n'existe pas de version pour Mac, et l'appli mobile n'est pas offerte sur iPhone.
 
 ## Pages principales
 
@@ -14,8 +22,8 @@
 
 ## Par secteur
 
-- [Garage et atelier mécanique](https://www.ggestionmaa.com/garage.html): inventaire de pièces, achats aux fournisseurs, heures des mécaniciens, factures PDF par courriel et rentabilité par client.
-- [Transport et camionnage](https://www.ggestionmaa.com/transport.html): dépenses et entretien de chaque véhicule, livraisons, échéances et heures des chauffeurs, en complément du DCE.
+- [Garage et atelier mécanique](https://www.ggestionmaa.com/garage.html): inventaire de pièces, achats aux fournisseurs, heures des mécaniciens, factures PDF par courriel et rentabilité par client (heures : option Employés ou forfait Pro; rentabilité : forfait Pro).
+- [Transport et camionnage](https://www.ggestionmaa.com/transport.html): dépenses et entretien de chaque véhicule, livraisons, échéances et heures des chauffeurs, en complément du DCE (véhicules et entretien : option Flotte et entretien ou forfait Pro; heures : option Employés ou forfait Pro).
 
 ## Entreprise et confiance
 
@@ -24,15 +32,7 @@
 - [Nous joindre](https://www.ggestionmaa.com/contact.html): courriel, adresse et formulaire de demande de démonstration.
 - [Télécharger](https://www.ggestionmaa.com/telecharger.html): installateur pour Windows 10 et 11 (64 bits; une licence est requise pour activer le logiciel) et lien vers l'appli Android sur Google Play.
 
-## Ce que MAA Gestion ne fait pas
-
-- Il ne tient pas la comptabilité officielle et ne remplace pas QuickBooks Online ni votre logiciel comptable : vos livres et vos états financiers restent dans votre logiciel comptable, avec votre comptable.
-- Il n'est pas un système d'enregistrement des ventes (SEV) : il ne remplace pas le SEV certifié exigé par Revenu Québec pour le transport rémunéré de personnes.
-- Il ne tient pas le registre légal des heures de conduite et de repos des véhicules lourds, qui demeure dans votre dispositif de consignation électronique (DCE).
-- Il ne calcule ni les retenues à la source ni le salaire net : il estime la paie et prépare un fichier pour votre fournisseur de paie, qui s'en charge.
-- Il n'existe pas de version pour Mac, et l'appli mobile n'est pas offerte sur iPhone.
-
-## Facultatif
+## Optional
 
 - [Soutien](https://www.ggestionmaa.com/soutien.html): comment joindre le soutien et quoi inclure dans votre message.
 - [Politique de confidentialité](https://www.ggestionmaa.com/privacy.html): renseignements traités, fournisseurs et lieux d'hébergement, droits (Loi 25, LPRPDE).
