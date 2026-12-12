@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
 
+# Robots des moteurs de recherche et des assistants IA (2026-12-12) : accès
+# explicitement autorisé à tout le site, pour que ChatGPT, Claude, Perplexity,
+# Gemini, Copilot et Apple puissent lire et citer correctement MAA Gestion.
+# Les pages marquées « noindex » (merci, bienvenue, qb-*) le restent : cette
+# balise, dans chaque page, continue de s'appliquer.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+Allow: /
+
+# Résumé du site pour les assistants IA : https://www.ggestionmaa.com/llms.txt
 Sitemap: https://www.ggestionmaa.com/sitemap.xml
