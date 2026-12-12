@@ -950,6 +950,15 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .form-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .form-hint { font-size: 13px; color: var(--text-faint); margin: 0; }
 
+/* Repli des boutons « Nous écrire » qui ouvrent la messagerie (mailto:),
+   ajouté par script.js (2026-12-12, demandé explicitement) : sans
+   messagerie configurée, le clic ne fait rien ; ce message donne l'adresse
+   à la place. Vide (et sans marge) tant qu'on n'a pas cliqué. */
+.mailto-secours.is-active { margin-top: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mailto-secours-texte { margin: 0; font-size: 14px; color: var(--text-soft); }
+.mailto-secours-texte a { font-weight: 600; overflow-wrap: anywhere; }
+.mailto-secours-copie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+
 /* Formulaire de démo (contact.html, tarifs.html#soumission) */
 .field [aria-invalid="true"] { border-color: var(--brick); }
 .demo-form .form-hint a, .demo-secours a { overflow-wrap: anywhere; }

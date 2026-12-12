@@ -216,6 +216,63 @@ function pulserConfirmation(el) {
     .catch(function () { /* silencieux — le bouton fonctionne sans ça */ });
 })();
 
+// Boutons qui ouvrent la messagerie (liens a.btn en mailto:, ex. « Nous
+// écrire » de merci.html). Sans messagerie configurée sur l'appareil, le clic
+// ne fait rien et la personne croit le bouton brisé : après le clic, un
+// message (role="status") donne l'adresse, cliquable, et un bouton « Copier
+// l'adresse » (pris en charge par les boutons « Copier » ci-dessous, d'où
+// l'ordre). Tout reste dans la page : rien n'est envoyé ailleurs
+// (2026-12-12, demandé explicitement). L'adresse est relue au clic, car
+// merci.js complète le lien après le chargement.
+(function () {
+  document.querySelectorAll('a.btn[href^="mailto:"]').forEach(function (btn, i) {
+    var bloc = btn.closest(".hero-ctas, .form-actions") || btn;
+    var zone = document.createElement("div");
+    zone.className = "mailto-secours";
+    // Région annoncée présente dès le chargement (vide) : un lecteur d'écran
+    // n'annonce pas toujours une région ajoutée en même temps que son texte.
+    var texte = document.createElement("p");
+    texte.className = "mailto-secours-texte";
+    texte.setAttribute("role", "status");
+    texte.setAttribute("aria-live", "polite");
+    var copie = document.createElement("div");
+    copie.className = "mailto-secours-copie";
+    copie.hidden = true;
+    var bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "btn btn-secondary btn-sm";
+    bouton.textContent = "Copier l'adresse";
+    bouton.setAttribute("data-copy-target", "mailto-adresse-" + i);
+    bouton.setAttribute("data-copy-status", "mailto-copie-" + i);
+    var statut = document.createElement("span");
+    statut.className = "form-hint";
+    statut.id = "mailto-copie-" + i;
+    statut.setAttribute("role", "status");
+    copie.appendChild(bouton);
+    copie.appendChild(statut);
+    zone.appendChild(texte);
+    zone.appendChild(copie);
+    bloc.insertAdjacentElement("afterend", zone);
+
+    btn.addEventListener("click", function () {
+      var href = btn.getAttribute("href") || "";
+      var adresse = "";
+      try { adresse = decodeURIComponent(href.slice(7).split("?")[0]); } catch (e) { return; }
+      if (!adresse) return;
+      var lien = document.createElement("a");
+      lien.href = href;
+      lien.id = "mailto-adresse-" + i;
+      lien.textContent = adresse;
+      texte.textContent = "Votre messagerie devrait s'ouvrir avec votre demande. Si rien ne s'ouvre, écrivez-nous directement à ";
+      texte.appendChild(lien);
+      texte.appendChild(document.createTextNode("."));
+      statut.textContent = "";
+      copie.hidden = false;
+      zone.classList.add("is-active");
+    });
+  });
+})();
+
 // Boutons « Copier » (pages Merci et Bienvenue) : <button data-copy-target="id"
 // data-copy-status="id">. Sans accès au presse-papiers, le texte est
 // sélectionné pour un Ctrl+C manuel.
