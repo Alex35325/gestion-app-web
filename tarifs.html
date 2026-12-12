@@ -130,14 +130,17 @@
            vehicules, itineraire, maintenance; Projets = projets; Employés =
            employes (Feuille de temps, Paie). Tous les montants, noms d'options
            et nombres d'utilisateurs viennent du bloc « config-vente » du
-           <head> (rempli par achat.js) : ne pas les écrire ici. -->
+           <head> (rempli par achat.js). Les valeurs écrites dans le HTML
+           (mensuel) servent aux robots et aux lecteurs sans JavaScript :
+           achat.js les remplace au chargement. Si un prix change, changer
+           AUSSI ces valeurs pour qu'elles concordent avec config-vente. -->
       <form class="offer" id="achat-form" novalidate aria-label="Abonnement à MAA Gestion">
 
         <fieldset class="offer-interval">
           <legend>Facturation</legend>
           <div class="segmented">
             <label><input type="radio" name="interval" value="mois" id="a-mois"> Mensuel</label>
-            <label><input type="radio" name="interval" value="annee" id="a-annee"> Annuel <span class="segmented-note" data-economie-max></span></label>
+            <label><input type="radio" name="interval" value="annee" id="a-annee"> Annuel <span class="segmented-note" data-economie-max>2 mois gratuits</span></label>
           </div>
         </fieldset>
 
@@ -149,11 +152,11 @@
               <label class="plan-option-head">
                 <span class="plan-option-name">
                   <input type="radio" name="plan" value="essentiel" id="a-plan-essentiel">
-                  <span class="plan-option-title" data-nom="essentiel"></span>
+                  <span class="plan-option-title" data-nom="essentiel">Essentiel</span>
                 </span>
-                <span class="plan-option-price"><span class="amount" data-prix="essentiel"></span> <span class="per" data-par></span></span>
-                <span class="plan-option-save" data-economie="essentiel" hidden></span>
-                <span class="plan-option-seats"><b data-inclus="essentiel"></b> utilisateurs inclus</span>
+                <span class="plan-option-price"><span class="amount" data-prix="essentiel">149&nbsp;$</span> <span class="per" data-par>/ mois</span></span>
+                <span class="plan-option-save" data-economie="essentiel" hidden>2 mois gratuits</span>
+                <span class="plan-option-seats"><b data-inclus="essentiel">3</b> utilisateurs inclus</span>
               </label>
               <p class="plan-option-lede">Tout pour gérer l'entreprise au quotidien, avec les options dont vous avez besoin.</p>
               <ul class="checklist">
@@ -173,21 +176,21 @@
                 <label class="check addon">
                   <input type="checkbox" name="flotte" id="a-option-flotte" value="oui">
                   <span class="addon-text">
-                    <span class="addon-head"><b data-option-nom="flotte"></b> <span class="addon-price">+&nbsp;<span data-prix-option="flotte"></span> <span data-par></span></span></span>
+                    <span class="addon-head"><b data-option-nom="flotte">Flotte et entretien</b> <span class="addon-price">+&nbsp;<span data-prix-option="flotte">54&nbsp;$</span> <span data-par>/ mois</span></span></span>
                     <span class="addon-desc">Véhicules, itinéraire et maintenance, avec Google Maps. Prix fixe, peu importe le nombre de véhicules.</span>
                   </span>
                 </label>
                 <label class="check addon">
                   <input type="checkbox" name="projets" id="a-option-projets" value="oui">
                   <span class="addon-text">
-                    <span class="addon-head"><b data-option-nom="projets"></b> <span class="addon-price">+&nbsp;<span data-prix-option="projets"></span> <span data-par></span></span></span>
+                    <span class="addon-head"><b data-option-nom="projets">Projets</b> <span class="addon-price">+&nbsp;<span data-prix-option="projets">28&nbsp;$</span> <span data-par>/ mois</span></span></span>
                     <span class="addon-desc">Suivi de projets : client, responsable, échéance, tâches et progression.</span>
                   </span>
                 </label>
                 <label class="check addon">
                   <input type="checkbox" name="employes" id="a-option-employes" value="oui">
                   <span class="addon-text">
-                    <span class="addon-head"><b data-option-nom="employes"></b> <span class="addon-price">+&nbsp;<span data-prix-option="employes"></span> <span data-par></span></span></span>
+                    <span class="addon-head"><b data-option-nom="employes">Employés</b> <span class="addon-price">+&nbsp;<span data-prix-option="employes">22&nbsp;$</span> <span data-par>/ mois</span></span></span>
                     <span class="addon-desc">Fiches des employés, feuille de temps (aussi par pointage dans l'appli Android) et paie estimée.</span>
                   </span>
                 </label>
@@ -200,19 +203,19 @@
               <label class="plan-option-head">
                 <span class="plan-option-name">
                   <input type="radio" name="plan" value="pro" id="a-plan-pro">
-                  <span class="plan-option-title" data-nom="pro"></span>
+                  <span class="plan-option-title" data-nom="pro">Pro</span>
                 </span>
-                <span class="plan-option-price"><span class="amount" data-prix="pro"></span> <span class="per" data-par></span></span>
-                <span class="plan-option-save" data-economie="pro" hidden></span>
-                <span class="plan-option-seats"><b data-inclus="pro"></b> utilisateurs inclus</span>
+                <span class="plan-option-price"><span class="amount" data-prix="pro">299&nbsp;$</span> <span class="per" data-par>/ mois</span></span>
+                <span class="plan-option-save" data-economie="pro" hidden>2 mois gratuits</span>
+                <span class="plan-option-seats"><b data-inclus="pro">8</b> utilisateurs inclus</span>
               </label>
               <p class="plan-option-lede">Pour les entreprises qui gèrent véhicules, projets et équipe, et suivent leurs marges.</p>
               <p class="plan-option-plus">Tout ce qu'offre Essentiel, plus :</p>
               <ul class="checklist">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="flotte"></b> (option comprise) : véhicules, itinéraire et maintenance</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="flotte">Flotte et entretien</b> (option comprise) : véhicules, itinéraire et maintenance</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Google Maps</b> : itinéraires et suggestions d'adresse</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="projets"></b> (option comprise) : suivi de projets et de leurs tâches</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="employes"></b> (option comprise) : feuille de temps et paie estimée</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="projets">Projets</b> (option comprise) : suivi de projets et de leurs tâches</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="employes">Employés</b> (option comprise) : feuille de temps et paie estimée</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Rentabilité</b> : profit réel et flux de trésorerie</span></li>
               </ul>
             </div>
@@ -220,8 +223,8 @@
 
           <div class="offer-notes">
             <div class="badge-list" style="justify-content: center; margin-top: 0;">
-              <span>Utilisateur supplémentaire : <b data-siege="mois"></b> par mois (<b data-siege="annee"></b> par année), sur tous les forfaits</span>
-              <span data-mois-payes-bloc>Prix annuel : <b data-mois-payes></b> mois payés pour 12</span>
+              <span>Utilisateur supplémentaire : <b data-siege="mois">25&nbsp;$</b> par mois (<b data-siege="annee">250&nbsp;$</b> par année), sur tous les forfaits</span>
+              <span data-mois-payes-bloc>Prix annuel : <b data-mois-payes>10</b> mois payés pour 12</span>
               <span>Saisie assistée par IA incluse dans tous les forfaits</span>
             </div>
 
@@ -246,7 +249,7 @@
                     <button type="button" class="stepper-btn" id="a-sieges-plus" aria-label="Ajouter un utilisateur" aria-controls="a-sieges">+</button>
                   </div>
                   <p class="field-hint" id="a-sieges-aide"></p>
-                  <p class="field-hint sur-mesure-hint" id="a-sieges-sur-mesure" hidden>Plus de <span data-sur-mesure></span> utilisateurs? Un <a href="#soumission">forfait sur mesure</a> peut mieux vous convenir.</p>
+                  <p class="field-hint sur-mesure-hint" id="a-sieges-sur-mesure" hidden>Plus de <span data-sur-mesure>20</span> utilisateurs? Un <a href="#soumission">forfait sur mesure</a> peut mieux vous convenir.</p>
                 </div>
               </div>
 
@@ -308,7 +311,7 @@
             <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
             <div class="plan-custom-text">
               <h2 id="sur-mesure-titre">Sur mesure</h2>
-              <p>Plus de <span data-sur-mesure></span> utilisateurs ou plusieurs compagnies? Nous préparons un forfait adapté à votre entreprise, avec une courte démonstration si vous le souhaitez.</p>
+              <p>Plus de <span data-sur-mesure>20</span> utilisateurs ou plusieurs compagnies? Nous préparons un forfait adapté à votre entreprise, avec une courte démonstration si vous le souhaitez.</p>
             </div>
             <div class="plan-custom-actions">
               <a class="btn btn-secondary btn-block" href="#soumission">Demander une soumission</a>
