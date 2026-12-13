@@ -58,7 +58,7 @@
 
 <main class="legal">
   <h1>Politique de confidentialité</h1>
-  <p class="updated">Dernière mise à jour : 11 décembre 2026</p>
+  <p class="updated">Dernière mise à jour : 13 décembre 2026</p>
 
   <p class="lede">Cette politique explique quels renseignements personnels MAA Gestion traite, pourquoi, avec qui ils sont partagés, combien de temps ils sont conservés et comment exercer vos droits. Elle est rédigée pour respecter la <em>Loi sur la protection des renseignements personnels dans le secteur privé</em> du Québec (modifiée par la Loi 25) et la <em>Loi sur la protection des renseignements personnels et les documents électroniques</em> (LPRPDE) du Canada.</p>
 
@@ -158,7 +158,7 @@
       <tr><td>Google (Firebase Cloud Messaging)</td><td>Livraison de ces notifications aux téléphones Android, reçues d'Expo : mêmes renseignements que la ligne précédente.</td><td>États-Unis et autres pays</td></tr>
       <tr><td>Resend</td><td>Envoi des courriels et des factures de l'entreprise cliente à ses clients; réception des réponses des fournisseurs aux demandes de soumission envoyées depuis le logiciel (voir la section 3.2); messagerie utilisée pour le soutien et la correspondance; transmission à notre équipe des demandes de démonstration envoyées par le formulaire du site (voir la section 3.5).</td><td>États-Unis</td></tr>
       <tr><td>Google (messagerie)</td><td>Réception des courriels envoyés à nos adresses @ggestionmaa.com, dont les demandes de démonstration du formulaire du site.</td><td>États-Unis et autres pays</td></tr>
-      <tr><td>Stripe</td><td>Paiement de l'abonnement : nom, courriel et adresse de facturation du titulaire de la licence. La carte de paiement est saisie directement chez Stripe.</td><td>États-Unis</td></tr>
+      <tr><td>Stripe</td><td>Paiement de l'abonnement : nom, courriel et adresse de facturation du titulaire de la licence et, s'il est fourni, le numéro de taxes de l'entreprise. La carte de paiement est saisie directement chez Stripe, qui dépose ses propres témoins sur sa page de paiement (voir la <a href="cookies.html">Politique relative aux témoins</a>).</td><td>États-Unis</td></tr>
     </tbody>
   </table>
   <p>Les fonctions d'IA et de cartes passent par nos serveurs, qui transmettent sans les conserver le document, l'enregistrement ou l'adresse à Anthropic, OpenAI ou Google Maps Platform (États-Unis), selon les conditions de service de ces fournisseurs. Rien n'est envoyé à l'IA sans consentement explicite. Seules les données nécessaires à la fonction demandée sont transmises. L'application mobile (Android seulement) est distribuée par Google Play, qui traite certains renseignements selon ses propres politiques. Si une application pour iPhone est offerte plus tard, ses notifications passeront aussi par le service de notifications d'Apple (Apple Push Notification service, États-Unis); cette politique sera alors mise à jour.</p>
@@ -166,7 +166,7 @@
 
   <h2 id="conservation">7. Conservation et destruction</h2>
   <ul>
-    <li><strong>Données de l'entreprise cliente</strong> : conservées tant que l'abonnement est actif. À la fin de l'abonnement, l'entreprise cliente dispose d'une période pour exporter ses données, puis elles sont détruites au plus tard <strong>90 jours</strong> après la fin de l'abonnement (voir les <a href="terms.html#fin">conditions d'utilisation</a>).</li>
+    <li><strong>Données de l'entreprise cliente</strong> : conservées tant que l'abonnement est actif. À la fin de l'abonnement, l'entreprise cliente dispose de <strong>30 jours</strong> pour obtenir ses données, puis elles sont détruites au plus tard <strong>90 jours</strong> après la fin de l'abonnement (voir les <a href="terms.html#fin">conditions d'utilisation</a>).</li>
     <li><strong>Compte de connexion</strong> : détruit lorsque l'utilisateur supprime son compte (voir <a href="suppression-compte.html">Supprimer mon compte</a>) ou lorsque les données de l'entreprise cliente sont détruites.</li>
     <li><strong>Suppression de votre compte</strong> : votre courriel est retiré de l'historique de l'entreprise (remplacé par « utilisateur supprimé ») et vos messages de clavardage sont effacés.</li>
     <li><strong>Journal des modifications et journal des courriels envoyés</strong> : <strong>24 mois</strong>, puis supprimés automatiquement. Le journal des pièces fiscales (factures, revenus, dépenses, paies) est gardé jusqu'à la fin de la 6e année qui suit, comme l'exigent les lois fiscales.</li>
@@ -246,7 +246,7 @@
   <p>L'autorisation produit des jetons d'accès, échangés par une fonction serveur (le secret de l'application n'est jamais inclus dans le logiciel). Les jetons sont conservés chiffrés dans un coffre (Supabase Vault), ne servent qu'aux administrateurs et aux gestionnaires de l'entreprise cliente et seulement à la synchronisation demandée. Nous ne voyons pas votre mot de passe Intuit.</p>
   <h3>Déconnexion et suppression</h3>
   <p>Lorsque vous déconnectez QuickBooks (logiciel : Paramètres › Intégrations › QuickBooks › Déconnecter), les jetons sont révoqués auprès d'Intuit et supprimés de notre base de données; la synchronisation s'arrête immédiatement. Vous pouvez aussi révoquer l'accès depuis votre compte Intuit. Les données déjà importées dans MAA Gestion demeurent des données de l'entreprise cliente et suivent les règles de conservation de la section 7; les identifiants QuickBooks associés aux écritures sont conservés pour éviter les doublons si vous reconnectez le compte.</p>
-  <p>Les données QuickBooks ne sont ni vendues, ni utilisées à des fins publicitaires, ni transmises aux services d'IA, ni utilisées pour une autre fin que la synchronisation demandée par l'entreprise cliente.</p>
+  <p>Les données QuickBooks ne sont ni vendues ni utilisées à des fins publicitaires, et la synchronisation n'envoie rien aux services d'IA. Si vous utilisez la saisie vocale, le nom d'un client importé de QuickBooks peut figurer dans la liste de noms jointe à la dictée. Une fois importées, ces données ne servent qu'au service fourni à l'entreprise cliente.</p>
 
   <h2 id="modifications">15. Modifications de cette politique</h2>
   <p>Nous pouvons modifier cette politique pour refléter un changement dans nos pratiques ou dans la loi. La date de dernière mise à jour figure en haut de la page. En cas de changement important, nous en aviserons les entreprises clientes par courriel ou dans le logiciel avant son entrée en vigueur.</p>
