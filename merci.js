@@ -226,7 +226,7 @@
     entete("Confirmation d'achat", "");
     afficherMessage({
       titre: "Aucun achat à afficher",
-      texte: "Cette page s'affiche juste après un paiement sur la page Tarifs. Si vous venez de payer avec un nouveau compte, votre clé de licence figure dans le courriel d'invitation; sinon, écrivez-nous.",
+      texte: "Cette page s'affiche juste après un paiement sur la page Tarifs. Si vous venez de payer et que votre courriel n'avait pas encore de compte MAA Gestion, votre clé de licence figure dans le courriel d'invitation; sinon, écrivez-nous.",
       tarifs: true,
       etapes: false,
       focus: false,
