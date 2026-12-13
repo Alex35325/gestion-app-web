@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://www.ggestionmaa.com/telecharger.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -36,23 +36,33 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.ggestionmaa.com/quickbooks.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ggestionmaa.com/a-propos.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.ggestionmaa.com/securite.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.ggestionmaa.com/contact.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.ggestionmaa.com/soutien.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.ggestionmaa.com/privacy.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
@@ -67,17 +77,17 @@
   </url>
   <url>
     <loc>https://www.ggestionmaa.com/contrat-licence.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.ggestionmaa.com/suppression-compte.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.ggestionmaa.com/avis-employes.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>

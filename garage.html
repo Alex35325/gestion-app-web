@@ -24,6 +24,53 @@
 <meta name="twitter:title" content="Logiciel de gestion pour garage et atelier mécanique — MAA Gestion">
 <meta name="twitter:description" content="Pour les garages du Québec : inventaire de pièces avec seuils de commande, achats aux fournisseurs et factures PDF par courriel; heures des mécaniciens avec l&#x27;option Employés, rentabilité par client avec le forfait Pro. En complément de QuickBooks Online.">
 <meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
+<!-- Données structurées (schema.org) : page et fil d'Ariane; « about » renvoie au
+     logiciel (SoftwareApplication) décrit sur l'accueil (index.html, @id #software). -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.ggestionmaa.com/garage.html#webpage",
+   "url": "https://www.ggestionmaa.com/garage.html",
+   "name": "Logiciel de gestion pour garage et atelier mécanique — MAA Gestion",
+   "description": "Pour les garages du Québec : inventaire de pièces avec seuils de commande, achats aux fournisseurs et factures PDF par courriel; heures des mécaniciens avec l'option Employés, rentabilité par client avec le forfait Pro. En complément de QuickBooks Online.",
+   "inLanguage": "fr-CA",
+   "isPartOf": {
+    "@id": "https://www.ggestionmaa.com/#website"
+   },
+   "about": {
+    "@id": "https://www.ggestionmaa.com/#software"
+   },
+   "publisher": {
+    "@id": "https://www.ggestionmaa.com/#organization"
+   },
+   "breadcrumb": {
+    "@id": "https://www.ggestionmaa.com/garage.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://www.ggestionmaa.com/garage.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://www.ggestionmaa.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Garage et atelier mécanique",
+     "item": "https://www.ggestionmaa.com/garage.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -186,9 +233,11 @@
       <a href="fonctionnalites.html">Fonctionnalités</a>
       <a href="tarifs.html">Tarifs</a>
       <a href="telecharger.html">Téléchargement</a>
+      <a href="quickbooks.html">MAA Gestion et QuickBooks</a>
     </div>
     <div class="footer-col">
       <h4>Entreprise</h4>
+      <a href="a-propos.html">À propos</a>
       <a href="contact.html">Nous joindre</a>
       <a href="soutien.html">Soutien</a>
       <a href="faq.html">Questions fréquentes</a>
@@ -205,7 +254,7 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-inner">
-      <span>© 2026 MAA Gestion inc., faisant affaire sous le nom Groupe Gestion MAA · NEQ 1182555509. Tous droits réservés.</span>
+      <span>© 2026 MAA Gestion inc., faisant affaire sous le nom Groupe Gestion MAA · NEQ 1182555509. Tous droits réservés.<br>2736, chemin Saint-Henri, Mascouche (Québec) J7K 3C3</span>
       <span><a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></span>
     </div>
   </div>
