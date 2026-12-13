@@ -57,7 +57,7 @@
 
 <main class="legal">
   <h1>Politique relative aux témoins (cookies)</h1>
-  <p class="updated">Dernière mise à jour : 12 décembre 2026</p>
+  <p class="updated">Dernière mise à jour : 13 décembre 2026</p>
 
   <p class="lede">Cette page explique ce que ce site Web (www.ggestionmaa.com) dépose dans votre navigateur et quelles autres technologies il utilise. Elle complète notre <a href="privacy.html">Politique de confidentialité</a>.</p>
 
@@ -79,16 +79,19 @@
   <h3 id="formulaire-demo">2.4 Formulaire de demande de démonstration (pages Nous joindre et Tarifs)</h3>
   <p>Rien n'est transmis pendant que vous remplissez le formulaire. Les renseignements saisis ne partent que lorsque vous cliquez sur « Demander ma démonstration » : ils sont alors envoyés à une fonction de nos serveurs (Supabase), qui nous les transmet par courriel. L'envoi se fait sans témoin, et rien n'est conservé dans votre navigateur. Les renseignements recueillis, les fournisseurs en cause et la durée de conservation sont décrits à la <a href="privacy.html#demande-demo">section 3.5 de notre Politique de confidentialité</a>; la communication de renseignements à l'extérieur du Québec, à la <a href="privacy.html#fournisseurs">section 6</a>.</p>
 
-  <h3 id="merci">2.5 Page Merci (après un achat)</h3>
-  <p>La page Merci lit la référence de paiement inscrite dans son adresse et l'envoie à nos serveurs (Supabase) pour vérifier si votre licence est prête, puis l'afficher. Rien n'est conservé dans votre navigateur.</p>
+  <h3 id="achat">2.5 Achat en ligne (page Tarifs)</h3>
+  <p>Rien n'est transmis pendant que vous choisissez votre forfait. Quand vous cliquez sur « S'abonner », le forfait choisi, le nombre d'utilisateurs, les options, la facturation (mensuelle ou annuelle) et le courriel saisi sont envoyés à une fonction de nos serveurs (Supabase), qui prépare la page de paiement. Votre navigateur est ensuite dirigé vers la page de paiement de <strong>Stripe</strong> (checkout.stripe.com). Ce site ne dépose aucun témoin, mais Stripe dépose sur sa propre page ses témoins, notamment pour prévenir la fraude, selon ses règles : voir la <a href="https://stripe.com/legal/cookies-policy" rel="noopener">politique de Stripe sur les témoins</a>. Les renseignements de carte sont saisis chez Stripe et ne passent jamais par nos serveurs.</p>
 
-  <h3 id="bienvenue">2.6 Page Bienvenue (choix du mot de passe)</h3>
+  <h3 id="merci">2.6 Page Merci (après un achat)</h3>
+  <p>La page Merci lit la référence de la session de paiement Stripe inscrite dans son adresse, l'efface aussitôt de l'adresse, puis l'envoie à nos serveurs (Supabase) pour vérifier si votre licence est prête et l'afficher. Pour pouvoir recharger la page sans perdre cette référence, elle la garde dans le <strong>stockage de session</strong> du navigateur (clé « maa-merci-session ») : ce stockage est propre à l'onglet, n'est jamais transmis à personne d'autre, et est effacé quand vous fermez l'onglet (ou plus tôt, si l'achat est refusé ou que la clé ne peut plus être affichée). Ce n'est pas un témoin, et il ne sert ni à vous suivre ni à vous identifier.</p>
+
+  <h3 id="bienvenue">2.7 Page Bienvenue (choix du mot de passe)</h3>
   <p>Cette page s'ouvre à partir d'un lien reçu par courriel. Elle envoie à notre fournisseur d'authentification (Supabase) le jeton contenu dans le lien, pour le vérifier, puis le mot de passe que vous choisissez. Votre session de connexion est gardée seulement en mémoire, dans la page ouverte : elle n'est enregistrée ni dans un témoin ni dans le stockage du navigateur, et elle disparaît dès que vous quittez la page ou fermez l'onglet. Au chargement, la bibliothèque de Supabase (hébergée sur ce site) vérifie que le stockage local du navigateur fonctionne en y écrivant une clé de test technique (« lswt-… »), qu'elle efface aussitôt.</p>
 
-  <h3 id="quickbooks">2.7 Connexion à QuickBooks</h3>
+  <h3 id="quickbooks">2.8 Connexion à QuickBooks</h3>
   <p>Lorsque vous connectez QuickBooks Online au logiciel, Intuit vous renvoie vers une page de ce site qui redirige aussitôt votre navigateur vers le logiciel MAA Gestion installé sur votre ordinateur (adresse locale « localhost »). Rien n'est conservé dans votre navigateur. Voir la <a href="privacy.html#quickbooks">section 14 de notre Politique de confidentialité</a>.</p>
 
-  <h3 id="autres-sites">2.8 Liens vers d'autres sites</h3>
+  <h3 id="autres-sites">2.9 Liens vers d'autres sites</h3>
   <p>Certains liens mènent à d'autres sites, par exemple Google Play pour l'application mobile ou GitHub pour le fichier d'installation. Une fois sur ces sites, leurs propres règles sur les témoins s'appliquent.</p>
 
   <h2 id="identification-localisation-profilage">3. Technologies permettant de vous identifier, de vous localiser ou d'effectuer un profilage</h2>
@@ -106,7 +109,7 @@
   <h2 id="questions">7. Questions</h2>
   <div class="info-box">
     <p><strong>Alexandre Poupart</strong>, Responsable de la protection des renseignements personnels<br>
-    Groupe Gestion MAA — 2736, chemin Saint-Henri, Mascouche (Québec) J7K 3C3<br>
+    MAA Gestion inc., faisant affaire sous le nom Groupe Gestion MAA — 2736, chemin Saint-Henri, Mascouche (Québec) J7K 3C3<br>
     Courriel : <a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></p>
   </div>
 </main>
@@ -123,7 +126,7 @@
         </svg>
         <span class="brand-word"><b>MAA</b><span> Gestion</span></span>
       </a>
-      <p>Logiciel de gestion tout-en-un pour la PME : clients, véhicules, employés, inventaire, comptabilité et projets, avec saisie assistée par intelligence artificielle.</p>
+      <p>Logiciel de gestion tout-en-un pour la PME : clients, facturation, inventaire et achats; véhicules, employés et projets en option. Saisie assistée par intelligence artificielle.</p>
     </div>
     <div class="footer-col">
       <h4>Produit</h4>
@@ -149,7 +152,7 @@
   </div>
   <div class="footer-bottom">
     <div class="footer-inner">
-      <span>© 2026 Groupe Gestion MAA (MAA Gestion) · NEQ 1182555509. Tous droits réservés.</span>
+      <span>© 2026 MAA Gestion inc., faisant affaire sous le nom Groupe Gestion MAA · NEQ 1182555509. Tous droits réservés.</span>
       <span><a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></span>
     </div>
   </div>
