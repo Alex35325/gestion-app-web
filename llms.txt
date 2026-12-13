@@ -36,4 +36,5 @@ Ce que MAA Gestion ne fait pas :
 
 - [Soutien](https://www.ggestionmaa.com/soutien.html): comment joindre le soutien et quoi inclure dans votre message.
 - [Politique de confidentialité](https://www.ggestionmaa.com/privacy.html): renseignements traités, fournisseurs et lieux d'hébergement, droits (Loi 25, LPRPDE).
+- [Témoins (cookies)](https://www.ggestionmaa.com/cookies.html): le site ne dépose aucun témoin (cookie) et n'utilise aucun outil de mesure d'audience, de publicité ou de profilage, d'où l'absence de bandeau de consentement. Détail, page par page, de ce qui est transmis et à qui (hébergement GitHub Pages, page Téléchargement, formulaire de démonstration, pages Merci et Bienvenue, connexion à QuickBooks).
 - [Conditions d'utilisation](https://www.ggestionmaa.com/terms.html): abonnement, renouvellement, remboursement et fin de l'abonnement.
