@@ -14,7 +14,7 @@ Ce que MAA Gestion ne fait pas :
 
 ## Pages principales
 
-- [Accueil](https://www.ggestionmaa.com/): présentation de MAA Gestion, logiciel de gestion tout-en-un pour PME (clients, facturation, inventaire, achats, véhicules, employés, projets).
+- [Accueil](https://www.ggestionmaa.com/): présentation de MAA Gestion, logiciel de gestion tout-en-un pour PME (clients, facturation, inventaire et achats; véhicules, employés et projets en option).
 - [Fonctionnalités](https://www.ggestionmaa.com/fonctionnalites.html): chaque module en détail, avec le forfait ou l'option qui le comprend.
 - [Tarifs](https://www.ggestionmaa.com/tarifs.html): en dollars canadiens, taxes en sus. Essentiel 149 $ par mois (1 490 $ par année), 3 utilisateurs inclus, avec options Flotte et entretien 54 $ par mois (540 $ par année), Projets 28 $ par mois (280 $ par année) et Employés 22 $ par mois (220 $ par année). Pro 299 $ par mois (2 990 $ par année), 8 utilisateurs inclus, les trois options comprises, plus la rentabilité et le flux de trésorerie. Utilisateur supplémentaire 25 $ par mois (250 $ par année). Facturation annuelle : 10 mois payés pour 12. Plus de 20 utilisateurs : forfait sur mesure, sur soumission.
 - [Questions fréquentes](https://www.ggestionmaa.com/faq.html): QuickBooks, SEV et DCE, paie, secteurs, Windows et Android, langues, hébergement des données et Loi 25, sauvegardes, double authentification, prix, essai, annulation et soutien.

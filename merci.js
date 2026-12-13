@@ -125,7 +125,7 @@
     entete("Merci pour votre achat!", "Votre abonnement à MAA Gestion est enregistré.");
     afficherMessage({
       titre: "La clé n'est plus affichée ici",
-      texte: texte || "Pour votre sécurité, la clé n'est plus affichée sur cette page. Elle se trouve dans le courriel d'invitation; sinon, écrivez-nous.",
+      texte: texte || "Pour votre sécurité, la clé n'est plus affichée sur cette page. Pour un nouveau compte, elle se trouve dans le courriel d'invitation; sinon, écrivez-nous.",
       etapes: true,
       note: "Vérifiez aussi vos courriels indésirables. En nous écrivant, indiquez le courriel utilisé lors de l'achat.",
       objet: "Clé de licence - MAA Gestion",
@@ -136,7 +136,7 @@
   function delaiDepasse() {
     afficherMessage({
       titre: "Votre licence prend plus de temps que prévu",
-      texte: "Si votre paiement a été accepté, votre licence sera créée : la clé figurera dans le courriel d'invitation (nouveaux clients) et sur cette page pendant une heure. Vérifiez de nouveau dans quelques instants, ou écrivez-nous.",
+      texte: "Si votre paiement a été accepté, votre licence sera créée : la clé figurera dans le courriel d'invitation (nouveaux comptes) et sur cette page pendant une heure. Vérifiez de nouveau dans quelques instants, ou écrivez-nous.",
       reessayer: true,
       etapes: true,
       objet: "Clé de licence non reçue",
@@ -226,7 +226,7 @@
     entete("Confirmation d'achat", "");
     afficherMessage({
       titre: "Aucun achat à afficher",
-      texte: "Cette page s'affiche juste après un paiement sur la page Tarifs. Si vous venez de payer, votre clé de licence figure dans le courriel d'invitation; sinon, écrivez-nous.",
+      texte: "Cette page s'affiche juste après un paiement sur la page Tarifs. Si vous venez de payer avec un nouveau compte, votre clé de licence figure dans le courriel d'invitation; sinon, écrivez-nous.",
       tarifs: true,
       etapes: false,
       focus: false,
