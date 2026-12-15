@@ -104,6 +104,8 @@
   --dur-page: 200ms;       /* fondu enchaîné entre deux pages */
   --dur-pulse: 520ms;      /* petite pulsation de confirmation */
   --stagger: 30ms;         /* décalage entre éléments d'une liste */
+  --dur-chart: 800ms;      /* graphique du héros : barres qui montent, anneau qui se remplit */
+  --stagger-chart: 60ms;   /* décalage entre deux mois de l'histogramme du héros */
   --reveal-shift: 12px;    /* distance parcourue par une apparition */
   --pulse-ring: color-mix(in srgb, var(--teal) 35%, transparent);
 }
@@ -146,12 +148,12 @@ img, svg { max-width: 100%; display: block; }
 
 /* Chiffres tabulaires (2026-12-12, demandé explicitement) là où des chiffres
    se comparent ou changent : prix et récapitulatif de Tarifs (anciennes et
-   nouvelles classes de la grille), statistiques de l'aperçu, tableaux. Pas
-   sur le texte courant. Note : Fraunces (fonts/) n'a pas de chiffres
+   nouvelles classes de la grille), tableaux. L'illustration du tableau de
+   bord du héros (.tdb) a sa propre règle. Pas sur le texte courant. Note : Fraunces (fonts/) n'a pas de chiffres
    tabulaires dans le sous-ensemble hébergé ; la règle agit sur la police
    système et ne change rien aux grands chiffres en Fraunces. */
 .plan-price, .plan-option-price, .plan-option-seats, .addon-price,
-.recap, .recap-total, .mock-stat .v, .legal-table td, .req-table td {
+.recap, .recap-total, .legal-table td, .req-table td {
   font-variant-numeric: tabular-nums;
 }
 
@@ -420,8 +422,8 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 48px;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
   align-items: center;
 }
 .hero h1 { font-size: 46px; margin-bottom: 16px; }
@@ -430,14 +432,12 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
 .hero-trust { font-size: 13.5px; color: var(--text-faint); display: flex; align-items: center; gap: 8px; }
 .hero-trust svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--teal); }
 
-.hero-art { position: relative; }
-
 @media (max-width: 900px) {
   .hero { padding: 44px 0 16px; }
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
   .hero h1 { font-size: 34px; }
   .hero-lede { max-width: none; }
-  .hero-art { order: -1; width: 100%; max-width: 420px; margin: 0 auto; }
+  .hero-art { order: -1; width: 100%; max-width: 560px; margin: 0 auto; }
 }
 
 /* Les éléments de grille ont min-width: auto par défaut — sans ce 0, le
@@ -445,77 +445,388 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
    courriel) élargissait toute la colonne au-delà de l'écran sur mobile. */
 .hero-grid > *, .contact-grid > *, .included-grid > * { min-width: 0; }
 
-/* ---------- Illustration tableau de bord (décorative, stylisée) ---------- */
+/* ---------- Illustration tableau de bord (décorative) ----------
+   Aperçu HTML/CSS du tableau de bord du logiciel après la refonte « bleu
+   satiné » (2026-12-15, rendus rendus-m3-ara-v2/v3) : blanc plat, menu à
+   gauche avec la bande de couleur de 3 px de chaque module, pilule satinée
+   sur l'élément choisi, titres Fraunces. N'y mettre QUE des blocs qui
+   existent dans le logiciel (règle d'Alex) : cartes Revenus / Dépenses /
+   Marge, histogramme revenus vs dépenses, anneau Objectif, Aujourd'hui,
+   alertes, Activité récente. Chiffres d'exemple, cohérents entre eux.
+   Taille de police fixe en px : c'est une image, pas du texte courant.
+   Simplifié selon la largeur de l'illustration (requêtes de conteneur). */
 
-.mock {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  padding: 18px;
-  transform: rotate(-1.2deg);
+.hero-art { position: relative; container-type: inline-size; }
+/* Grand écran : l'illustration déborde un peu de sa colonne vers la marge de
+   droite pour garder le menu latéral ET des cartes de chiffres lisibles. */
+@media (min-width: 1200px) {
+  .hero-art { margin-right: -32px; }
 }
-.mock-bar {
+
+.tdb {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tdb ul { list-style: none; margin: 0; padding: 0; }
+.tdb svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Menu : fond #F5F7FB, filet à droite, bande de 3 px de la couleur du module
+   (--band), icône dans la même couleur ; l'élément choisi en pilule satinée. */
+.tdb-menu {
+  background: var(--surface-alt);
+  border-right: 1px solid var(--border);
+  padding: 0 6px 12px 0;
+}
+.tdb-brand, .tdb-mobile-brand { display: flex; align-items: center; gap: 7px; }
+.tdb-brand { height: 40px; padding-left: 12px; margin-bottom: 4px; }
+.tdb-burger {
+  position: relative;
+  width: 11px;
+  height: 9px;
+  border-top: 1.5px solid var(--text);
+  border-bottom: 1.5px solid var(--text);
+  flex-shrink: 0;
+}
+.tdb-burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.25px;
+  border-top: 1.5px solid var(--text);
+}
+.tdb-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--satin);
+  color: var(--on-accent);
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.tdb-logo::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.tdb-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+.tdb-menu ul { display: flex; flex-direction: column; gap: 2px; }
+.tdb-menu li {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 14px;
+  height: 25px;
+  padding: 0 4px 0 12px;
+  font-size: 10.5px;
+  color: #2B3440;                     /* 11,7:1 sur le menu */
+  white-space: nowrap;
 }
-.mock-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
-.mock-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 12px;
-}
-.mock-stat {
-  background: var(--surface-alt);
-  border-radius: var(--radius-sm);
-  padding: 12px;
-}
-.mock-stat .k { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
-.mock-stat .v { font-family: "Fraunces", serif; font-weight: 700; font-size: 19px; color: var(--accent-dark); margin-top: 2px; }
-.mock-chart {
-  background: var(--surface-alt);
-  border-radius: var(--radius-sm);
-  padding: 14px 14px 10px;
-  display: flex;
-  align-items: flex-end;
-  gap: 7px;
-  height: 96px;
-}
-.mock-chart i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--teal), var(--accent)); opacity: 0.85; }
-.mock-rows { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-.mock-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-soft); }
-.mock-row .chip { width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0; }
-.mock-row .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
-.mock-row .bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
-.mock-badge {
+.tdb-menu li::before {
+  content: "";
   position: absolute;
-  bottom: -16px;
-  right: -14px;
-  background: var(--accent-dark);
-  color: var(--on-accent);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  box-shadow: var(--shadow-lg);
-  font-size: 12.5px;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--band);
+}
+.tdb-menu li svg { width: 12px; height: 12px; flex-shrink: 0; color: var(--band); stroke-width: 2.2; }
+.tdb-menu li.is-active {
+  margin-left: 6px;
+  padding-left: 8px;
+  border-radius: 7px;
+  background: var(--satin);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.14);
+  color: var(--on-accent);            /* 5,13:1 au plus bas sur le satin */
   font-weight: 600;
+}
+.tdb-menu li.is-active::before { left: -6px; }
+.tdb-menu li.is-active svg { color: var(--on-accent); }
+
+/* Contenu */
+.tdb-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0 12px 14px;
+}
+.tdb-top {
   display: flex;
   align-items: center;
   gap: 8px;
-  transform: rotate(1.5deg);
+  height: 30px;
+  margin: 0 -12px 2px;
+  padding: 0 12px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
 }
-.mock-badge svg { width: 16px; height: 16px; color: var(--accent-soft); flex-shrink: 0; }
+.tdb-mobile-brand { display: none; }
+.tdb-note { font-size: 10px; color: var(--text-faint); white-space: nowrap; }   /* 5,3:1 */
+.tdb-tools { margin-left: auto; display: flex; gap: 10px; color: var(--text-soft); }
+.tdb-tools svg { width: 12px; height: 12px; }
+.tdb-head { display: flex; flex-direction: column; }
+.tdb-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--text);
+}
+.tdb-sub { font-size: 10.5px; color: var(--text-soft); }
 
-/* Doit rester APRÈS les règles .mock-* ci-dessus (même spécificité : c'est
-   l'ordre dans le fichier qui départage). */
-@media (max-width: 420px) {
-  .mock { padding: 14px; }
-  .mock-grid { gap: 6px; }
-  .mock-stat { padding: 10px 8px; }
-  .mock-stat .k { font-size: 10px; }
-  .mock-stat .v { font-size: clamp(12px, 3.6vw, 15px); white-space: nowrap; }
+/* Cartes de chiffres : blanches, halo de la couleur de la carte dans le
+   coin, petit carré pastel avec l'icône en couleur (--ink / --tint). */
+.tdb-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.tdb-kpi, .tdb-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: var(--shadow-sm);
+  background: var(--card);
+}
+.tdb-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 7px;
+  background:
+    radial-gradient(90% 80% at 100% 0%, color-mix(in srgb, var(--tint) 75%, transparent), transparent 70%),
+    var(--card);
+}
+.tdb-kpi-ico {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  background: var(--tint);
+  color: var(--ink);
+}
+.tdb-kpi-ico svg { width: 11px; height: 11px; stroke-width: 2.4; }
+.tdb-kpi-k {
+  padding-right: 22px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #2B3440;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tdb-kpi-v {
+  margin-top: 5px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.tdb-kpi-t { margin-top: 3px; font-size: 10px; font-weight: 600; color: var(--accent); white-space: nowrap; }  /* 5,6:1 */
+.tdb-kpi-t.is-neg { color: #B3361F; }                                                                       /* 5,8:1 */
+.tdb-spark { width: 100%; height: 14px; margin-top: 5px; color: var(--ink); }
+.tdb-spark polyline { stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+
+.tdb-row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 7px; }
+.tdb-row-b { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.tdb-card { padding: 9px 10px 10px; }
+.tdb-card-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--text);
+}
+.tdb-card-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; }
+
+/* Histogramme revenus vs dépenses (6 mois). --h : hauteur de la barre ;
+   --i : rang du mois, sert au décalage de l'animation d'entrée. */
+.tdb-legend { display: flex; gap: 8px; font-size: 10px; color: var(--text-soft); }
+.tdb-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.tdb-legend span::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--bar); }
+.tdb .is-rev { --bar: var(--accent); }
+.tdb .is-dep { --bar: var(--brick); }       /* barres : 5:1 sur la carte */
+.tdb-plot {
+  display: flex;
+  height: 96px;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--border-strong);
+  background-image: linear-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+.tdb-pair { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+.tdb-bar {
+  display: block;
+  width: 34%;
+  max-width: 12px;
+  height: var(--h);
+  border-radius: 3px 3px 0 0;
+  background: var(--bar);
+  transform-origin: 50% 100%;
+}
+.tdb-months { display: flex; margin-top: 3px; }
+.tdb-months span { flex: 1; text-align: center; font-size: 10px; color: var(--text-faint); }
+
+/* Anneau Objectif : piste grise, arc en satin (mêmes arrêts que --satin),
+   point blanc au départ. --pct : pourcentage atteint. */
+.tdb-goal { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tdb-goal .tdb-card-title { align-self: flex-start; }
+.tdb-ring { position: relative; width: 86px; height: 86px; margin: 6px 0 5px; }
+.tdb-ring svg { width: 100%; height: 100%; }
+.tdb-ring-track { stroke: #E2E7EE; stroke-width: 10; }
+.tdb-ring-arc {
+  stroke-width: 10;
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: calc(100 - var(--pct));
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.tdb .tdb-ring-dot { fill: #FFFFFF; stroke: none; }
+.tdb-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tdb-ring-label b { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 17px; line-height: 1.1; }
+.tdb-ring-label small { font-size: 9.5px; color: var(--text-soft); }
+.tdb-goal-sum { font-size: 10px; color: var(--text-soft); white-space: nowrap; }
+.tdb-goal-sum b { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 12px; color: var(--text); }
+
+/* Alertes (pastilles du tableau de bord) */
+.tdb-alerts { display: flex; flex-wrap: wrap; gap: 6px; }
+.tdb-alerts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.tdb-alerts span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.tdb-alerts .is-late { background: #FBE4DF; color: #8A2A1C; }     /* 7,1:1 */
+.tdb-alerts .is-watch { background: #FBEBD2; color: var(--gold-ink); } /* 5,3:1 */
+
+/* Aujourd'hui, Activité récente */
+.tdb-today li { margin-top: 3px; font-size: 10.5px; color: var(--text-soft); }
+.tdb-activity ul { margin-top: 3px; }
+.tdb-activity li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-top: 1px solid var(--border);
+  font-size: 10.5px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.tdb-activity li:first-child { border-top: 0; }
+.tdb-activity .is-in { color: var(--accent); font-weight: 600; }
+.tdb-activity .is-out { color: #B3361F; font-weight: 600; }
+
+.tdb-badge {
+  position: absolute;
+  bottom: -16px;
+  right: -14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border-radius: var(--radius-md);
+  background: var(--satin);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-lg);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.tdb-badge svg { width: 16px; height: 16px; color: var(--on-accent-soft); flex-shrink: 0; }
+
+/* Illustration étroite (tablette, téléphone) : le menu se replie derrière ☰
+   comme dans le logiciel ; puis on retire ce qui deviendrait illisible. */
+@container (max-width: 565px) {
+  .tdb { grid-template-columns: minmax(0, 1fr); }
+  .tdb-menu { display: none; }
+  .tdb-mobile-brand { display: flex; }
+  .tdb-note { margin-left: auto; }
+  .tdb-tools { display: none; }
+  .tdb-top { height: 34px; }
+}
+@container (max-width: 420px) {
+  .tdb-main { gap: 8px; padding: 0 10px 34px; }   /* place pour l'étiquette IA */
+  .tdb-top { margin: 0 -10px 2px; padding: 0 10px; }
+  .tdb-kpis { gap: 6px; }
+  .tdb-kpi { padding: 8px 8px 7px; }
+  .tdb-kpi-ico { display: none; }
+  .tdb-kpi-k { padding-right: 0; }
+  .tdb-kpi-v { font-size: 15px; }
+  .tdb-more, .tdb-spark, .tdb-row-b, .tdb-legend { display: none; }
+  .tdb-row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 6px; }
+  .tdb-plot { height: 84px; }
+  .tdb-ring { width: 84px; height: 84px; }
+  .tdb-ring-label small { font-size: 9px; }
+  .tdb-badge { right: -6px; padding: 10px 13px; font-size: 12px; }
+}
+@container (max-width: 300px) {
+  .tdb-kpi-k { white-space: normal; min-height: 2.7em; }
+  .tdb-kpi-v { font-size: 13.5px; }
+  .tdb-months span:nth-child(even) { visibility: hidden; }
+  .tdb-ring { width: 72px; height: 72px; }
+  .tdb-ring-label small { display: none; }
+  .tdb-goal-sum { white-space: normal; }
+}
+
+/* Entrée : les barres montent (transform) et l'anneau se remplit
+   (stroke-dashoffset), une seule fois au chargement, courbe --ease-out sans
+   rebond. L'état de repos des règles ci-dessus EST l'état final : sans
+   animation (mouvement réduit, impression), tout est déjà en place.
+   Points d'accroche pour un passage d'animations : .tdb-bar (--i : rang du
+   mois, --h : hauteur), .tdb-ring-arc (--pct), images clés tdb-grow /
+   tdb-fill, jetons --dur-chart et --stagger-chart dans :root. */
+@keyframes tdb-grow { from { transform: scaleY(0); } }
+@keyframes tdb-fill { from { stroke-dashoffset: 100; } }
+.tdb-bar {
+  animation: tdb-grow var(--dur-chart) var(--ease-out) calc(var(--stagger-chart) * (var(--i, 0) + 1)) backwards;
+}
+.tdb-ring-arc {
+  animation: tdb-fill calc(var(--dur-chart) * 1.5) var(--ease-out) var(--stagger-chart) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdb-bar, .tdb-ring-arc { animation: none; }
 }
 
 /* ---------- Sections génériques ---------- */
