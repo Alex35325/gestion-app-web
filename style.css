@@ -1,11 +1,12 @@
 /* MAA Gestion — site vitrine
-   Palette et typographie reprises telles quelles du logiciel (voir
-   GestionApp/Theme/Colors.xaml et Theme/Fonts.xaml) : papier ivoire + encre
-   pin ("Atelier"), Fraunces pour les titres. Un seul thème (clair, chaleureux)
-   — c'est le vrai visuel du produit, pas une palette générique.
-   Palette « vive » depuis le 2026-09-26 (demandé explicitement : « plus de
-   couleurs vives, plus joyeux, moderne mais professionnel ») : sarcelle, or,
-   terre cuite, brique et prune plus franches, mêmes valeurs que le logiciel. */
+   Palette « bleu satiné » depuis le 2026-12-15 (demandé explicitement : le
+   même bleu que le logiciel, préréglage « Ara » #3466A8 inspiré du film
+   HEXIS « Bleu Ara Métallisé Satin »). Blancs légèrement bleutés (cartes
+   #FAFBFD, surface secondaire #F5F7FB, page #F1F4F9), textes neutres un peu
+   froids, filets et ombres bleu ardoise. Fraunces pour les titres. Un seul
+   thème clair. Les encres de module (or, terre cuite, brique, prune) ne
+   servent plus qu'à distinguer les modules et leurs icônes.
+   Palette précédente : « Atelier » (papier ivoire + encre pin, 2026-09-26). */
 
 /* Police Fraunces hébergée sur ce site (fonts/, licence SIL OFL 1.1 : voir
    fonts/OFL.txt) plutôt que chez Google Fonts : aucune requête vers un tiers
@@ -30,35 +31,54 @@
 }
 
 :root {
-  --accent: #1F4D3A;
-  --accent-dark: #153729;
-  --accent-soft: #DFEEE3;
-  --teal: #1E8577;
+  /* Bleu Ara : texte blanc dessus = 5,81:1. --accent-dark sert aux titres
+     (9,95:1 sur la page), --accent-soft aux pastilles (titres dessus 9,20:1).
+     --teal devient un bleu pétrole voisin (5,11:1 sur la page) : survol des
+     liens, anneaux de focus, filets « réussite ». */
+  --accent: #3466A8;
+  --accent-dark: #1E3D66;
+  --accent-soft: #E3ECF7;
+  --accent-line: #C3D4EB;
+  --teal: #1F6F8F;
   --gold: #D9A441;
   --gold-ink: #7E5A08;
   --terracotta: #D9771B;
   --brick: #C2402D;
   --plum: #8A4A8F;
 
-  --surface: #F8F4E8;
-  --surface-alt: #F2ECDC;
-  --card: #FFFDF8;
-  /* Bordures en encre transparente (2026-12-12, demandé explicitement) :
-     l'encre sépia de --gold-ink à 20 % donne le même filet que l'ancien
-     #E6DCC3 sur les cartes ivoire, mais se fond aussi sur les fonds doux,
-     colorés ou translucides (en-tête) au lieu d'y poser un trait beige.
-     --border-strong : même encre, pour le survol (ancien #D8CBA8 / #D1C29C).
-     rgba plutôt que color-mix : un navigateur qui ignorerait color-mix
-     tracerait les bordures dans la couleur du texte. */
-  --border: rgba(126, 90, 8, 0.2);
-  --border-strong: rgba(126, 90, 8, 0.34);
-  --text: #2B2417;
-  --text-soft: #5C5748;
-  --text-faint: #8A8371;
+  /* Satin (même recette que le logiciel, ThemePalette.ResolveFinish) :
+     dégradé DIAGONAL à 7 arrêts autour de l'accent — deux plis un peu plus
+     sombres et, entre eux, une bande bleu-vert douce. Bande inclinée à ≈ 57°.
+     Chaque arrêt garde au moins 4,5:1 avec le texte blanc (de 5,13 à 7,18). */
+  --satin: linear-gradient(123deg,
+    #2D5C9C 0%, #3466A8 18%, #2B5894 36%, #33739F 50%,
+    #2B5894 64%, #3466A8 82%, #2D5C9C 100%);
+  --on-accent: #FFFFFF;          /* texte et icônes sur l'accent et le satin */
+  --on-accent-soft: #F0F4FA;     /* texte d'appoint sur le satin (≥ 4,6:1) */
+  --on-accent-line: rgba(255, 255, 255, 0.5);
+  --on-accent-hover: rgba(255, 255, 255, 0.12);
 
-  --shadow-sm: 0 1px 2px rgba(43, 36, 23, 0.06);
-  --shadow-md: 0 8px 24px rgba(21, 55, 41, 0.10);
-  --shadow-lg: 0 18px 48px rgba(21, 55, 41, 0.16);
+  --surface: #F1F4F9;
+  --surface-alt: #F5F7FB;
+  --card: #FAFBFD;
+  --header-bg: rgba(241, 244, 249, 0.88);
+  /* Filets en encre bleu ardoise transparente (même principe que l'ancien
+     filet sépia : se fond aussi sur les fonds doux ou translucides).
+     --border-strong : même encre, pour le survol. rgba plutôt que color-mix :
+     un navigateur qui ignorerait color-mix tracerait les bordures dans la
+     couleur du texte. --field-border : bord des champs de saisie, opaque,
+     ≥ 3:1 sur la page, la surface secondaire et les cartes (WCAG 1.4.11). */
+  --border: rgba(52, 72, 105, 0.14);
+  --border-strong: rgba(52, 72, 105, 0.28);
+  --field-border: #7A8494;
+  --focus-ring: rgba(52, 102, 168, 0.2);
+  --text: #1B2430;
+  --text-soft: #4B5563;
+  --text-faint: #5E6876;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 8px 24px rgba(23, 43, 77, 0.10);
+  --shadow-lg: 0 18px 48px rgba(23, 43, 77, 0.16);
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -176,11 +196,11 @@ img, svg { max-width: 100%; display: block; }
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--teal), var(--accent-dark));
-  color: #F8F4E8;
+  background: var(--satin);
+  color: var(--on-accent);
   box-shadow: var(--shadow-md);
 }
-.btn-primary:hover { color: #fff; box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+.btn-primary:hover { color: var(--on-accent); box-shadow: var(--shadow-lg); transform: translateY(-1px); }
 
 .btn-secondary {
   background: transparent;
@@ -216,7 +236,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(248, 244, 232, 0.88);
+  background: var(--header-bg);
   backdrop-filter: blur(10px) saturate(1.1);
   border-bottom: 1px solid var(--border);
 }
@@ -469,13 +489,13 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
 .mock-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-soft); }
 .mock-row .chip { width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0; }
 .mock-row .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
-.mock-row .bar span { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
+.mock-row .bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .mock-badge {
   position: absolute;
   bottom: -16px;
   right: -14px;
   background: var(--accent-dark);
-  color: #F8F4E8;
+  color: var(--on-accent);
   border-radius: var(--radius-md);
   padding: 12px 16px;
   box-shadow: var(--shadow-lg);
@@ -486,7 +506,7 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
   gap: 8px;
   transform: rotate(1.5deg);
 }
-.mock-badge svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
+.mock-badge svg { width: 16px; height: 16px; color: var(--accent-soft); flex-shrink: 0; }
 
 /* Doit rester APRÈS les règles .mock-* ci-dessus (même spécificité : c'est
    l'ordre dans le fichier qui départage). */
@@ -554,7 +574,7 @@ section[id] { scroll-margin-top: 40px; }
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 14px;
 }
-.feature-icon svg { width: 19px; height: 19px; color: #fff; }
+.feature-icon svg { width: 19px; height: 19px; color: var(--on-accent); }
 .feature-card h3 { font-size: 16px; margin-bottom: 6px; }
 .feature-card p { font-size: 13.8px; color: var(--text-soft); margin: 0; }
 
@@ -565,13 +585,14 @@ section[id] { scroll-margin-top: 40px; }
   .feature-grid { grid-template-columns: 1fr; }
 }
 
-/* Teintes d'icônes — la même famille d'encres "Atelier" que le logiciel */
-.ic-accent { background: linear-gradient(135deg, var(--teal), var(--accent-dark)); }
+/* Teintes d'icônes — l'accent en satin ; les autres encres distinguent les
+   modules, comme dans le logiciel. */
+.ic-accent { background: var(--satin); }
 .ic-gold { background: linear-gradient(135deg, #E4B65B, var(--gold-ink)); }
 .ic-terracotta { background: linear-gradient(135deg, #D97C3F, var(--terracotta)); }
 .ic-plum { background: linear-gradient(135deg, #96628A, var(--plum)); }
 .ic-brick { background: linear-gradient(135deg, #B85446, var(--brick)); }
-.ic-teal { background: linear-gradient(135deg, #3C8A7E, var(--teal)); }
+.ic-teal { background: linear-gradient(135deg, var(--accent), var(--teal)); }
 
 /* ---------- Étapes ---------- */
 
@@ -601,17 +622,23 @@ section[id] { scroll-margin-top: 40px; }
 /* ---------- Bandeau CTA ---------- */
 
 .cta-band {
-  background: linear-gradient(135deg, var(--accent-dark), var(--teal));
+  background: var(--satin);
   border-radius: var(--radius-lg);
   padding: 52px 40px;
-  color: #F8F4E8;
+  color: var(--on-accent);
   text-align: center;
 }
-.cta-band h2 { color: #F8F4E8; font-size: 28px; }
-.cta-band p { color: #DCE9E1; max-width: 480px; margin: 0 auto 26px; }
+.cta-band h2 { color: var(--on-accent); font-size: 28px; }
+.cta-band p { color: var(--on-accent-soft); max-width: 480px; margin: 0 auto 26px; }
 .cta-band .hero-ctas { justify-content: center; }
-.cta-band .btn-secondary { border-color: rgba(248,244,232,0.4); color: #F8F4E8; }
-.cta-band .btn-secondary:hover { background: rgba(248,244,232,0.12); border-color: #F8F4E8; }
+.cta-band .btn-secondary { border-color: var(--on-accent-line); color: var(--on-accent); }
+.cta-band .btn-secondary:hover { background: var(--on-accent-hover); border-color: var(--on-accent); color: var(--on-accent); }
+/* Sur le satin, le bouton principal passe en blanc (satin sur satin ne se
+   détacherait pas) : titre foncé dessus, 10,7:1. */
+.cta-band .btn-primary { background: var(--card); color: var(--accent-dark); }
+.cta-band .btn-primary:hover { color: var(--accent-dark); }
+/* Sur le satin, l'anneau de focus bleu pétrole ne se verrait pas : blanc. */
+.cta-band .btn:focus-visible { outline-color: var(--on-accent); }
 
 @media (max-width: 600px) { .cta-band { padding: 40px 22px; } }
 
@@ -869,7 +896,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .note-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--gold);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-md);
   padding: 22px 24px;
 }
@@ -935,7 +962,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   font-size: 15px;
   color: var(--text);
   background: var(--surface);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--field-border);
   border-radius: var(--radius-sm);
   padding: 11px 13px;
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
@@ -944,7 +971,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .field input:focus, .field textarea:focus, .field select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.15);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .form-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -1022,7 +1049,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   height: 1px;
   pointer-events: none;
 }
-.segmented label:has(input:checked) { background: var(--accent); color: #fff; }
+.segmented label:has(input:checked) { background: var(--accent); color: var(--on-accent); }
 .segmented label:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 .field input[type="number"] { max-width: 160px; }
@@ -1042,7 +1069,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 }
 .form-success {
   background: var(--accent-soft);
-  border: 1px solid #B9D8C3;
+  border: 1px solid var(--accent-line);
   border-left: 4px solid var(--teal);
   color: var(--accent-dark);
   border-radius: var(--radius-sm);
@@ -1054,7 +1081,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 .soon-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--gold);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-md);
   padding: 26px;
   text-align: center;
@@ -1179,8 +1206,8 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .plan-option.is-featured { box-shadow: var(--shadow-md); }
-.plan-option:hover { border-color: #D1C29C; }
-.plan-option:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.15), var(--shadow-md); }
+.plan-option:hover { border-color: var(--border-strong); }
+.plan-option:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring), var(--shadow-md); }
 .plan-option:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 3px; }
 /* Toute la carte coche le forfait : l'étiquette s'étend sur la carte. */
 .plan-option-head { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
@@ -1262,7 +1289,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   top: -13px;
   right: 20px;
   background: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -1369,7 +1396,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   gap: 10px 14px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--gold);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-sm);
   padding: 11px 14px;
 }
@@ -1432,7 +1459,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   box-shadow: var(--shadow-md);
   padding: 20px 22px;
 }
-.auth-notice-info { border-left-color: var(--gold); }
+.auth-notice-info { border-left-color: var(--accent); }
 .auth-notice .feature-icon { flex-shrink: 0; margin: 2px 0 0; }
 .auth-notice-body { flex: 1 1 auto; min-width: 0; }
 .auth-notice-body p { font-size: 15px; color: var(--text-soft); margin: 0; }
