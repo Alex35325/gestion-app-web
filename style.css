@@ -107,6 +107,17 @@
   --dur-chart: 800ms;      /* graphique du héros : barres qui montent, anneau qui se remplit */
   --stagger-chart: 60ms;   /* décalage entre deux mois de l'histogramme du héros */
   --reveal-shift: 12px;    /* distance parcourue par une apparition */
+  /* Cascade (2026-12-15) : apparitions floues → nettes, cartes en grille,
+     blocs du héros, compteurs. Une grille entière est en place en ≤ 1 s. */
+  --reveal-blur: 6px;      /* flou de départ d'une apparition (→ 0) */
+  --reveal-scale: 0.98;    /* léger zoom de départ, cartes de grille seulement */
+  --stagger-cascade: 60ms; /* décalage entre deux cartes d'une grille ou deux blocs du héros */
+  --dur-count: 1100ms;     /* compteurs du héros (et anneau synchronisé) : 0 → valeur finale */
+  --dur-label: 280ms;      /* fondu d'une étiquette ou d'une pastille après son graphique */
+  --dur-lift-in: 200ms;    /* survol d'une carte : montée */
+  --dur-lift-out: 160ms;   /* survol d'une carte : retour (-20 %) */
+  --lift: 4px;             /* hauteur de la montée au survol d'une carte */
+  --shadow-lift: 0 14px 34px rgba(23, 43, 77, 0.14); /* ombre d'une carte survolée */
   --pulse-ring: color-mix(in srgb, var(--teal) 35%, transparent);
 }
 
@@ -817,14 +828,55 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
    Points d'accroche pour un passage d'animations : .tdb-bar (--i : rang du
    mois, --h : hauteur), .tdb-ring-arc (--pct), images clés tdb-grow /
    tdb-fill, jetons --dur-chart et --stagger-chart dans :root. */
+   Cascade (2026-12-15) : les blocs entrent l'un après l'autre (--tdb-k :
+   rang du bloc, décalé de --stagger-cascade), transparents et flous → nets
+   avec une légère montée ; le menu reste immobile. Chaque graphique part
+   quand sa carte apparaît : barres puis mois en fondu, anneau en même temps
+   que le compteur de son pourcentage (--dur-count, script.js), pastilles
+   « +12 % » en fondu quand le compteur est presque fini. Le tout est en
+   place en ≈ 1,4 s. Le CSS seul joue la cascade (sans JavaScript aussi) ;
+   seuls les compteurs viennent de script.js. */
 @keyframes tdb-grow { from { transform: scaleY(0); } }
 @keyframes tdb-fill { from { stroke-dashoffset: 100; } }
+@keyframes tdb-in {
+  from { opacity: 0; transform: translateY(var(--reveal-shift)); filter: blur(var(--reveal-blur)); }
+}
+@keyframes tdb-fade { from { opacity: 0; } }
+.tdb-head { --tdb-k: 0; }
+.tdb-kpi:nth-child(1) { --tdb-k: 1; }
+.tdb-kpi:nth-child(2) { --tdb-k: 2; }
+.tdb-kpi:nth-child(3) { --tdb-k: 3; }
+.tdb-chart { --tdb-k: 4; }
+.tdb-goal { --tdb-k: 5; }
+.tdb-alerts { --tdb-k: 6; }
+.tdb-today { --tdb-k: 7; }
+.tdb-activity { --tdb-k: 8; }
+.tdb-badge { --tdb-k: 9; }
+.tdb-head, .tdb-kpi, .tdb-card, .tdb-alerts, .tdb-badge {
+  animation: tdb-in var(--dur-reveal) var(--ease-out) calc(var(--stagger-cascade) * var(--tdb-k)) backwards;
+}
+.tdb-kpi-t {
+  animation: tdb-fade var(--dur-label) var(--ease-out) calc(var(--stagger-cascade) * var(--tdb-k) + var(--dur-count) * 0.85) backwards;
+}
 .tdb-bar {
-  animation: tdb-grow var(--dur-chart) var(--ease-out) calc(var(--stagger-chart) * (var(--i, 0) + 1)) backwards;
+  animation: tdb-grow var(--dur-chart) var(--ease-out) calc(var(--stagger-cascade) * var(--tdb-k) + var(--stagger-chart) * (var(--i, 0) + 1)) backwards;
+}
+.tdb-months span:nth-child(2) { --i: 1; }
+.tdb-months span:nth-child(3) { --i: 2; }
+.tdb-months span:nth-child(4) { --i: 3; }
+.tdb-months span:nth-child(5) { --i: 4; }
+.tdb-months span:nth-child(6) { --i: 5; }
+.tdb-months span {
+  animation: tdb-fade var(--dur-label) var(--ease-out) calc(var(--stagger-cascade) * var(--tdb-k) + var(--stagger-chart) * (var(--i, 0) + 1) + var(--dur-chart) * 0.6) backwards;
 }
 .tdb-ring-arc {
-  animation: tdb-fill calc(var(--dur-chart) * 1.5) var(--ease-out) var(--stagger-chart) backwards;
+  animation: tdb-fill var(--dur-count) var(--ease-out) calc(var(--stagger-cascade) * var(--tdb-k)) backwards;
 }
+/* Compteur en cours (script.js) : boîte figée à la largeur de la valeur
+   finale, alignée à droite pour que « $ » ou « % » ne bouge pas — Fraunces
+   n'a pas de chiffres tabulaires dans le sous-ensemble hébergé. */
+.tdb-counting { text-align: right; }
+.tdb-kpi-v.tdb-counting { align-self: flex-start; }
 @media (prefers-reduced-motion: reduce) {
   .tdb-bar, .tdb-ring-arc { animation: none; }
 }
@@ -876,9 +928,16 @@ section[id] { scroll-margin-top: 40px; }
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 22px;
-  transition: box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  transition: box-shadow var(--dur-lift-out) var(--ease-out), transform var(--dur-lift-out) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--border-strong); }
+/* Survol : la carte monte de --lift, ombre plus marquée (montée en
+   --dur-lift-in, retour 20 % plus court). Même règle pour .plan-option. */
+.feature-card:hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(calc(-1 * var(--lift)));
+  border-color: var(--border-strong);
+  transition-duration: var(--dur-lift-in), var(--dur-lift-in), var(--dur-fast);
+}
 .feature-icon {
   width: 38px; height: 38px;
   border-radius: 10px;
@@ -1514,11 +1573,17 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
   border: 2px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px 22px;
-  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-lift-out) var(--ease-out), transform var(--dur-lift-out) var(--ease-out);
 }
 .plan-option.is-featured { box-shadow: var(--shadow-md); }
-.plan-option:hover { border-color: var(--border-strong); }
+.plan-option:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(calc(-1 * var(--lift)));
+  transition-duration: var(--dur-fast), var(--dur-lift-in), var(--dur-lift-in);
+}
 .plan-option:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring), var(--shadow-md); }
+.plan-option:has(input:checked):hover { box-shadow: 0 0 0 3px var(--focus-ring), var(--shadow-lift); }
 .plan-option:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 3px; }
 /* Toute la carte coche le forfait : l'étiquette s'étend sur la carte. */
 .plan-option-head { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
@@ -1821,13 +1886,27 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 
 /* Apparition au défilement. Ce n'est PAS le CSS qui cache le contenu :
    script.js pose .reveal-pending uniquement sur les éléments encore sous la
-   ligne de flottaison. Sans JavaScript, rien n'est jamais masqué. */
-.reveal-pending { opacity: 0; transform: translateY(var(--reveal-shift)); }
-.reveal-in {
-  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
-  transition-delay: var(--reveal-delay, 0s);
+   ligne de flottaison. Sans JavaScript, rien n'est jamais masqué.
+   Départ : transparent, un peu plus bas et flou (--reveal-blur) ; les
+   cartes de grille partent aussi d'un léger zoom arrière (--reveal-scale).
+   Dans une grille, script.js donne à chaque carte son rang (--i : gauche →
+   droite, rangée par rangée) et la décale de --stagger-cascade. Une fois
+   l'apparition finie, script.js retire ces classes : plus de filtre ni de
+   will-change sur la page au repos. */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+  filter: blur(var(--reveal-blur));
 }
-@media print { .reveal-pending { opacity: 1; transform: none; } }
+.feature-card.reveal-pending, .factor.reveal-pending, .plan-option.reveal-pending {
+  transform: translateY(var(--reveal-shift)) scale(var(--reveal-scale));
+}
+.reveal-in {
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out), filter var(--dur-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform, filter;
+}
+@media print { .reveal-pending { opacity: 1; transform: none; filter: none; } }
 
 /* Changement d'état d'un bloc (pages Merci et Bienvenue : attente → clé
    prête, formulaire → terminé ; message d'erreur qui apparaît ; numéro de
@@ -1888,6 +1967,7 @@ main.legal { max-width: var(--max-narrow); margin: 0 auto; padding: 48px 24px 72
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal-pending { opacity: 1; transform: none; }
+  .reveal-pending { opacity: 1; transform: none; filter: none; }
+  .feature-card:hover, .plan-option:hover { transform: none; }
   .btn:active:not(:disabled), .nav-toggle:active { transform: none; }
 }

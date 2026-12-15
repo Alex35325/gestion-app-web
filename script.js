@@ -360,39 +360,112 @@ function pulserConfirmation(el) {
 })();
 
 // Apparition au défilement : cartes, étapes et titres de section montent
-// doucement en place, les éléments d'un même groupe à 30 ms d'écart.
+// doucement en place, transparents et flous → nets (style.css, « Mouvement »).
+// Hors grille, les éléments d'un même groupe partent à 30 ms d'écart. Dans
+// une grille (.feature-grid, .pillars, .steps, .price-factors, .offer-plans),
+// chaque carte reçoit son rang --i d'après sa place réelle — gauche → droite,
+// rangée par rangée — et part à --stagger-cascade de la précédente, après le
+// titre de section s'il apparaît en même temps ; une grille est en place en
+// moins d'une seconde.
 // Seuls les éléments encore SOUS l'écran au chargement sont masqués, et
 // seulement ici : sans JavaScript (ou sans IntersectionObserver), tout le
 // contenu reste visible. Rien sur les pages légales.
 (function () {
   if (mouvementReduit || !("IntersectionObserver" in window)) return;
   if (document.querySelector("main.legal")) return;
+  var GRILLES = ".feature-grid, .pillars, .steps, .price-factors, .offer-plans";
   var cibles = document.querySelectorAll(
     "main .section-head, main .pillar, main .feature-card, main .step, main .module, " +
     "main .factor, main .note-card, main .contact-card, main .cta-band, main .checklist li, " +
-    "main .download-card, main .badge-list"
+    "main .download-card, main .badge-list, main .plan-option"
   );
   var hauteur = window.innerHeight || document.documentElement.clientHeight;
   var DECALAGE_MAX = 8; // au-delà, les suivants partent avec le 8e
+  var RANG_MAX = 9;     // grille : 9 × 60 ms + 420 ms ≈ 1 s au plus
+
+  function dansGrille(el) {
+    var parent = el.parentElement;
+    return !!(parent && parent.matches && parent.matches(GRILLES));
+  }
+
+  // Rang de chaque enfant d'une grille selon sa position à l'écran
+  // (offsetTop/offsetLeft : insensibles aux transformations en cours).
+  function rangsDeGrille(grille) {
+    var enfants = Array.prototype.slice.call(grille.children);
+    var hauts = [], gauches = [];
+    enfants.forEach(function (c) {
+      var h = c.offsetTop, g = c.offsetLeft;
+      if (hauts.indexOf(h) < 0) hauts.push(h);
+      if (gauches.indexOf(g) < 0) gauches.push(g);
+    });
+    function croissant(a, b) { return a - b; }
+    hauts.sort(croissant);
+    gauches.sort(croissant);
+    var rangs = new Map();
+    enfants.forEach(function (c) {
+      rangs.set(c, hauts.indexOf(c.offsetTop) * gauches.length + gauches.indexOf(c.offsetLeft));
+    });
+    return rangs;
+  }
 
   function terminer(el) {
+    // Retour à l'état de repos : plus de filtre, de will-change ni de délai.
     el.classList.remove("reveal-pending", "reveal-in");
     el.style.removeProperty("--reveal-delay");
+    el.style.removeProperty("--i");
+  }
+
+  function lancer(el, delai) {
+    el.style.setProperty("--reveal-delay", delai);
+    el.classList.add("reveal-in");
+    void el.offsetWidth; // fixe l'état de départ avant de lancer la transition
+    el.classList.remove("reveal-pending");
+    // Retire les classes une fois l'apparition finie : les transitions
+    // propres à l'élément (survol des cartes) redeviennent immédiates.
+    var fait = false;
+    function fin(e) {
+      if (e && (e.target !== el || e.propertyName !== "opacity")) return;
+      if (fait) return;
+      fait = true;
+      el.removeEventListener("transitionend", fin);
+      terminer(el);
+    }
+    el.addEventListener("transitionend", fin);
+    setTimeout(fin, 1600); // filet : transition interrompue ou absente
   }
 
   var observateur = new IntersectionObserver(function (entrees) {
-    var rang = 0;
+    var visibles = [];
     entrees.forEach(function (e) {
       if (!e.isIntersecting) return;
-      var el = e.target;
-      observateur.unobserve(el);
-      el.style.setProperty("--reveal-delay", "calc(var(--stagger) * " + Math.min(rang++, DECALAGE_MAX) + ")");
-      el.classList.add("reveal-in");
-      void el.offsetWidth; // fixe l'état de départ avant de lancer la transition
-      el.classList.remove("reveal-pending");
-      // Retire les classes une fois l'apparition finie : les transitions
-      // propres à l'élément (survol des cartes) redeviennent immédiates.
-      setTimeout(function () { terminer(el); }, 1000);
+      observateur.unobserve(e.target);
+      visibles.push(e.target);
+    });
+    if (!visibles.length) return;
+
+    var horsGrille = visibles.filter(function (el) { return !dansGrille(el); });
+    var avance = horsGrille.length ? 1 : 0; // les cartes suivent le titre
+    horsGrille.forEach(function (el, rang) {
+      lancer(el, "calc(var(--stagger) * " + Math.min(rang, DECALAGE_MAX) + ")");
+    });
+
+    // Cartes de grille : rang relatif à la première carte de ce lot.
+    var parGrille = new Map();
+    visibles.forEach(function (el) {
+      if (!dansGrille(el)) return;
+      var g = el.parentElement;
+      if (!parGrille.has(g)) parGrille.set(g, []);
+      parGrille.get(g).push(el);
+    });
+    parGrille.forEach(function (cartes, grille) {
+      var rangs = rangsDeGrille(grille);
+      var base = Infinity;
+      cartes.forEach(function (c) { base = Math.min(base, rangs.get(c)); });
+      cartes.forEach(function (c) {
+        var i = Math.min(rangs.get(c) - base + avance, RANG_MAX);
+        c.style.setProperty("--i", i);
+        lancer(c, "calc(var(--stagger-cascade) * var(--i))");
+      });
     });
   }, { rootMargin: "0px 0px -8% 0px" });
 
@@ -401,4 +474,88 @@ function pulserConfirmation(el) {
     el.classList.add("reveal-pending");
     observateur.observe(el);
   });
+})();
+
+// Compteurs du héros : les montants des cartes Revenus / Dépenses / Marge et
+// le pourcentage de l'anneau comptent de 0 à leur valeur en --dur-count,
+// en ralentissant à la fin (même courbe que --ease-out), au moment où leur
+// carte apparaît (cascade CSS) ; l'anneau se remplit en même temps.
+// La valeur finale est déjà dans le HTML : sans JavaScript ou en mouvement
+// réduit, rien ne bouge. Format conservé (« 48 210 $ », espaces fines
+// insécables). L'illustration est une image (role="img") : les nœuds animés
+// sont en plus masqués aux lecteurs d'écran.
+(function () {
+  if (mouvementReduit || !window.requestAnimationFrame) return;
+  var noeuds = document.querySelectorAll(".tdb-kpi-v, .tdb-ring-label b");
+  if (!noeuds.length) return;
+
+  function enMs(v) {
+    v = String(v || "").trim();
+    var n = parseFloat(v);
+    if (isNaN(n)) return 0;
+    return /ms$/.test(v) ? n : n * 1000;
+  }
+  var duree = enMs(getComputedStyle(document.documentElement).getPropertyValue("--dur-count")) || 1100;
+
+  // cubic-bezier(0.22, 1, 0.36, 1) (--ease-out) = « ease-out quint ».
+  function adoucir(t) { return 1 - Math.pow(1 - t, 5); }
+
+  // Moment (horloge des animations) où la carte du nœud commence à entrer.
+  function debutDe(carte) {
+    var anims = carte.getAnimations ? carte.getAnimations() : [];
+    for (var k = 0; k < anims.length; k++) {
+      var a = anims[k];
+      if (a.animationName !== "tdb-in") continue;
+      return a.ready.then(function () {
+        var t = a.startTime;
+        if (t == null) return performance.now();
+        return t + (a.effect.getTiming().delay || 0);
+      });
+    }
+    var delai = enMs(getComputedStyle(carte).animationDelay.split(",")[0]);
+    return Promise.resolve(performance.now() + delai);
+  }
+
+  function preparer(el) {
+    var finale = el.textContent;
+    var m = finale.match(/\d[\d\s  ]*/);
+    if (!m) return;
+    var chiffres = m[0].replace(/\D/g, "");
+    var valeur = parseInt(chiffres, 10);
+    if (!valeur) return;
+    var sep = (m[0].match(/[\s  ]/) || [" "])[0];
+    var avant = finale.slice(0, m.index);
+    var apres = finale.slice(m.index + m[0].replace(/[\s  ]+$/, "").length);
+    function ecrire(n) {
+      var txt = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+      el.textContent = avant + txt + apres;
+    }
+    el.setAttribute("aria-hidden", "true");
+    ecrire(0);
+    var carte = el.closest(".tdb-kpi, .tdb-card") || el;
+    var pret = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.all([debutDe(carte), pret]).then(function (r) {
+      var t0 = r[0];
+      // Largeur figée sur la valeur finale (police chargée) : rien ne bouge
+      // autour pendant le comptage.
+      el.textContent = finale;
+      var largeur = el.getBoundingClientRect().width;
+      ecrire(0);
+      el.style.minWidth = largeur + "px";
+      el.classList.add("tdb-counting");
+      function image(maintenant) {
+        var t = Math.min(Math.max((maintenant - t0) / duree, 0), 1);
+        if (t >= 1) {
+          el.textContent = finale;
+          el.classList.remove("tdb-counting");
+          el.style.removeProperty("min-width");
+          return;
+        }
+        ecrire(Math.round(valeur * adoucir(t)));
+        requestAnimationFrame(image);
+      }
+      requestAnimationFrame(image);
+    }, function () { el.textContent = finale; });
+  }
+  Array.prototype.forEach.call(noeuds, preparer);
 })();
