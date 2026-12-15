@@ -955,6 +955,58 @@ section[id] { scroll-margin-top: 40px; }
   .feature-grid { grid-template-columns: 1fr; }
 }
 
+/* Grille des modules de l'accueil avec captures du logiciel (2026-12-15,
+   demandé explicitement). Deux colonnes au bureau, une au téléphone. La
+   capture garde le format 16:10 de la fenêtre (aspect-ratio + width/height
+   dans le HTML : aucun décalage de mise en page au chargement) ; un clic
+   ouvre la version 2400 px dans un nouvel onglet, sans visionneuse. Une
+   carte seule sur sa rangée (nombre impair) prend toute la largeur, capture
+   à gauche et texte à droite. Une carte encore sans capture garde un cadre
+   du même format avec l'icône de son module. */
+.feature-grid-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.feature-grid-shots .feature-card { display: flex; flex-direction: column; min-width: 0; }
+.feature-shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+.feature-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+a.feature-shot { transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+a.feature-shot:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+a.feature-shot:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.feature-shot-vide { display: flex; align-items: center; justify-content: center; box-shadow: none; }
+.feature-shot-vide .feature-icon { width: 56px; height: 56px; border-radius: 14px; margin: 0; }
+.feature-shot-vide .feature-icon svg { width: 26px; height: 26px; }
+.feature-note { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--text-faint); }
+@media (min-width: 701px) {
+  .feature-grid-shots > .feature-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    align-items: center;
+  }
+  .feature-grid-shots > .feature-card:last-child:nth-child(odd) .feature-shot { margin-bottom: 0; }
+}
+@media (max-width: 700px) {
+  .feature-grid-shots { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+
+/* Texte lu par les lecteurs d'écran seulement. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Teintes d'icônes — l'accent en satin ; les autres encres distinguent les
    modules, comme dans le logiciel. */
 .ic-accent { background: var(--satin); }
