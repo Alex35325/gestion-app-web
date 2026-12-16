@@ -228,10 +228,11 @@
               <span>Saisie assistée par IA incluse dans tous les forfaits</span>
             </div>
 
-            <!-- Garantie (W2, 2026-12-09) : formulation fidèle à l'article 5 de terms.html. -->
-            <aside class="note-card" style="max-width: var(--max-narrow); margin: 20px auto 0; text-align: center;">
-              <h3 style="font-size: 22px;">Remboursé dans les 14 jours</h3>
-              <p>Lors d'un premier abonnement, annulez dans les 14 jours suivant son début et nous vous remboursons au complet. Pour l'obtenir, écrivez à <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a> dans ce délai. <a href="terms.html#remboursement">Voir les conditions</a>.</p>
+            <!-- Engagement de 12 mois (2026-12-16) : formulation fidèle aux articles 3, 5 et 15 de terms.html.
+                 Remplace l'ancienne garantie de remboursement, retirée. -->
+            <aside class="note-card" id="engagement" style="max-width: var(--max-narrow); margin: 20px auto 0; text-align: center;">
+              <h3 style="font-size: 22px;">Engagement de 12 mois</h3>
+              <p>Mensuel ou annuel, l'abonnement est un engagement de 12 mois, renouvelé automatiquement pour 12 mois avec la même fréquence de paiement. Nous vous écrivons 1 mois, 2 semaines et 1 semaine avant chaque renouvellement. Une résiliation avant la fin de l'engagement entraîne des frais de 4 mois d'abonnement (ou le solde de l'année s'il est moindre). En annuel, nous remboursons les mois non utilisés, moins ces 4 mois de frais. <a href="terms.html#remboursement">Voir les conditions</a>.</p>
             </aside>
           </div>
 
@@ -284,7 +285,7 @@
 
                 <label class="check">
                   <input type="checkbox" id="a-consent" name="consent" required>
-                  <span>J'accepte, au nom de mon entreprise, les <a href="terms.html" target="_blank" rel="noopener">conditions d'utilisation</a> et le <a href="contrat-licence.html" target="_blank" rel="noopener">contrat de licence</a>.</span>
+                  <span>J'accepte, au nom de mon entreprise, les <a href="terms.html" target="_blank" rel="noopener">conditions d'utilisation</a> (dont l'engagement de 12 mois et les frais de résiliation) et le <a href="contrat-licence.html" target="_blank" rel="noopener">contrat de licence</a>.</span>
                 </label>
               </div>
 
@@ -293,8 +294,8 @@
 
                 <div class="form-actions">
                   <button type="submit" class="btn btn-primary btn-lg btn-block" id="achat-bouton">S'abonner</button>
-                  <!-- Formulation fidèle à l'article 5 de terms.html. -->
-                  <p class="refund-note"><b>Remboursement possible dans les 14 jours.</b> Lors d'un premier abonnement, annulez dans les 14 jours suivant son début et obtenez le remboursement complet : écrivez à <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a> dans ce délai. Détails à l'<a href="terms.html#remboursement">article 5 des conditions</a>.</p>
+                  <!-- Formulation fidèle aux articles 3, 5 et 15 de terms.html (2026-12-16). -->
+                  <p class="refund-note"><b>Engagement de 12 mois, renouvelé automatiquement pour 12 mois.</b> Rappels par courriel 1 mois, 2 semaines et 1 semaine avant le renouvellement. Frais de résiliation : 4 mois d'abonnement (ou le solde de l'année s'il est moindre). En annuel : remboursement des mois non utilisés, moins 4 mois de frais. Détails aux <a href="terms.html#remboursement">articles 5 et 15 des conditions</a>.</p>
                   <p class="tax-note">Paiement sécurisé par Stripe. <b>Vente réservée aux entreprises situées au Canada.</b></p>
                   <p class="form-hint">Vos renseignements servent uniquement à votre abonnement — voir notre <a href="privacy.html">politique de confidentialité</a>.</p>
                 </div>
@@ -334,8 +335,8 @@
           <p>L'abonnement commence dès le paiement. Vous voulez voir le logiciel avant? <a href="mailto:mathieuh@ggestionmaa.com?subject=D%C3%A9monstration%20-%20MAA%20Gestion">Demandez une courte démonstration</a>.</p>
         </div>
         <div class="factor">
-          <h3>Remboursement dans les 14 jours</h3>
-          <p>Lors d'un premier abonnement, annulez dans les 14 jours suivant son début et obtenez le remboursement complet : écrivez à <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a> dans ce délai. Détails à l'<a href="terms.html#remboursement">article 5 des conditions</a>.</p>
+          <h3>Résiliation : frais de 4 mois</h3>
+          <p>Pour résilier, écrivez à <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a>; à partir de la version 1.9.98 du logiciel, un administrateur peut aussi utiliser le bouton « Résilier » (Paramètres › Licence et abonnement › « Modifier mon abonnement »). En mensuel, l'abonnement prend fin au terme du mois payé et des frais de 4 mois s'appliquent (ou le nombre de paiements qui restent dans l'année d'engagement, s'il est moindre). En annuel, nous remboursons les mois non utilisés, moins 4 mois de frais (1 mois = prix annuel ÷ 10) : à partir du 6<sup>e</sup> mois commencé, il n'y a plus de remboursement. Aucun autre remboursement, sauf les cas prévus à l'<a href="terms.html#remboursement">article 5 des conditions</a>.</p>
         </div>
         <div class="factor">
           <h3>Taxes en sus</h3>
@@ -347,7 +348,7 @@
         </div>
         <div class="factor">
           <h3>Renouvellement automatique</h3>
-          <p>L'abonnement se renouvelle chaque mois ou chaque année, selon la facturation choisie. Un administrateur peut l'annuler en tout temps dans le logiciel (Paramètres › Licence et abonnement › « Gérer mon abonnement ») : il prend fin au terme de la période payée. Si un paiement échoue, vous avez 7 jours de grâce pour le régulariser; vos données sont toujours conservées. Voir les <a href="terms.html#abonnement">conditions d'utilisation</a>.</p>
+          <p>Mensuel ou annuel, l'abonnement est un engagement de 12 mois. À la fin, il se renouvelle automatiquement pour 12 mois, avec la même fréquence de paiement, sauf si vous l'avez résilié. Nous vous écrivons 1 mois, 2 semaines et 1 semaine avant chaque renouvellement. Un ajout (utilisateurs, option, passage à Pro) s'applique tout de suite, au prorata; une réduction s'applique au renouvellement. Si un paiement échoue, vous avez 7 jours de grâce pour le régulariser; vos données sont toujours conservées. Voir les <a href="terms.html#abonnement">conditions d'utilisation</a>.</p>
         </div>
         <div class="factor">
           <!-- Google Maps : le serveur réserve les fonctions cartes (itinéraires ET
