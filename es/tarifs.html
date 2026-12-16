@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés, d'où ces balises meta.
+     frame-ancestors (anti-clickjacking) est ignoré dans une meta CSP : il faudrait un en-tête HTTP (hébergeur/CDN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com https://fquwpdzceuqlxvewacxz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Precios — MAA Gestion</title>
+<meta name="description" content="Suscripción a MAA Gestion: planes Essentiel y Pro, opciones Flota y mantenimiento, Proyectos y Empleados, facturación mensual o anual y usuarios adicionales. Precios antes de impuestos. Plan a medida bajo pedido.">
+<link rel="canonical" href="https://www.ggestionmaa.com/es/tarifs.html">
+<link rel="alternate" hreflang="fr-CA" href="https://www.ggestionmaa.com/tarifs.html">
+<link rel="alternate" hreflang="en-CA" href="https://www.ggestionmaa.com/en/tarifs.html">
+<link rel="alternate" hreflang="es" href="https://www.ggestionmaa.com/es/tarifs.html">
+<link rel="alternate" hreflang="x-default" href="https://www.ggestionmaa.com/tarifs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAA Gestion">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="Precios — MAA Gestion">
+<meta property="og:description" content="Suscripción a MAA Gestion: planes Essentiel y Pro, opciones Flota y mantenimiento, Proyectos y Empleados, facturación mensual o anual y usuarios adicionales. Precios antes de impuestos. Plan a medida bajo pedido.">
+<meta property="og:url" content="https://www.ggestionmaa.com/es/tarifs.html">
+<meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de MAA Gestion con la frase en francés «Votre entreprise, dans un seul logiciel.» (Su empresa, en un solo software.)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Precios — MAA Gestion">
+<meta name="twitter:description" content="Suscripción a MAA Gestion: planes Essentiel y Pro, opciones Flota y mantenimiento, Proyectos y Empleados, facturación mensual o anual y usuarios adicionales. Precios antes de impuestos. Plan a medida bajo pedido.">
+<meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+
+<!-- =====================================================================
+     RÉGLAGES DE LA VENTE EN LIGNE — le SEUL endroit à modifier, mais dans les
+     TROIS versions de la page : tarifs.html, en/tarifs.html et es/tarifs.html
+     (blocs identiques, à garder identiques; achat.js traduit lui-même les
+     noms d'options affichés en anglais et en espagnol).
+     (Bloc de données JSON, pas un script : la politique de sécurité CSP du
+     site interdit les scripts écrits dans la page. Garder les guillemets
+     droits " et les virgules entre les lignes. Montants en dollars
+     canadiens, avant taxes, nombres entiers sans « $ » ni espace.)
+
+     Grille du 2026-11-28 (décision du propriétaire), revue le 2026-12-12 :
+     deux forfaits (Essentiel, Pro) et trois options à cocher sous Essentiel
+     (Flotte et entretien, Projets, Employés), toutes comprises dans Pro.
+
+     Les montants servent UNIQUEMENT à l'affichage et au total estimé de la
+     page. Le montant réellement facturé vient de Stripe (secret
+     STRIPE_PRICES de la fonction creer-paiement) : les deux doivent
+     concorder, y compris « sieges_inclus ».
+
+     url_paiement          : fonction Supabase creer-paiement.
+     forfaits              : un bloc par forfait vendu en ligne; la clé
+                             (essentiel, pro) est le nom envoyé à
+                             creer-paiement et doit exister dans STRIPE_PRICES.
+       nom                 : nom affiché.
+       mois / annee        : prix du forfait par mois / par année.
+       sieges_inclus       : utilisateurs compris dans le prix (= minimum
+                             du sélecteur d'utilisateurs).
+       options_incluses    : true si les trois options sont comprises (Pro) :
+                             elles ne sont alors ni cochables ni facturées.
+     siege                 : prix d'un utilisateur supplémentaire (mois / annee).
+     flotte, projets,
+     employes              : options d'Essentiel (nom affiché, prix mois /
+                             annee), fixes peu importe le nombre
+                             d'utilisateurs ou de véhicules. La clé est le
+                             nom du booléen envoyé à creer-paiement.
+     sieges_max            : nombre maximal d'utilisateurs achetables en ligne.
+     sur_mesure_au_dela_de : au-delà de ce nombre d'utilisateurs, la page
+                             suggère le forfait sur mesure.
+     forfait_par_defaut    : forfait coché à l'ouverture de la page :
+                             "essentiel" ou "pro".
+     intervalle_par_defaut : "mois" (mensuel) ou "annee" (annuel).
+     ===================================================================== -->
+<script type="application/json" id="config-vente">
+{
+  "url_paiement": "https://fquwpdzceuqlxvewacxz.supabase.co/functions/v1/creer-paiement",
+  "forfaits": {
+    "essentiel": { "nom": "Essentiel", "mois": 149, "annee": 1490, "sieges_inclus": 3, "options_incluses": false },
+    "pro": { "nom": "Pro", "mois": 299, "annee": 2990, "sieges_inclus": 8, "options_incluses": true }
+  },
+  "siege": { "mois": 25, "annee": 250 },
+  "flotte": { "nom": "Flotte et entretien", "mois": 54, "annee": 540 },
+  "projets": { "nom": "Projets", "mois": 28, "annee": 280 },
+  "employes": { "nom": "Employés", "mois": 22, "annee": 220 },
+  "sieges_max": 50,
+  "sur_mesure_au_dela_de": 20,
+  "forfait_par_defaut": "essentiel",
+  "intervalle_par_defaut": "mois"
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="/es/">
+      <svg class="brand-badge" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="gHeader" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3466A8"/><stop offset="1" stop-color="#1E3D66"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#gHeader)"/>
+        <text x="20" y="27" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="21" fill="#FAFBFD" text-anchor="middle">M</text>
+        <circle cx="32.5" cy="7.5" r="3.1" fill="#D9A441"/>
+      </svg>
+      <span class="brand-word"><b>MAA</b><span> Gestion</span></span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link" href="/es/">Inicio</a>
+      <a class="nav-link" href="fonctionnalites.html">Funcionalidades</a>
+      <a class="nav-link is-active" href="tarifs.html">Precios</a>
+      <a class="nav-link" href="telecharger.html">Descarga</a>
+      <a class="nav-link" href="contact.html">Contacto</a>
+      <div class="lang-switch lang-switch-menu" role="group" aria-label="Idioma"><a href="/tarifs.html" lang="fr-CA" hreflang="fr-CA">FR<span class="visually-hidden"> — Français</span></a><a href="/en/tarifs.html" lang="en-CA" hreflang="en-CA">EN<span class="visually-hidden"> — English</span></a><a href="/es/tarifs.html" lang="es" hreflang="es" aria-current="true">ES<span class="visually-hidden"> — Español</span></a></div>
+    </nav>
+    <div class="header-actions">
+      <button class="nav-toggle" aria-label="Abrir el menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="lang-switch lang-switch-header" role="group" aria-label="Idioma"><a href="/tarifs.html" lang="fr-CA" hreflang="fr-CA">FR<span class="visually-hidden"> — Français</span></a><a href="/en/tarifs.html" lang="en-CA" hreflang="en-CA">EN<span class="visually-hidden"> — English</span></a><a href="/es/tarifs.html" lang="es" hreflang="es" aria-current="true">ES<span class="visually-hidden"> — Español</span></a></div>
+      <a class="btn btn-primary" href="telecharger.html">Descargar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom: 12px;">
+    <div class="container" style="text-align:center; max-width: var(--max-narrow);">
+      <span class="eyebrow">Precios</span>
+      <h1 style="font-size: 38px;">Un precio claro, según el tamaño de su equipo</h1>
+      <p class="hero-lede" style="margin: 0 auto;">Elija Essentiel con las opciones que necesite, o Pro, todo incluido. Pague por mes o por año y agregue usuarios según sea necesario. Precios en dólares canadienses, impuestos no incluidos.</p>
+    </div>
+  </section>
+
+  <section id="prix" style="padding-top: 24px;">
+    <div class="container">
+      <!-- Grille du 2026-11-28 (décision du propriétaire), revue le 2026-12-12 :
+           deux colonnes, Essentiel (avec trois options à cocher : Flotte et
+           entretien, Projets, Employés) et Pro (les trois options comprises).
+           Contenu des options : modules du logiciel (ModuleCatalog) — Flotte =
+           vehicules, itineraire, maintenance; Projets = projets; Employés =
+           employes (Feuille de temps, Paie). Tous les montants, noms d'options
+           et nombres d'utilisateurs viennent du bloc « config-vente » du
+           <head> (rempli par achat.js). Les valeurs écrites dans le HTML
+           (mensuel) servent aux robots et aux lecteurs sans JavaScript :
+           achat.js les remplace au chargement. Si un prix change, changer
+           AUSSI ces valeurs pour qu'elles concordent avec config-vente. -->
+      <form class="offer" id="achat-form" novalidate aria-label="Suscripción a MAA Gestion">
+
+        <fieldset class="offer-interval">
+          <legend>Facturación</legend>
+          <div class="segmented">
+            <label><input type="radio" name="interval" value="mois" id="a-mois"> Mensual</label>
+            <label><input type="radio" name="interval" value="annee" id="a-annee"> Anual <span class="segmented-note" data-economie-max>2 meses gratis</span></label>
+          </div>
+        </fieldset>
+
+        <div class="offer-grid">
+          <!-- name="plan" : forfait envoyé à creer-paiement; les cases des
+               options donnent les booléens flotte, projets et employes. -->
+          <div class="offer-plans" role="radiogroup" aria-label="Plan">
+            <div class="plan-option">
+              <label class="plan-option-head">
+                <span class="plan-option-name">
+                  <input type="radio" name="plan" value="essentiel" id="a-plan-essentiel">
+                  <span class="plan-option-title" data-nom="essentiel">Essentiel</span>
+                </span>
+                <span class="plan-option-price"><span class="amount" data-prix="essentiel">149&nbsp;$</span> <span class="per" data-par>/ mes</span></span>
+                <span class="plan-option-save" data-economie="essentiel" hidden>2 meses gratis</span>
+                <span class="plan-option-seats"><b data-inclus="essentiel">3</b> usuarios incluidos</span>
+              </label>
+              <p class="plan-option-lede">Todo para gestionar la empresa en el día a día, con las opciones que necesite.</p>
+              <ul class="checklist">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Clientes y proveedores</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Ingresos, gastos y facturación</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Compras: solicitudes de cotización a proveedores y órdenes de compra</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Inventario</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Panel principal, calendario y chat</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Aplicación móvil Android: fichas de clientes, calendario y recibos (registro de horas con la opción Empleados, mantenimientos con la opción Flota)</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Entrada de datos asistida por IA incluida</b></span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span>Conexión con QuickBooks Online</span></li>
+              </ul>
+              <!-- Options : désactivées quand Pro est choisi (elles y sont
+                   comprises); un clic dessus choisit alors Essentiel. -->
+              <fieldset class="plan-addons" id="a-options" aria-describedby="a-options-aide">
+                <legend>Options</legend>
+                <label class="check addon">
+                  <input type="checkbox" name="flotte" id="a-option-flotte" value="oui">
+                  <span class="addon-text">
+                    <span class="addon-head"><b data-option-nom="flotte">Flota y mantenimiento</b> <span class="addon-price">+&nbsp;<span data-prix-option="flotte">54&nbsp;$</span> <span data-par>/ mes</span></span></span>
+                    <span class="addon-desc">Vehículos, itinerarios y mantenimiento, con Google Maps. Precio fijo, sin importar el número de vehículos.</span>
+                  </span>
+                </label>
+                <label class="check addon">
+                  <input type="checkbox" name="projets" id="a-option-projets" value="oui">
+                  <span class="addon-text">
+                    <span class="addon-head"><b data-option-nom="projets">Proyectos</b> <span class="addon-price">+&nbsp;<span data-prix-option="projets">28&nbsp;$</span> <span data-par>/ mes</span></span></span>
+                    <span class="addon-desc">Seguimiento de proyectos: cliente, responsable, vencimiento, tareas y avance.</span>
+                  </span>
+                </label>
+                <label class="check addon">
+                  <input type="checkbox" name="employes" id="a-option-employes" value="oui">
+                  <span class="addon-text">
+                    <span class="addon-head"><b data-option-nom="employes">Empleados</b> <span class="addon-price">+&nbsp;<span data-prix-option="employes">22&nbsp;$</span> <span data-par>/ mes</span></span></span>
+                    <span class="addon-desc">Fichas de los empleados, hoja de horas (también mediante registro en la aplicación Android) y nómina estimada.</span>
+                  </span>
+                </label>
+                <p class="field-hint" id="a-options-aide">Marque las opciones que desee; su precio se suma al total.</p>
+              </fieldset>
+            </div>
+
+            <div class="plan-option is-featured">
+              <span class="plan-badge">Todo incluido</span>
+              <label class="plan-option-head">
+                <span class="plan-option-name">
+                  <input type="radio" name="plan" value="pro" id="a-plan-pro">
+                  <span class="plan-option-title" data-nom="pro">Pro</span>
+                </span>
+                <span class="plan-option-price"><span class="amount" data-prix="pro">299&nbsp;$</span> <span class="per" data-par>/ mes</span></span>
+                <span class="plan-option-save" data-economie="pro" hidden>2 meses gratis</span>
+                <span class="plan-option-seats"><b data-inclus="pro">8</b> usuarios incluidos</span>
+              </label>
+              <p class="plan-option-lede">Para las empresas que gestionan vehículos, proyectos y equipo, y siguen sus márgenes.</p>
+              <p class="plan-option-plus">Todo lo que ofrece Essentiel, más:</p>
+              <ul class="checklist">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="flotte">Flota y mantenimiento</b> (opción incluida): vehículos, itinerarios y mantenimiento</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Google Maps</b>: itinerarios y sugerencias de direcciones</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="projets">Proyectos</b> (opción incluida): seguimiento de proyectos y de sus tareas</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="employes">Empleados</b> (opción incluida): hoja de horas y nómina estimada</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Rentabilidad</b>: ganancia real y flujo de caja</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="offer-notes">
+            <div class="badge-list" style="justify-content: center; margin-top: 0;">
+              <span>Usuario adicional: <b data-siege="mois">25&nbsp;$</b> al mes (<b data-siege="annee">250&nbsp;$</b> al año), en todos los planes</span>
+              <span data-mois-payes-bloc>Precio anual: <b data-mois-payes>10</b> meses pagados por 12</span>
+              <span>Entrada de datos asistida por IA incluida en todos los planes</span>
+            </div>
+
+            <!-- Garantie (W2, 2026-12-09) : formulation fidèle à l'article 5 de terms.html. -->
+            <aside class="note-card" style="max-width: var(--max-narrow); margin: 20px auto 0; text-align: center;">
+              <h3 style="font-size: 22px;">Reembolso en un plazo de 14 días</h3>
+              <p>En una primera suscripción, cancele dentro de los 14 días siguientes a su inicio y le reembolsamos el importe completo. Para obtenerlo, escriba a <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a> dentro de ese plazo. <a href="/terms.html#remboursement" hreflang="fr-CA">Ver las condiciones <span class="lang-note">(en francés)</span></a>.</p>
+            </aside>
+          </div>
+
+          <!-- Panneau de commande : utilisateurs, total estimé, courriel, paiement. -->
+          <div class="checkout" role="group" aria-labelledby="checkout-titre">
+            <h2 id="checkout-titre">Su suscripción</h2>
+
+            <div class="checkout-cols">
+              <div class="checkout-options">
+                <div class="field">
+                  <label for="a-sieges">Número de usuarios</label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" id="a-sieges-moins" aria-label="Quitar un usuario" aria-controls="a-sieges">−</button>
+                    <input type="number" id="a-sieges" name="seats" inputmode="numeric" step="1" aria-describedby="a-sieges-aide">
+                    <button type="button" class="stepper-btn" id="a-sieges-plus" aria-label="Agregar un usuario" aria-controls="a-sieges">+</button>
+                  </div>
+                  <p class="field-hint" id="a-sieges-aide"></p>
+                  <p class="field-hint sur-mesure-hint" id="a-sieges-sur-mesure" hidden>¿Más de <span data-sur-mesure>20</span> usuarios? Un <a href="#soumission">plan a medida</a> puede convenirle más.</p>
+                </div>
+              </div>
+
+              <div class="checkout-pay">
+                <div class="checkout-summary">
+                  <ul class="recap" id="a-recap"></ul>
+                  <p class="recap-total">
+                    <span>Total estimado antes de impuestos</span>
+                    <output id="a-total" for="a-sieges" aria-live="polite"></output>
+                  </p>
+                  <!-- Suggestion (2026-11-28, revue F7) : affichée par achat.js quand
+                       Essentiel (avec ses options et ses utilisateurs supplémentaires)
+                       coûte autant ou plus que Pro pour le même nombre d'utilisateurs
+                       (utilisateurs supplémentaires de Pro compris, jusqu'au maximum).
+                       Montants tirés de config-vente. -->
+                  <div class="upsell" id="a-suggestion" role="status" hidden>
+                    <p><b id="a-suggestion-titre"></b> <span id="a-suggestion-detail"></span></p>
+                    <button type="button" class="btn btn-secondary btn-sm" id="a-suggestion-bouton">Cambiar a Pro</button>
+                  </div>
+                  <p class="tax-note"><b>Impuestos no incluidos</b>: GST y QST (TPS y TVQ), o HST (TVH) según la provincia, calculados en el paso de pago.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-cols">
+              <div class="checkout-options">
+                <div class="field">
+                  <label for="a-email">Correo electrónico del titular de la licencia</label>
+                  <input type="email" id="a-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="a-email-aide">
+                  <p class="field-hint" id="a-email-aide">Solo este correo podrá activar el software; se convertirá en la cuenta de administrador. Si aún no tiene una cuenta de MAA Gestion, se le enviará allí la invitación para elegir su contraseña.</p>
+                </div>
+
+                <label class="check">
+                  <input type="checkbox" id="a-consent" name="consent" required>
+                  <span>Acepto, en nombre de mi empresa, las <a href="/terms.html" target="_blank" rel="noopener" hreflang="fr-CA">condiciones de uso <span class="lang-note">(en francés)</span></a> y el <a href="/contrat-licence.html" target="_blank" rel="noopener" hreflang="fr-CA">contrato de licencia <span class="lang-note">(en francés)</span></a>.</span>
+                </label>
+              </div>
+
+              <div class="checkout-pay">
+                <p class="form-error" id="achat-erreur" role="alert" hidden></p>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg btn-block" id="achat-bouton">Suscribirse</button>
+                  <!-- Formulation fidèle à l'article 5 de terms.html. -->
+                  <p class="refund-note"><b>Reembolso posible en un plazo de 14 días.</b> En una primera suscripción, cancele dentro de los 14 días siguientes a su inicio y obtenga el reembolso completo: escriba a <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a> dentro de ese plazo. Detalles en el <a href="/terms.html#remboursement" hreflang="fr-CA">artículo 5 de las condiciones <span class="lang-note">(en francés)</span></a>.</p>
+                  <p class="tax-note">Pago seguro con Stripe (página de pago en francés). <b>Venta reservada a empresas ubicadas en Canadá.</b></p>
+                  <p class="form-hint">Su información se usa únicamente para su suscripción; consulte nuestra <a href="/privacy.html" hreflang="fr-CA">política de privacidad <span class="lang-note">(en francés)</span></a>.</p>
+                </div>
+              </div>
+            </div>
+
+            <noscript>
+              <p class="form-error">Se requiere JavaScript para mostrar los precios y comprar en línea. También puede escribirnos a <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a>.</p>
+            </noscript>
+          </div>
+
+          <!-- Forfait sur mesure : renvoie au formulaire de démo et de soumission (#soumission, plus bas). -->
+          <aside class="factor plan-custom" id="sur-mesure" aria-labelledby="sur-mesure-titre">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <div class="plan-custom-text">
+              <h2 id="sur-mesure-titre">A medida</h2>
+              <p>¿Más de <span data-sur-mesure>20</span> usuarios o varias compañías? Preparamos un plan adaptado a su empresa, con una breve demostración si lo desea.</p>
+            </div>
+            <div class="plan-custom-actions">
+              <a class="btn btn-secondary btn-block" href="#soumission">Solicitar una cotización</a>
+            </div>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Bueno saber</span>
+        <h2>Antes de suscribirse</h2>
+      </div>
+      <div class="price-factors">
+        <div class="factor">
+          <h3>Sin prueba gratuita</h3>
+          <p>La suscripción comienza con el pago. ¿Quiere ver el software antes? <a href="mailto:mathieuh@ggestionmaa.com?subject=Demostraci%C3%B3n%20-%20MAA%20Gestion">Solicite una breve demostración</a>.</p>
+        </div>
+        <div class="factor">
+          <h3>Reembolso en un plazo de 14 días</h3>
+          <p>En una primera suscripción, cancele dentro de los 14 días siguientes a su inicio y obtenga el reembolso completo: escriba a <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a> dentro de ese plazo. Detalles en el <a href="/terms.html#remboursement" hreflang="fr-CA">artículo 5 de las condiciones <span class="lang-note">(en francés)</span></a>.</p>
+        </div>
+        <div class="factor">
+          <h3>Impuestos no incluidos</h3>
+          <p>Precios en dólares canadienses, antes de impuestos. La GST y la QST (TPS y TVQ), o la HST (TVH) según su provincia, se calculan y se agregan en el paso de pago.</p>
+        </div>
+        <div class="factor">
+          <h3>Venta reservada a empresas ubicadas en Canadá</h3>
+          <p>La dirección de facturación debe estar en Canadá. Una compra con una dirección fuera de Canadá se anula y se reembolsa automáticamente.</p>
+        </div>
+        <div class="factor">
+          <h3>Renovación automática</h3>
+          <p>La suscripción se renueva cada mes o cada año, según la facturación elegida. Un administrador puede cancelarla en cualquier momento en el software (Configuración › Licencia y suscripción › «Gestionar mi suscripción»): termina al final del período pagado. Si un pago falla, tiene 7 días de gracia para regularizarlo; sus datos siempre se conservan. Consulte las <a href="/terms.html#abonnement" hreflang="fr-CA">condiciones de uso <span class="lang-note">(en francés)</span></a>.</p>
+        </div>
+        <div class="factor">
+          <!-- Google Maps : le serveur réserve les fonctions cartes (itinéraires ET
+               suggestions d'adresse) aux licences avec Itinéraire ou Véhicules,
+               donc Pro ou l'option Flotte (revue M4, 2026-11-28). -->
+          <h3>IA incluida, Google Maps con Pro o Flota</h3>
+          <p>La entrada de datos asistida por IA está incluida en todos los planes. Google Maps (itinerarios y sugerencias de direcciones) viene con Pro o con la opción Flota y mantenimiento. Cada función tiene un número de usos por mes indicado en la configuración; el software también funciona completamente sin ellas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="soumission">
+    <div class="container" style="max-width: var(--max-narrow);">
+      <div class="section-head">
+        <span class="eyebrow">Cotización</span>
+        <h2>Solicite una demostración o una cotización</h2>
+        <p>¿Más de 20 usuarios, varias compañías o una demostración por planificar? Preparamos un plan adaptado a su empresa. Llene este breve formulario: por lo general respondemos en un día hábil. ¿No está seguro del plan? Deje el mensaje en blanco y lo hablaremos juntos.</p>
+      </div>
+
+      <!-- Formulaire de démo (W4, 2026-12-10, décision d'Alex : formulaire court,
+           sans infolettre). Envoyé par script.js à la fonction Supabase
+           « demande-demo », qui transmet la demande par courriel à notre équipe ;
+           rien n'est gardé dans une base de données. Caché tant que JavaScript
+           n'a pas démarré : sans JavaScript, le lien courriel ci-dessous suffit. -->
+      <form class="quote-form demo-form" id="demo-form" novalidate hidden>
+        <div class="field-row field-row-half">
+          <div class="field">
+            <label for="d-nom">Nombre</label>
+            <input type="text" id="d-nom" name="nom" autocomplete="name" required minlength="2" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="d-entreprise">Empresa</label>
+            <input type="text" id="d-entreprise" name="entreprise" autocomplete="organization" required minlength="2" maxlength="120">
+          </div>
+        </div>
+        <div class="field-row field-row-half">
+          <div class="field">
+            <label for="d-courriel">Correo electrónico</label>
+            <input type="email" id="d-courriel" name="courriel" autocomplete="email" required maxlength="254" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="d-secteur">Su sector</label>
+            <select id="d-secteur" name="secteur" required>
+              <option value="">Elija…</option>
+              <option value="taxi">Taxi</option>
+              <option value="transport">Transporte y camiones</option>
+              <option value="livraison">Entrega y mensajería</option>
+              <option value="garage">Taller y mecánica</option>
+              <option value="construction">Construcción y renovación</option>
+              <option value="electricite-plomberie">Electricidad, plomería y calefacción</option>
+              <option value="paysagement">Paisajismo y remoción de nieve</option>
+              <option value="nettoyage">Limpieza y mantenimiento</option>
+              <option value="location">Alquiler de equipos</option>
+              <option value="fabrication">Fabricación y taller</option>
+              <option value="commerce">Comercio minorista</option>
+              <option value="restauration">Restaurantes y alimentación</option>
+              <option value="services-pro">Servicios profesionales</option>
+              <option value="sante">Salud y cuidados</option>
+              <option value="agriculture">Agricultura</option>
+              <option value="obnl">Organización sin fines de lucro</option>
+              <option value="autre">Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row field-row-half">
+          <div class="field">
+            <label for="d-telephone">Teléfono <span class="optional">(opcional)</span></label>
+            <input type="tel" id="d-telephone" name="telephone" autocomplete="tel" maxlength="20" inputmode="tel" aria-describedby="d-telephone-aide">
+            <p class="field-hint" id="d-telephone-aide">Dígitos, espacios, + y guiones.</p>
+          </div>
+          <div class="field">
+            <label for="d-utilisateurs">Número de usuarios previsto <span class="optional">(opcional)</span></label>
+            <select id="d-utilisateurs" name="utilisateurs">
+              <option value="">Aún no lo sé</option>
+              <option value="1-3">1 a 3</option>
+              <option value="4-8">4 a 8</option>
+              <option value="plus-de-8">Más de 8</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="d-message">Mensaje <span class="optional">(opcional)</span></label>
+          <textarea id="d-message" name="message" rows="4" maxlength="1000" aria-describedby="d-message-aide"></textarea>
+          <p class="field-hint" id="d-message-aide">1000 caracteres como máximo. Por ejemplo: las funciones que le interesan, lo que usa hoy.</p>
+        </div>
+        <!-- Piège à robots : invisible pour les personnes, ignoré par les lecteurs d'écran. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="d-site-web">Sitio web (dejar en blanco)</label>
+          <input type="text" id="d-site-web" name="site_web" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form-error" id="demo-erreur" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg">Solicitar mi demostración</button>
+          <p class="form-hint">Al enviar este formulario, nos pide que nos comuniquemos con usted para una demostración de MAA Gestion. Groupe Gestion MAA usa esta información solo para responderle y planificar la demostración. Se transmite a través de nuestro proveedor de envío de correos electrónicos (Resend) y se recibe en nuestro correo (Google), cuyos servidores pueden estar ubicados fuera de Quebec. La eliminamos a más tardar 12 meses después de nuestro último intercambio si usted no se convierte en cliente. Puede solicitar consultarla, corregirla o eliminarla escribiendo a <a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a>. <a href="/privacy.html#site-web" hreflang="fr-CA">Política de privacidad <span class="lang-note">(en francés)</span></a></p>
+        </div>
+      </form>
+      <p class="form-success demo-merci" id="demo-merci" role="status" tabindex="-1" hidden>Gracias. Por lo general respondemos en un día hábil.</p>
+      <p class="form-hint demo-secours">¿El formulario no funciona? Escríbanos directamente a <a href="mailto:alexandrepoupart@ggestionmaa.com?subject=Solicitud%20de%20demostraci%C3%B3n%20-%20MAA%20Gestion">alexandrepoupart@ggestionmaa.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="/es/">
+        <svg class="brand-badge" width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="gFooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3466A8"/><stop offset="1" stop-color="#1E3D66"/></linearGradient></defs>
+          <rect width="40" height="40" rx="11" fill="url(#gFooter)"/>
+          <text x="20" y="27" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="21" fill="#FAFBFD" text-anchor="middle">M</text>
+          <circle cx="32.5" cy="7.5" r="3.1" fill="#D9A441"/>
+        </svg>
+        <span class="brand-word"><b>MAA</b><span> Gestion</span></span>
+      </a>
+      <p>Software de gestión todo en uno para pymes: clientes, facturación, inventario y compras; vehículos, empleados y proyectos como opciones. Entrada de datos asistida por inteligencia artificial.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Producto</h4>
+      <a href="fonctionnalites.html">Funcionalidades</a>
+      <a href="tarifs.html">Precios</a>
+      <a href="telecharger.html">Descarga</a>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="contact.html">Contacto</a>
+      <a href="soutien.html">Soporte</a>
+      <a href="faq.html">Preguntas frecuentes</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="/privacy.html" hreflang="fr-CA">Privacidad <span class="lang-note">(en francés)</span></a>
+      <a href="/cookies.html" hreflang="fr-CA">Cookies <span class="lang-note">(en francés)</span></a>
+      <a href="securite.html">Seguridad</a>
+      <a href="/terms.html" hreflang="fr-CA">Condiciones de uso <span class="lang-note">(en francés)</span></a>
+      <a href="/contrat-licence.html" hreflang="fr-CA">Contrato de licencia <span class="lang-note">(en francés)</span></a>
+      <a href="/suppression-compte.html" hreflang="fr-CA">Eliminar mi cuenta <span class="lang-note">(en francés)</span></a>
+      <p class="footer-lang-note">En caso de discrepancia, prevalece la versión francesa de los documentos legales.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-inner">
+      <span>© 2026 MAA Gestion inc., que opera bajo el nombre Groupe Gestion MAA · NEQ 1182555509. Todos los derechos reservados.</span>
+      <span><a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/script.js"></script>
+<script src="/achat.js"></script>
+</body>
+</html>

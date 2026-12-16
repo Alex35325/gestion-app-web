@@ -29,9 +29,31 @@
 // qui les comprend toutes (options_incluses). Les cases sont désactivées
 // quand Pro est choisi et jamais envoyées à true avec Pro.
 
+// 2026-12-16 : page aussi offerte en anglais (/en/tarifs.html) et en espagnol
+// (/es/tarifs.html). La langue vient de <html lang> ; seuls les textes
+// affichés changent (dictionnaire T ci-dessous, noms d'options compris).
+// La requête envoyée à creer-paiement est identique dans les trois langues.
+
 (function () {
+  var LANGUE = (function () {
+    var l = (document.documentElement.lang || "fr").slice(0, 2).toLowerCase();
+    return l === "en" || l === "es" ? l : "fr";
+  })();
+  function T(textes) { return LANGUE in textes ? textes[LANGUE] : textes.fr; }
+
   var COURRIEL_SOUTIEN = "mathieuh@ggestionmaa.com";
-  var MESSAGE_GENERIQUE = "La page de paiement n'a pas pu être ouverte. Réessayez dans quelques minutes ou écrivez-nous à " + COURRIEL_SOUTIEN + ".";
+  var MESSAGE_GENERIQUE = T({
+    fr: "La page de paiement n'a pas pu être ouverte. Réessayez dans quelques minutes ou écrivez-nous à ",
+    en: "The payment page could not be opened. Try again in a few minutes or write to us at ",
+    es: "No se pudo abrir la página de pago. Vuelva a intentarlo en unos minutos o escríbanos a "
+  }) + COURRIEL_SOUTIEN + ".";
+  // Noms d'options affichés en anglais et en espagnol (en français : ceux de
+  // config-vente). Clés = celles de config-vente.
+  var NOMS_OPTIONS = T({
+    fr: null,
+    en: { flotte: "Fleet and maintenance", projets: "Projects", employes: "Employees" },
+    es: { flotte: "Flota y mantenimiento", projets: "Proyectos", employes: "Empleados" }
+  });
   // Forfait proposé par la suggestion (clé de config-vente).
   var CIBLE_SUGGESTION = "pro";
   // Options d'Essentiel : clé de config-vente = nom de la case (name) = nom
@@ -78,7 +100,11 @@
   }
   function occupe(oui) {
     bouton.disabled = oui;
-    bouton.textContent = oui ? "Ouverture de la page de paiement…" : texteBouton;
+    bouton.textContent = oui ? T({
+      fr: "Ouverture de la page de paiement…",
+      en: "Opening the payment page…",
+      es: "Abriendo la página de pago…"
+    }) : texteBouton;
   }
 
   // ---------- Lecture et vérification des réglages ----------
@@ -119,27 +145,40 @@
     // Réglages illisibles (virgule ou guillemet oublié) : on n'affiche pas
     // un prix faux et on bloque l'achat.
     bouton.disabled = true;
-    montrerErreur("L'achat en ligne est momentanément indisponible. Écrivez-nous à " + COURRIEL_SOUTIEN + ".");
+    montrerErreur(T({
+      fr: "L'achat en ligne est momentanément indisponible. Écrivez-nous à ",
+      en: "Online purchase is temporarily unavailable. Write to us at ",
+      es: "La compra en línea no está disponible por el momento. Escríbanos a "
+    }) + COURRIEL_SOUTIEN + ".");
     return;
   }
 
   // ---------- Affichage des montants ----------
 
-  // 1490 → « 1 490 $ » (espaces insécables, format canadien-français).
+  // 1490 → « 1 490 $ » (espaces insécables, format canadien-français ; repris
+  // tel quel en espagnol) ou « $1,490 » en anglais (format canadien-anglais).
   var formatNombre = (window.Intl && Intl.NumberFormat)
-    ? new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 2 })
+    ? new Intl.NumberFormat(LANGUE === "en" ? "en-CA" : "fr-CA", { maximumFractionDigits: 2 })
     : null;
   function dollars(n) {
     var texte = formatNombre ? formatNombre.format(n) : String(n);
-    return texte + " $";
+    return LANGUE === "en" ? "$" + texte : texte + " $";
   }
-  function parPeriode(intervalle) { return intervalle === "annee" ? "/ an" : "/ mois"; }
+  function parPeriode(intervalle) {
+    return intervalle === "annee"
+      ? T({ fr: "/ an", en: "/ year", es: "/ año" })
+      : T({ fr: "/ mois", en: "/ month", es: "/ mes" });
+  }
   function moisGratuits(f) {
     // Économie de l'annuel exprimée en mois (1 490 $ vs 12 × 149 $ → 2 mois).
     if (!f.mois) return 0;
     return Math.round((f.mois * 12 - f.annee) / f.mois);
   }
-  function texteMoisGratuits(n) { return n === 1 ? "1 mois gratuit" : n + " mois gratuits"; }
+  function texteMoisGratuits(n) {
+    return n === 1
+      ? T({ fr: "1 mois gratuit", en: "1 month free", es: "1 mes gratis" })
+      : n + T({ fr: " mois gratuits", en: " months free", es: " meses gratis" });
+  }
 
   function remplir(selecteur, texte) {
     document.querySelectorAll(selecteur).forEach(function (el) { el.textContent = texte; });
@@ -180,6 +219,11 @@
   function borner(n) {
     if (isNaN(n)) n = siegesMin();
     return Math.min(config.sieges_max, Math.max(siegesMin(), n));
+  }
+
+  // Noms d'options dans la langue de la page (affichage seulement).
+  if (NOMS_OPTIONS) {
+    CLES_OPTIONS.forEach(function (c) { if (NOMS_OPTIONS[c]) config[c].nom = NOMS_OPTIONS[c]; });
   }
 
   // Textes fixes tirés des réglages.
@@ -230,9 +274,18 @@
     // case garde son état pour un retour à Essentiel).
     if (optionsBloc) optionsBloc.disabled = !!f.options_incluses;
     if (optionsAide) {
+      var base = config.forfaits[CLES_FORFAITS[0]].nom;
       optionsAide.textContent = f.options_incluses
-        ? "Les trois options sont comprises dans " + f.nom + ". Choisissez " + config.forfaits[CLES_FORFAITS[0]].nom + " pour les ajouter une à une."
-        : "Cochez les options voulues; leur prix s'ajoute au total.";
+        ? T({
+          fr: "Les trois options sont comprises dans " + f.nom + ". Choisissez " + base + " pour les ajouter une à une.",
+          en: "All three options are included in " + f.nom + ". Choose " + base + " to add them one by one.",
+          es: "Las tres opciones están incluidas en " + f.nom + ". Elija " + base + " para agregarlas una por una."
+        })
+        : T({
+          fr: "Cochez les options voulues; leur prix s'ajoute au total.",
+          en: "Check the options you want; their price is added to the total.",
+          es: "Marque las opciones que desee; su precio se suma al total."
+        });
     }
 
     // Utilisateurs : minimum = inclus du forfait, maximum = sieges_max.
@@ -246,20 +299,32 @@
     var sieges = borner(n);
     siegesMoins.disabled = sieges <= min;
     siegesPlus.disabled = sieges >= config.sieges_max;
-    siegesAide.textContent = min + " utilisateurs inclus dans " + f.nom + "; "
-      + dollars(config.siege[iv]) + " " + per + " par utilisateur supplémentaire. Maximum "
-      + config.sieges_max + " en ligne.";
+    siegesAide.textContent = T({
+      fr: min + " utilisateurs inclus dans " + f.nom + "; "
+        + dollars(config.siege[iv]) + " " + per + " par utilisateur supplémentaire. Maximum "
+        + config.sieges_max + " en ligne.",
+      en: min + " users included in " + f.nom + "; "
+        + dollars(config.siege[iv]) + " " + per + " per additional user. Maximum "
+        + config.sieges_max + " online.",
+      es: min + " usuarios incluidos en " + f.nom + "; "
+        + dollars(config.siege[iv]) + " " + per + " por usuario adicional. Máximo "
+        + config.sieges_max + " en línea."
+    });
     siegesSurMesure.hidden = !(sieges > config.sur_mesure_au_dela_de);
 
     // Récapitulatif et total estimé.
-    var lignes = [[f.nom + " (" + min + " utilisateurs inclus)", f[iv]]];
+    var lignes = [[f.nom + " (" + min + T({ fr: " utilisateurs inclus)", en: " users included)", es: " usuarios incluidos)" }), f[iv]]];
     var extra = Math.max(0, sieges - min);
     if (extra > 0) {
-      lignes.push([extra + (extra > 1 ? " utilisateurs supplémentaires" : " utilisateur supplémentaire")
+      lignes.push([extra + (extra > 1
+        ? T({ fr: " utilisateurs supplémentaires", en: " additional users", es: " usuarios adicionales" })
+        : T({ fr: " utilisateur supplémentaire", en: " additional user", es: " usuario adicional" }))
         + " × " + dollars(config.siege[iv]), extra * config.siege[iv]]);
     }
     CLES_OPTIONS.forEach(function (c) {
-      if (optionAchetee(c)) lignes.push(["Option " + config[c].nom, config[c][iv]]);
+      if (optionAchetee(c)) {
+        lignes.push([T({ fr: "Option ", en: "", es: "Opción " }) + config[c].nom + T({ fr: "", en: " option", es: "" }), config[c][iv]]);
+      }
     });
     recap.textContent = "";
     var somme = 0;
@@ -293,20 +358,42 @@
     }
     if (suggerer) {
       var ecart = somme - totalCible;
-      var periode = iv === "annee" ? "par année" : "par mois";
+      var periode = iv === "annee"
+        ? T({ fr: "par année", en: "per year", es: "al año" })
+        : T({ fr: "par mois", en: "per month", es: "al mes" });
       suggestionTitre.textContent = ecart > 0
-        ? cible.nom + " vous coûterait " + dollars(ecart) + " de moins " + periode + "."
-        : cible.nom + " est au même prix.";
+        ? T({
+          fr: cible.nom + " vous coûterait " + dollars(ecart) + " de moins " + periode + ".",
+          en: cible.nom + " would cost you " + dollars(ecart) + " less " + periode + ".",
+          es: cible.nom + " le costaría " + dollars(ecart) + " menos " + periode + "."
+        })
+        : T({ fr: cible.nom + " est au même prix.", en: cible.nom + " costs the same.", es: cible.nom + " cuesta lo mismo." });
+      var supp = extraCible > 1
+        ? T({ fr: " supplémentaires", en: " additional", es: " adicionales" })
+        : T({ fr: " supplémentaire", en: " additional", es: " adicional" });
       suggestionDetail.textContent = dollars(totalCible) + " " + per
         + (extraCible > 0
-          ? " pour " + sieges + " utilisateurs (" + cible.sieges_inclus + " inclus + " + extraCible
-            + (extraCible > 1 ? " supplémentaires" : " supplémentaire") + ")"
-          : " pour jusqu'à " + cible.sieges_inclus + " utilisateurs")
+          ? T({
+            fr: " pour " + sieges + " utilisateurs (" + cible.sieges_inclus + " inclus + " + extraCible + supp + ")",
+            en: " for " + sieges + " users (" + cible.sieges_inclus + " included + " + extraCible + supp + ")",
+            es: " para " + sieges + " usuarios (" + cible.sieges_inclus + " incluidos + " + extraCible + supp + ")"
+          })
+          : T({
+            fr: " pour jusqu'à " + cible.sieges_inclus + " utilisateurs",
+            en: " for up to " + cible.sieges_inclus + " users",
+            es: " para hasta " + cible.sieges_inclus + " usuarios"
+          }))
         + (cible.options_incluses
-          ? ", options " + config.flotte.nom + ", " + config.projets.nom + " et " + config.employes.nom
-            + " comprises, Google Maps et Rentabilité inclus."
+          ? T({
+            fr: ", options " + config.flotte.nom + ", " + config.projets.nom + " et " + config.employes.nom
+              + " comprises, Google Maps et Rentabilité inclus.",
+            en: ", " + config.flotte.nom + ", " + config.projets.nom + " and " + config.employes.nom
+              + " options included, Google Maps and Profitability included.",
+            es: ", opciones " + config.flotte.nom + ", " + config.projets.nom + " y " + config.employes.nom
+              + " incluidas, Google Maps y Rentabilidad incluidos."
+          })
           : ".");
-      suggestionBouton.textContent = "Passer à " + cible.nom;
+      suggestionBouton.textContent = T({ fr: "Passer à ", en: "Switch to ", es: "Cambiar a " }) + cible.nom;
     }
     if (suggestion) suggestion.hidden = !suggerer;
   }
@@ -353,16 +440,26 @@
   }
 
   // Messages d'erreur : ceux du serveur sont déjà en français ; quelques
-  // cas sont reformulés pour un client.
+  // cas sont reformulés pour un client. En anglais ou en espagnol, notre
+  // message générique, suivi de celui du serveur en précisant sa langue.
   function messageServeur(status, data) {
     if (status === 403) {
-      return "Le paiement doit être lancé depuis le site www.ggestionmaa.com. Ouvrez la page Tarifs à cette adresse et réessayez.";
+      return T({
+        fr: "Le paiement doit être lancé depuis le site www.ggestionmaa.com. Ouvrez la page Tarifs à cette adresse et réessayez.",
+        en: "Payment must be started from the www.ggestionmaa.com website. Open the Pricing page at that address and try again.",
+        es: "El pago debe iniciarse desde el sitio www.ggestionmaa.com. Abra la página Precios en esa dirección y vuelva a intentarlo."
+      });
     }
     if (status === 429) {
-      return "Trop de tentatives en peu de temps. Patientez une minute, puis réessayez.";
+      return T({
+        fr: "Trop de tentatives en peu de temps. Patientez une minute, puis réessayez.",
+        en: "Too many attempts in a short time. Wait a minute, then try again.",
+        es: "Demasiados intentos en poco tiempo. Espere un minuto y vuelva a intentarlo."
+      });
     }
     if (data && typeof data.message === "string" && data.message) {
-      return data.message;
+      if (LANGUE === "fr") return data.message;
+      return MESSAGE_GENERIQUE + T({ fr: "", en: " Details (in French): ", es: " Detalles (en francés): " }) + data.message;
     }
     return MESSAGE_GENERIQUE;
   }
@@ -390,25 +487,47 @@
     var f = config.forfaits[plan];
     var sieges = lireSieges();
     if (isNaN(sieges) || sieges < f.sieges_inclus || sieges > config.sieges_max) {
-      montrerErreur("Indiquez un nombre d'utilisateurs entre " + f.sieges_inclus + " et " + config.sieges_max
-        + ". Au-delà, écrivez-nous pour un forfait sur mesure.", siegesInput);
+      montrerErreur(T({
+        fr: "Indiquez un nombre d'utilisateurs entre " + f.sieges_inclus + " et " + config.sieges_max
+          + ". Au-delà, écrivez-nous pour un forfait sur mesure.",
+        en: "Enter a number of users between " + f.sieges_inclus + " and " + config.sieges_max
+          + ". Beyond that, write to us for a custom plan.",
+        es: "Indique un número de usuarios entre " + f.sieges_inclus + " y " + config.sieges_max
+          + ". Más allá, escríbanos para un plan a medida."
+      }), siegesInput);
       return;
     }
     var email = emailInput.value.trim();
     if (!email) {
-      montrerErreur("Indiquez le courriel du titulaire de la licence.", emailInput);
+      montrerErreur(T({
+        fr: "Indiquez le courriel du titulaire de la licence.",
+        en: "Enter the license holder's email.",
+        es: "Indique el correo electrónico del titular de la licencia."
+      }), emailInput);
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
-      montrerErreur("Ce courriel ne semble pas valide. Vérifiez-le (exemple : nom@entreprise.ca).", emailInput);
+      montrerErreur(T({
+        fr: "Ce courriel ne semble pas valide. Vérifiez-le (exemple : nom@entreprise.ca).",
+        en: "This email doesn't seem valid. Check it (example: name@company.ca).",
+        es: "Este correo electrónico no parece válido. Revíselo (ejemplo: nombre@empresa.ca)."
+      }), emailInput);
       return;
     }
     if (!consentInput.checked) {
-      montrerErreur("Pour continuer, cochez la case confirmant que vous acceptez les conditions d'utilisation et le contrat de licence.", consentInput);
+      montrerErreur(T({
+        fr: "Pour continuer, cochez la case confirmant que vous acceptez les conditions d'utilisation et le contrat de licence.",
+        en: "To continue, check the box confirming that you accept the terms of use and the license agreement.",
+        es: "Para continuar, marque la casilla que confirma que acepta las condiciones de uso y el contrato de licencia."
+      }), consentInput);
       return;
     }
     if (location.protocol === "file:") {
-      montrerErreur("Le paiement ne fonctionne que depuis le site Web, pas depuis un fichier ouvert sur votre ordinateur.");
+      montrerErreur(T({
+        fr: "Le paiement ne fonctionne que depuis le site Web, pas depuis un fichier ouvert sur votre ordinateur.",
+        en: "Payment only works from the website, not from a file opened on your computer.",
+        es: "El pago solo funciona desde el sitio web, no desde un archivo abierto en su computadora."
+      }));
       return;
     }
 
@@ -449,7 +568,11 @@
       })
       .catch(function () {
         occupe(false);
-        montrerErreur("Impossible de joindre le service de paiement. Vérifiez votre connexion Internet et réessayez.");
+        montrerErreur(T({
+          fr: "Impossible de joindre le service de paiement. Vérifiez votre connexion Internet et réessayez.",
+          en: "The payment service can't be reached. Check your Internet connection and try again.",
+          es: "No se puede contactar con el servicio de pago. Revise su conexión a Internet y vuelva a intentarlo."
+        }));
       });
   });
 

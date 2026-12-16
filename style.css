@@ -301,6 +301,79 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
 
 .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
+/* Sélecteur de langue FR · EN · ES (2026-12-16, demandé explicitement) :
+   pilule segmentée discrète, de la même famille que les liens du menu
+   (pastille --accent-soft pour la langue active, comme .is-active). Deux
+   exemplaires dans chaque page : à côté de « Télécharger » sur bureau
+   (.lang-switch-header) et au bas du menu déroulant sous 960 px
+   (.lang-switch-menu) ; un seul des deux est affiché à la fois. De simples
+   liens : aucun témoin, aucun stockage, aucune redirection automatique. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.lang-switch a:hover { color: var(--accent-dark); background: var(--surface-alt); }
+.lang-switch a[aria-current="true"] {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.lang-switch a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.lang-switch-menu { display: none; }
+/* Lien vers une page restée en français, dans les pages EN/ES. */
+.lang-note { font-size: 0.88em; font-weight: 400; white-space: nowrap; }
+
+/* Entre 961 et 1100 px, l'en-tête doit loger cinq liens, le sélecteur de
+   langue et « Télécharger » : pilules du menu et bouton un peu resserrés
+   (mesuré à 961, 1024, 1100 et 1280 px en FR, EN et ES). */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .header-inner { gap: 10px; }
+  nav.main-nav { gap: 1px; }
+  nav.main-nav a.nav-link { padding: 8px 9px; font-size: 14px; white-space: nowrap; }
+  .header-actions .btn-primary { padding: 10px 18px; font-size: 14px; }
+}
+/* Menu déroulant (sous 960 px) : le sélecteur passe au bas du menu, avec des
+   cibles de 44 px, et arrive après les liens (même cascade de 30 ms). */
+@media (max-width: 960px) {
+  .lang-switch-header { display: none; }
+  nav.main-nav .lang-switch-menu {
+    display: inline-flex;
+    align-self: flex-start;
+    margin: 10px 0 0 6px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity var(--dur-menu-out) var(--ease-out), transform var(--dur-menu-out) var(--ease-out);
+  }
+  nav.main-nav.is-open .lang-switch-menu {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dur-menu-in), var(--dur-menu-in);
+    transition-delay: calc(5 * var(--stagger)), calc(5 * var(--stagger));
+  }
+  .lang-switch-menu a { min-width: 52px; height: 44px; font-size: 14px; }
+}
+
 /* Pastille de la page active, ajoutée par script.js (bureau seulement).
    D'une page à l'autre, elle glisse de l'ancien lien vers le nouveau grâce
    aux View Transitions (voir « Mouvement » en fin de fichier) ; sans
@@ -1131,6 +1204,8 @@ footer { border-top: 1px solid var(--border); background: var(--surface-alt); }
 .footer-col h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-faint); margin-bottom: 12px; }
 .footer-col a { display: block; color: var(--text-soft); font-size: 14px; margin-bottom: 9px; }
 .footer-col a:hover { color: var(--accent-dark); }
+/* Pages EN/ES : la version française des documents légaux fait foi. */
+.footer-lang-note { font-size: 12.5px; line-height: 1.5; color: var(--text-faint); margin: 12px 0 0; max-width: 240px; }
 .footer-bottom {
   border-top: 1px solid var(--border);
 }

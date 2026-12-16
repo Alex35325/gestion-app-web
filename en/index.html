@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés, d'où ces balises meta.
+     frame-ancestors (anti-clickjacking) est ignoré dans une meta CSP : il faudrait un en-tête HTTP (hébergeur/CDN). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>MAA Gestion — All-in-one business management software</title>
+<meta name="description" content="MAA Gestion, Groupe Gestion MAA's management software for small and medium-sized businesses, working alongside QuickBooks: clients, invoicing, inventory and purchasing; vehicles, employees and projects as options.">
+<link rel="canonical" href="https://www.ggestionmaa.com/en/">
+<link rel="alternate" hreflang="fr-CA" href="https://www.ggestionmaa.com/">
+<link rel="alternate" hreflang="en-CA" href="https://www.ggestionmaa.com/en/">
+<link rel="alternate" hreflang="es" href="https://www.ggestionmaa.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://www.ggestionmaa.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAA Gestion">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="MAA Gestion — All-in-one business management software">
+<meta property="og:description" content="MAA Gestion, Groupe Gestion MAA's management software for small and medium-sized businesses, working alongside QuickBooks: clients, invoicing, inventory and purchasing; vehicles, employees and projects as options.">
+<meta property="og:url" content="https://www.ggestionmaa.com/en/">
+<meta property="og:image" content="https://www.ggestionmaa.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MAA Gestion logo with the French phrase “Votre entreprise, dans un seul logiciel.” (Your business, in one software.)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MAA Gestion — All-in-one business management software">
+<meta name="twitter:description" content="MAA Gestion, Groupe Gestion MAA's management software for small and medium-sized businesses, working alongside QuickBooks: clients, invoicing, inventory and purchasing; vehicles, employees and projects as options.">
+<meta name="twitter:image" content="https://www.ggestionmaa.com/og-image.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.ggestionmaa.com/#organization",
+   "name": "Groupe Gestion MAA",
+   "url": "https://www.ggestionmaa.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.ggestionmaa.com/logo-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "email": "mathieuh@ggestionmaa.com",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2736, chemin Saint-Henri",
+    "addressLocality": "Mascouche",
+    "addressRegion": "QC",
+    "postalCode": "J7K 3C3",
+    "addressCountry": "CA"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Canada"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.ggestionmaa.com/en/#website",
+   "name": "MAA Gestion",
+   "alternateName": "Groupe Gestion MAA",
+   "url": "https://www.ggestionmaa.com/en/",
+   "inLanguage": "en-CA",
+   "publisher": {
+    "@id": "https://www.ggestionmaa.com/#organization"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.ggestionmaa.com/en/#software",
+   "name": "MAA Gestion",
+   "description": "Management software for small and medium-sized businesses, working alongside QuickBooks: clients, invoicing, inventory and purchasing; vehicles and maintenance, employees and timesheets, projects as options; profitability with the Pro plan.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+   "inLanguage": [
+    "fr",
+    "en",
+    "es"
+   ],
+   "url": "https://www.ggestionmaa.com/en/",
+   "downloadUrl": "https://www.ggestionmaa.com/en/telecharger.html",
+   "image": "https://www.ggestionmaa.com/og-image.png",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Essentiel",
+     "description": "Monthly subscription, 3 users included, taxes extra. Optional add-ons: Fleet and maintenance ($54 per month), Projects ($28 per month), Employees ($22 per month).",
+     "price": "149",
+     "priceCurrency": "CAD",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "149",
+      "priceCurrency": "CAD",
+      "unitText": "month",
+      "valueAddedTaxIncluded": false
+     },
+     "url": "https://www.ggestionmaa.com/en/tarifs.html#prix"
+    },
+    {
+     "@type": "Offer",
+     "name": "Pro",
+     "description": "Monthly subscription, 8 users included, Fleet and maintenance, Projects and Employees options included, taxes extra.",
+     "price": "299",
+     "priceCurrency": "CAD",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "299",
+      "priceCurrency": "CAD",
+      "unitText": "month",
+      "valueAddedTaxIncluded": false
+     },
+     "url": "https://www.ggestionmaa.com/en/tarifs.html#prix"
+    }
+   ],
+   "publisher": {
+    "@id": "https://www.ggestionmaa.com/#organization"
+   }
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://www.ggestionmaa.com/en/#mobile",
+   "name": "MAA Gestion (mobile app)",
+   "description": "Android app that works with the MAA Gestion software: client records, calendar and receipts; time clock with the Employees option, maintenance with the Fleet and maintenance option (both included in the Pro plan).",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Android",
+   "inLanguage": "fr-CA",
+   "installUrl": "https://play.google.com/store/apps/details?id=com.maagestion.mobile",
+   "publisher": {
+    "@id": "https://www.ggestionmaa.com/#organization"
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="/en/">
+      <svg class="brand-badge" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="gHeader" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3466A8"/><stop offset="1" stop-color="#1E3D66"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#gHeader)"/>
+        <text x="20" y="27" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="21" fill="#FAFBFD" text-anchor="middle">M</text>
+        <circle cx="32.5" cy="7.5" r="3.1" fill="#D9A441"/>
+      </svg>
+      <span class="brand-word"><b>MAA</b><span> Gestion</span></span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link is-active" href="/en/">Home</a>
+      <a class="nav-link" href="fonctionnalites.html">Features</a>
+      <a class="nav-link" href="tarifs.html">Pricing</a>
+      <a class="nav-link" href="telecharger.html">Download</a>
+      <a class="nav-link" href="contact.html">Contact us</a>
+      <div class="lang-switch lang-switch-menu" role="group" aria-label="Language"><a href="/" lang="fr-CA" hreflang="fr-CA">FR<span class="visually-hidden"> — Français</span></a><a href="/en/" lang="en-CA" hreflang="en-CA" aria-current="true">EN<span class="visually-hidden"> — English</span></a><a href="/es/" lang="es" hreflang="es">ES<span class="visually-hidden"> — Español</span></a></div>
+    </nav>
+    <div class="header-actions">
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="lang-switch lang-switch-header" role="group" aria-label="Language"><a href="/" lang="fr-CA" hreflang="fr-CA">FR<span class="visually-hidden"> — Français</span></a><a href="/en/" lang="en-CA" hreflang="en-CA" aria-current="true">EN<span class="visually-hidden"> — English</span></a><a href="/es/" lang="es" hreflang="es">ES<span class="visually-hidden"> — Español</span></a></div>
+      <a class="btn btn-primary" href="telecharger.html">Download</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">All-in-one management software</span>
+        <h1>Your business, in one software.</h1>
+        <p class="hero-lede">Clients, invoicing, inventory and purchasing — and, depending on the plan, vehicles, team and projects — in one place. MAA Gestion replaces the string of Excel files and small separate programs with a single tool, designed for Quebec small businesses.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="telecharger.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            Download MAA Gestion
+          </a>
+          <a class="btn btn-secondary btn-lg" href="fonctionnalites.html">See the features</a>
+        </div>
+        <div class="hero-trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/></svg>
+          Designed and operated in Quebec — your data is never sold or used for advertising.
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <!-- Aperçu du tableau de bord du logiciel (refonte « bleu satiné », rendus
+             rendus-m3-ara-v2/v3). Seulement des blocs qui existent dans le logiciel :
+             menu des modules, cartes Revenus / Dépenses / Marge, histogramme
+             revenus vs dépenses, anneau Objectif, Aujourd'hui, alertes, Activité
+             récente. Chiffres d'exemple cohérents entre eux. Animation : style.css,
+             « Illustration tableau de bord ». -->
+        <!-- MENTION-PROCHAINE-VERSION : à retirer quand la version bleu satiné du logiciel sera publiée -->
+        <div class="tdb" role="img" aria-label="Preview of the next version of the MAA Gestion dashboard, with sample figures.">
+          <div class="tdb-menu">
+            <div class="tdb-brand"><span class="tdb-burger"></span><span class="tdb-logo">M</span><span class="tdb-name">MAA Gestion</span></div>
+            <ul>
+              <li class="is-active" style="--band:var(--accent)"><svg viewBox="0 0 24 24"><path d="M4.5 18a8.5 8.5 0 1 1 15 0M12 14l3.5-3.5"/></svg>Dashboard</li>
+              <li style="--band:#2F6BB0"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Calendar</li>
+              <li style="--band:#8E3F96"><svg viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6"/></svg>Clients</li>
+              <li style="--band:#B0521C"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg>Revenue and expenses</li>
+              <li style="--band:#CF6A0A"><svg viewBox="0 0 24 24"><path d="M4 16v-4l2.5-5h11L20 12v4zM4 12h16M7.5 19.5v-3.5M16.5 19.5v-3.5"/></svg>Vehicles</li>
+              <li style="--band:#8F5426"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Maintenance</li>
+              <li style="--band:#C8361F"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-4 3 3 5-6"/></svg>Profitability</li>
+              <li style="--band:#B47C00"><svg viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Employees</li>
+              <li style="--band:#CC3D74"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>Suppliers</li>
+              <li style="--band:#6B4B00"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Billing</li>
+              <li style="--band:#5A981D"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6zM7 10v7h7"/></svg>Projects</li>
+            </ul>
+          </div>
+          <div class="tdb-main">
+            <div class="tdb-top">
+              <span class="tdb-mobile-brand"><span class="tdb-burger"></span><span class="tdb-logo">M</span><span class="tdb-name">MAA Gestion</span></span>
+              <!-- MENTION-PROCHAINE-VERSION : à retirer quand la version bleu satiné du logiciel sera publiée -->
+              <span class="tdb-note">Preview of the next version · sample figures</span>
+              <span class="tdb-tools"><svg viewBox="0 0 24 24"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20"/></svg><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></svg><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></span>
+            </div>
+            <div class="tdb-head">
+              <span class="tdb-title">Demo Company Inc.</span>
+              <span class="tdb-sub">Tuesday, December 15</span>
+            </div>
+            <div class="tdb-kpis">
+            <div class="tdb-kpi" style="--ink:var(--accent);--tint:#E3ECF7">
+              <span class="tdb-kpi-ico"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></span>
+              <span class="tdb-kpi-k">Revenue</span>
+              <span class="tdb-kpi-v">$48,210</span>
+              <span class="tdb-kpi-t">+12%<span class="tdb-more"> vs last month</span></span>
+              <svg class="tdb-spark" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="0,18 10,15 20,16 30,11 40,13 50,8 60,10 70,6 80,9 90,4 100,3"/></svg>
+            </div>
+            <div class="tdb-kpi" style="--ink:#C8361F;--tint:#FBE4DF">
+              <span class="tdb-kpi-ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span>
+              <span class="tdb-kpi-k">Expenses</span>
+              <span class="tdb-kpi-v">$31,640</span>
+              <span class="tdb-kpi-t is-neg">+4%<span class="tdb-more"> vs last month</span></span>
+              <svg class="tdb-spark" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="0,12 10,14 20,10 30,13 40,9 50,12 60,8 70,11 80,9 90,12 100,8"/></svg>
+            </div>
+            <div class="tdb-kpi" style="--ink:#B47C00;--tint:#FBEFD2">
+              <span class="tdb-kpi-ico"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-4 3 3 5-6"/></svg></span>
+              <span class="tdb-kpi-k">Estimated margin</span>
+              <span class="tdb-kpi-v">$16,570</span>
+              <span class="tdb-kpi-t">+31%<span class="tdb-more"> vs last month</span></span>
+              <svg class="tdb-spark" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="0,20 10,18 20,19 30,15 40,16 50,12 60,13 70,9 80,10 90,6 100,4"/></svg>
+            </div>
+            </div>
+            <div class="tdb-row">
+              <div class="tdb-card tdb-chart">
+                <div class="tdb-card-head">
+                  <span class="tdb-card-title">Revenue and expenses</span>
+                  <span class="tdb-legend"><span class="is-rev">Revenue</span><span class="is-dep">Expenses</span></span>
+                </div>
+                <div class="tdb-plot">
+                <div class="tdb-pair" style="--i:0"><i class="tdb-bar is-rev" style="--h:77%"></i><i class="tdb-bar is-dep" style="--h:56%"></i></div>
+                <div class="tdb-pair" style="--i:1"><i class="tdb-bar is-rev" style="--h:82%"></i><i class="tdb-bar is-dep" style="--h:59%"></i></div>
+                <div class="tdb-pair" style="--i:2"><i class="tdb-bar is-rev" style="--h:74%"></i><i class="tdb-bar is-dep" style="--h:56%"></i></div>
+                <div class="tdb-pair" style="--i:3"><i class="tdb-bar is-rev" style="--h:89%"></i><i class="tdb-bar is-dep" style="--h:62%"></i></div>
+                <div class="tdb-pair" style="--i:4"><i class="tdb-bar is-rev" style="--h:86%"></i><i class="tdb-bar is-dep" style="--h:61%"></i></div>
+                <div class="tdb-pair" style="--i:5"><i class="tdb-bar is-rev" style="--h:96%"></i><i class="tdb-bar is-dep" style="--h:63%"></i></div>
+                </div>
+                <div class="tdb-months"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+              </div>
+              <div class="tdb-card tdb-goal">
+                <span class="tdb-card-title">Goal</span>
+                <div class="tdb-ring" style="--pct:78">
+                  <svg viewBox="0 0 100 100">
+                    <defs>
+                      <!-- Satin de l'anneau : mêmes arrêts que --satin (style.css). -->
+                      <linearGradient id="tdb-satin" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#2D5C9C"/><stop offset=".18" stop-color="#3466A8"/><stop offset=".36" stop-color="#2B5894"/><stop offset=".5" stop-color="#33739F"/><stop offset=".64" stop-color="#2B5894"/><stop offset=".82" stop-color="#3466A8"/><stop offset="1" stop-color="#2D5C9C"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="tdb-ring-track" cx="50" cy="50" r="40"/>
+                    <circle class="tdb-ring-arc" cx="50" cy="50" r="40" pathLength="100" stroke="url(#tdb-satin)"/>
+                    <circle class="tdb-ring-dot" cx="50" cy="10" r="2.6"/>
+                  </svg>
+                  <span class="tdb-ring-label"><b>78%</b><small>of goal</small></span>
+                </div>
+                <span class="tdb-goal-sum"><b>$16,570</b> of $21,250</span>
+              </div>
+            </div>
+            <div class="tdb-alerts">
+              <span class="is-late">2 overdue maintenance tasks</span>
+              <span class="is-watch">3 maintenance tasks to watch</span>
+            </div>
+            <div class="tdb-row tdb-row-b">
+              <div class="tdb-card tdb-today">
+                <span class="tdb-card-title">Today</span>
+                <ul><li>4 work shifts</li><li>2 deliveries</li><li>1 maintenance task</li></ul>
+              </div>
+              <div class="tdb-card tdb-activity">
+                <span class="tdb-card-title">Recent activity</span>
+                <ul>
+                  <li><span>Client A — Excavation work</span><span class="is-in">$4,850</span></li>
+                  <li><span>Supplier B — Fuel</span><span class="is-out">−$612</span></li>
+                  <li><span>Client C — Snow removal</span><span class="is-in">$1,250</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tdb-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-5-5 1.4-1.4L9 15.2l9.6-9.6L20 7z"/></svg>
+          AI-assisted data entry
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v-1M16 4v-1"/></svg></div>
+          <h3>One software, not ten</h3>
+          <p>Clients, invoicing, inventory and purchasing live in one place, along with your vehicles, employees and projects depending on the plan — no more juggling Excel, an invoicing program and scattered notes.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 015 5v3a5 5 0 01-10 0V7a5 5 0 015-5z"/><path d="M19 11a7 7 0 01-14 0M12 18v4M9 22h6"/></svg></div>
+          <h3>AI-assisted data entry</h3>
+          <p>Take a photo of a receipt or dictate a voice note — artificial intelligence fills in the form for you. You confirm, nothing more.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 7.9-8 9-4.6-1.1-8-4-8-9V7l8-4z"/></svg></div>
+          <h3>Your data belongs to you</h3>
+          <p>Each client company is isolated from the others. Nothing is sold to third parties, nothing is used for advertising — see our <a href="/privacy.html" hreflang="fr-CA">privacy policy <span class="lang-note">(in French)</span></a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">What it covers</span>
+        <h2>Everything a small business manages day to day</h2>
+        <p>Every module shares the same data — a client added once appears everywhere it's needed.</p>
+      </div>
+
+      <div class="feature-grid feature-grid-shots">
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/clients-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/clients-1200.webp" srcset="/img/modules/clients-1200.webp 1200w, /img/modules/clients-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion Clients module (French interface): list of twelve fictitious clients with email, phone and number of notes, side menu open on Clients.">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <h3>Clients &amp; file tracking</h3>
+            <p>Client records, revenue, payment status and file tracking by client and by year.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/vehicules-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/vehicules-1200.webp" srcset="/img/modules/vehicules-1200.webp 1200w, /img/modules/vehicules-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion Vehicles module (French interface): records of fictitious trucks, vans and pickups with plate, serial number, colour, mileage, purchase date and maintenance badges (overdue, to watch or up to date).">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-terracotta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 100 4 2 2 0 000-4zm14 0a2 2 0 100 4 2 2 0 000-4zM5 17V9l2-5h10l2 5v8M3 9h18"/></svg></div>
+            <h3>Vehicles &amp; transport <span class="optional">(Fleet option or Pro plan)</span></h3>
+            <p>Revenue, expenses, transport and rides by vehicle — with an estimate of the fuel cost of rides.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/inventaire-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/inventaire-1200.webp" srcset="/img/modules/inventaire-1200.webp 1200w, /img/modules/inventaire-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion Inventory module (French interface): fourteen parts with internal number, quantity, category, minimum and maximum thresholds, items below the minimum flagged in red.">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"/></svg></div>
+            <h3>Inventory</h3>
+            <p>Tracking of products, quantities and movements, linked directly to revenue and expenses.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/achats-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/achats-1200.webp" srcset="/img/modules/achats-1200.webp 1200w, /img/modules/achats-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion Purchasing module (French interface): list of purchase orders with supplier, date, creator and status (not sent, to receive, to pay).">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg></div>
+            <h3>Purchasing</h3>
+            <p>From parts to order through to receiving: requests for quotes to suppliers, purchase orders, stock updated on receipt.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/facturation-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/facturation-1200.webp" srcset="/img/modules/facturation-1200.webp 1200w, /img/modules/facturation-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion Billing module (French interface): invoices and a credit note with client, due date, total and status (draft, sent, paid, cancelled).">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+            <h3>Invoicing</h3>
+            <p>PDF invoices with GST and QST sent by email, credit notes and payments; sent to QuickBooks if you wish.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/rentabilite-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/rentabilite-1200.webp" srcset="/img/modules/rentabilite-1200.webp 1200w, /img/modules/rentabilite-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion Profitability module (French interface): revenue, expenses and profit by vehicle for the year, then team profitability by week.">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></div>
+            <h3>Profitability &amp; cash flow <span class="optional">(Pro plan)</span></h3>
+            <p>Actual profit, cash flow and business goals calculated from your real data.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/employes-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/employes-1200.webp" srcset="/img/modules/employes-1200.webp 1200w, /img/modules/employes-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion timesheet (French interface): start and end times, breaks, hours worked, client and task by employee, with an approval checkbox.">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-plum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></div>
+            <h3>Employees &amp; timesheet <span class="optional">(Employees option or Pro plan)</span></h3>
+            <p>Hours worked, approval and tracking by employee; hours can be linked to a client, and hours spent on maintenance are added to the timesheet.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/maintenance-echeances-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/maintenance-echeances-1200.webp" srcset="/img/modules/maintenance-echeances-1200.webp 1200w, /img/modules/maintenance-echeances-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of maintenance due dates in MAA Gestion (French interface): registrations, mechanical inspections, insurance and permits sorted by expiry date, the nearest ones highlighted.">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-brick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-2-2a1 1 0 010-1.4l7-7a1 1 0 011.4 0l2 2z"/><path d="M17 4l3 3M2 22l4-1 9-9-3-3-9 9-1 4z"/></svg></div>
+            <h3>Maintenance <span class="optional">(Fleet option or Pro plan)</span></h3>
+            <p>Maintenance of vehicles, machinery and equipment, with alert thresholds and complete history.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/projets-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/projets-1200.webp" srcset="/img/modules/projets-1200.webp 1200w, /img/modules/projets-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion Projects module (French interface): projects by client with lead, status, due date, task progress, budget used and margin.">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <h3>Projects &amp; calendar <span class="optional">(projects: Projects option or Pro plan)</span></h3>
+            <p>Tasks, due dates and upcoming maintenance gathered in a calendar shared by the team.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/quickbooks-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/quickbooks-1200.webp" srcset="/img/modules/quickbooks-1200.webp 1200w, /img/modules/quickbooks-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion revenue journal received from QuickBooks (French interface): each line linked to a client, a vehicle and a category, with the Synchronize with QuickBooks button.">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+            <h3>QuickBooks integration</h3>
+            <p>Revenue and expenses received from QuickBooks; your MAA invoices sent to QuickBooks.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <a class="feature-shot" href="/img/modules/revenus-depenses-2400.webp" target="_blank" rel="noopener">
+            <img src="/img/modules/revenus-depenses-1200.webp" srcset="/img/modules/revenus-depenses-1200.webp 1200w, /img/modules/revenus-depenses-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 94px), (max-width: 1120px) calc(50vw - 79px), 481px" width="1200" height="750" loading="lazy" decoding="async" alt="Screenshot of the MAA Gestion expense journal (French interface): fuel, maintenance, parts and overhead linked to a vehicle, a product or a project.">
+            <span class="visually-hidden">(opens full size in a new tab)</span>
+          </a>
+          <div class="feature-body">
+            <div class="feature-icon ic-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Revenue and expenses &amp; routes</h3>
+            <p>The revenue and expense journal, overhead included, and route calculation (distance, travel time), offered with the Fleet option or the Pro plan.</p>
+          </div>
+        </div>
+      </div>
+      <!-- MENTION-PROCHAINE-VERSION : à retirer quand la version bleu satiné du logiciel sera publiée -->
+      <p class="feature-shots-note">Previews of the next version of the software (new blue interface being rolled out; interface shown in French). Fictitious data.</p>
+
+      <div class="section-head center" style="margin: 40px auto 0;">
+        <h3>By industry</h3>
+        <p>What MAA Gestion brings to your industry, and what it doesn't do.</p>
+        <div class="hero-ctas" style="justify-content: center; margin: 18px 0 0;">
+          <a class="btn btn-secondary" href="transport.html">Transportation and trucking</a>
+          <a class="btn btn-secondary" href="garage.html">Garage</a>
+        </div>
+      </div>
+
+      <div class="section-head center" style="margin: 32px auto 0;">
+        <p>MAA Gestion complements your accounting software and your mandatory systems without replacing them: it does not keep your official accounting and replaces neither the taxi sales recording system (SEV) nor the electronic logging device (ELD, DCE in French) for heavy vehicles. <a href="fonctionnalites.html#ne-remplace-pas">See what MAA Gestion does not replace</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Easy to get started</span>
+        <h2>Up and running in three steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Download and install</h3>
+          <p>An installer for Windows 10 and 11 (64-bit), with automatic updates afterwards. The software can be used in French, English or Spanish.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Set up your business</h3>
+          <p>Add your clients, suppliers and products — and, depending on your plan, your vehicles and employees. Clients, products and vehicles can also be imported all at once from an existing Excel file.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Manage day to day</h3>
+          <p>Choose the plan that covers your needs, then give each team member access only to the tabs that concern them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-head center" style="margin-bottom: 0;">
+        <span class="eyebrow">Mobile app</span>
+        <h2>Also in your team's pocket</h2>
+        <p>The Android app works with the software: view a client record and the calendar, clock in hours (Employees option or Pro plan), mark maintenance as done (Fleet option or Pro plan) and, for administrators and managers, add an expense by photographing the receipt. Each person sees only what the administrator has opened to them. It is intended for businesses that already use the MAA Gestion software.</p>
+        <div class="hero-ctas" style="justify-content: center; margin: 24px 0 0;">
+          <a class="btn btn-secondary btn-lg" href="https://play.google.com/store/apps/details?id=com.maagestion.mobile" target="_blank" rel="noopener">Get the app on Google Play</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <h2>Ready to see MAA Gestion?</h2>
+        <p>Download the software now, or request a demo or a quote for a custom plan.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="telecharger.html">Download</a>
+          <a class="btn btn-secondary btn-lg" href="tarifs.html#soumission">Request a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="/en/">
+        <svg class="brand-badge" width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="gFooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3466A8"/><stop offset="1" stop-color="#1E3D66"/></linearGradient></defs>
+          <rect width="40" height="40" rx="11" fill="url(#gFooter)"/>
+          <text x="20" y="27" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="21" fill="#FAFBFD" text-anchor="middle">M</text>
+          <circle cx="32.5" cy="7.5" r="3.1" fill="#D9A441"/>
+        </svg>
+        <span class="brand-word"><b>MAA</b><span> Gestion</span></span>
+      </a>
+      <p>All-in-one management software for small and medium-sized businesses: clients, invoicing, inventory and purchasing; vehicles, employees and projects as options. AI-assisted data entry.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="fonctionnalites.html">Features</a>
+      <a href="tarifs.html">Pricing</a>
+      <a href="telecharger.html">Download</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="contact.html">Contact us</a>
+      <a href="soutien.html">Support</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="/privacy.html" hreflang="fr-CA">Privacy <span class="lang-note">(in French)</span></a>
+      <a href="/cookies.html" hreflang="fr-CA">Cookies <span class="lang-note">(in French)</span></a>
+      <a href="securite.html">Security</a>
+      <a href="/terms.html" hreflang="fr-CA">Terms of use <span class="lang-note">(in French)</span></a>
+      <a href="/contrat-licence.html" hreflang="fr-CA">License agreement <span class="lang-note">(in French)</span></a>
+      <a href="/suppression-compte.html" hreflang="fr-CA">Delete my account <span class="lang-note">(in French)</span></a>
+      <p class="footer-lang-note">In case of discrepancy, the French version of legal documents prevails.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-inner">
+      <span>© 2026 MAA Gestion inc., doing business as Groupe Gestion MAA · NEQ 1182555509. All rights reserved.</span>
+      <span><a href="mailto:alexandrepoupart@ggestionmaa.com">alexandrepoupart@ggestionmaa.com</a></span>
+    </div>
+  </div>
+</footer>
+<!-- confirmation-courriel.js : seulement sur l'accueil français (adresse de retour de Supabase). -->
+<script src="/script.js"></script>
+</body>
+</html>
