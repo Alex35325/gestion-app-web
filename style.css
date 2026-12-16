@@ -524,10 +524,11 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  /* Couleurs exactes du logo de marque (SVG de l'en-tête, index.html) :
-     dégradé #1E8577 → #153729 en diagonale, lettre #F8F4E8, point #D9A441. */
-  background: linear-gradient(135deg, #1E8577, #153729);
-  color: #F8F4E8;
+  /* Couleurs exactes du logo de marque (SVG de l'en-tête, index.html),
+     bleu satiné depuis le 2026-12-16 : dégradé #3466A8 → #1E3D66 en
+     diagonale, lettre #FAFBFD, point or #D9A441. */
+  background: linear-gradient(135deg, #3466A8, #1E3D66);
+  color: #FAFBFD;
   font-family: "Fraunces", Georgia, serif;
   font-weight: 700;
   font-size: 12px;
