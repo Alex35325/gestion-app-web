@@ -524,8 +524,10 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  background: var(--satin);
-  color: var(--on-accent);
+  /* Couleurs exactes du logo de marque (SVG de l'en-tête, index.html) :
+     dégradé #1E8577 → #153729 en diagonale, lettre #F8F4E8, point #D9A441. */
+  background: linear-gradient(135deg, #1E8577, #153729);
+  color: #F8F4E8;
   font-family: "Fraunces", Georgia, serif;
   font-weight: 700;
   font-size: 12px;
@@ -535,12 +537,12 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
 .tdb-logo::after {
   content: "";
   position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 4px;
-  height: 4px;
+  top: 2.2px;
+  right: 2.2px;
+  width: 3.1px;
+  height: 3.1px;
   border-radius: 50%;
-  background: var(--gold);
+  background: #D9A441;
 }
 .tdb-name {
   font-family: "Fraunces", Georgia, serif;
@@ -827,7 +829,7 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
    animation (mouvement réduit, impression), tout est déjà en place.
    Points d'accroche pour un passage d'animations : .tdb-bar (--i : rang du
    mois, --h : hauteur), .tdb-ring-arc (--pct), images clés tdb-grow /
-   tdb-fill, jetons --dur-chart et --stagger-chart dans :root. */
+   tdb-fill, jetons --dur-chart et --stagger-chart dans :root.
    Cascade (2026-12-15) : les blocs entrent l'un après l'autre (--tdb-k :
    rang du bloc, décalé de --stagger-cascade), transparents et flous → nets
    avec une légère montée ; le menu reste immobile. Chaque graphique part
@@ -978,7 +980,7 @@ section[id] { scroll-margin-top: 40px; }
 a.feature-shot { transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
 a.feature-shot:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
 a.feature-shot:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.feature-note { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--text-faint); }
+.feature-shots-note { margin: 18px 0 0; text-align: center; font-size: 13px; color: var(--text-faint); }
 @media (min-width: 701px) {
   .feature-grid-shots > .feature-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;

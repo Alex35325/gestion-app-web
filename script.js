@@ -484,8 +484,11 @@ function pulserConfirmation(el) {
 // réduit, rien ne bouge. Format conservé (« 48 210 $ », espaces fines
 // insécables). L'illustration est une image (role="img") : les nœuds animés
 // sont en plus masqués aux lecteurs d'écran.
+// Filets de sécurité : page ouverte en arrière-plan (document.hidden) →
+// valeur finale tout de suite ; et un minuteur pose la valeur finale exacte
+// si le comptage n'a pas fini à temps (requestAnimationFrame suspendu).
 (function () {
-  if (mouvementReduit || !window.requestAnimationFrame) return;
+  if (mouvementReduit || !window.requestAnimationFrame || document.hidden) return;
   var noeuds = document.querySelectorAll(".tdb-kpi-v, .tdb-ring-label b");
   if (!noeuds.length) return;
 
@@ -531,10 +534,22 @@ function pulserConfirmation(el) {
       el.textContent = avant + txt + apres;
     }
     el.setAttribute("aria-hidden", "true");
+    var fini = false;
+    function terminer() {
+      if (fini) return;
+      fini = true;
+      el.textContent = finale;
+      el.classList.remove("tdb-counting");
+      el.style.removeProperty("min-width");
+    }
     ecrire(0);
     var carte = el.closest(".tdb-kpi, .tdb-card") || el;
+    // Délai de la carte (cascade) + durée du comptage + 2 s de marge.
+    var delaiCarte = enMs(getComputedStyle(carte).animationDelay.split(",")[0]);
+    setTimeout(terminer, delaiCarte + duree + 2000);
     var pret = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     Promise.all([debutDe(carte), pret]).then(function (r) {
+      if (fini) return;
       var t0 = r[0];
       // Largeur figée sur la valeur finale (police chargée) : rien ne bouge
       // autour pendant le comptage.
@@ -544,18 +559,17 @@ function pulserConfirmation(el) {
       el.style.minWidth = largeur + "px";
       el.classList.add("tdb-counting");
       function image(maintenant) {
+        if (fini) return;
         var t = Math.min(Math.max((maintenant - t0) / duree, 0), 1);
         if (t >= 1) {
-          el.textContent = finale;
-          el.classList.remove("tdb-counting");
-          el.style.removeProperty("min-width");
+          terminer();
           return;
         }
         ecrire(Math.round(valeur * adoucir(t)));
         requestAnimationFrame(image);
       }
       requestAnimationFrame(image);
-    }, function () { el.textContent = finale; });
+    }, terminer);
   }
   Array.prototype.forEach.call(noeuds, preparer);
 })();
