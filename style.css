@@ -795,7 +795,8 @@ nav.main-nav a.nav-link.is-active { color: var(--accent-dark); background: var(-
   .tdb { grid-template-columns: minmax(0, 1fr); }
   .tdb-menu { display: none; }
   .tdb-mobile-brand { display: flex; }
-  .tdb-note { margin-left: auto; }
+  /* MENTION-PROCHAINE-VERSION : la mention passe sur deux lignes à côté du logo. */
+  .tdb-note { margin-left: auto; min-width: 0; white-space: normal; text-align: right; line-height: 1.2; }
   .tdb-tools { display: none; }
   .tdb-top { height: 34px; }
 }
