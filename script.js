@@ -1,3 +1,13 @@
+// Langue de la page (2026-12-16) : pages françaises à la racine, copies
+// anglaises dans /en/ et espagnoles dans /es/, chacune avec son <html lang>.
+// Seuls les libellés affichés changent de langue : les valeurs envoyées aux
+// fonctions serveur restent les mêmes. Petit dictionnaire : T({ fr, en, es }).
+var LANGUE = (function () {
+  var l = (document.documentElement.lang || "fr").slice(0, 2).toLowerCase();
+  return l === "en" || l === "es" ? l : "fr";
+})();
+function T(textes) { return LANGUE in textes ? textes[LANGUE] : textes.fr; }
+
 // Mouvement réduit demandé par le système : aucune animation déclenchée
 // d'ici (le CSS coupe déjà transitions et animations).
 var mouvementReduit = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -77,14 +87,40 @@ function pulserConfirmation(el) {
     utilisateurs: document.getElementById("d-utilisateurs"),
     message: document.getElementById("d-message")
   };
-  var MESSAGES = {
-    nom: "Entrez votre nom (2 à 80 caractères).",
-    entreprise: "Entrez le nom de votre entreprise (2 à 120 caractères).",
-    courriel: "Entrez une adresse courriel valide.",
-    secteur: "Choisissez votre secteur dans la liste.",
-    telephone: "Le téléphone ne peut contenir que des chiffres, des espaces, le signe + et des tirets (20 caractères au plus).",
-    message: "Le message ne doit pas dépasser 1 000 caractères."
-  };
+  var MESSAGES = T({
+    fr: {
+      nom: "Entrez votre nom (2 à 80 caractères).",
+      entreprise: "Entrez le nom de votre entreprise (2 à 120 caractères).",
+      courriel: "Entrez une adresse courriel valide.",
+      secteur: "Choisissez votre secteur dans la liste.",
+      telephone: "Le téléphone ne peut contenir que des chiffres, des espaces, le signe + et des tirets (20 caractères au plus).",
+      message: "Le message ne doit pas dépasser 1 000 caractères."
+    },
+    en: {
+      nom: "Enter your name (2 to 80 characters).",
+      entreprise: "Enter your company name (2 to 120 characters).",
+      courriel: "Enter a valid email address.",
+      secteur: "Choose your industry from the list.",
+      telephone: "The phone number can only contain digits, spaces, the + sign and hyphens (20 characters at most).",
+      message: "The message must not exceed 1,000 characters."
+    },
+    es: {
+      nom: "Escriba su nombre (de 2 a 80 caracteres).",
+      entreprise: "Escriba el nombre de su empresa (de 2 a 120 caracteres).",
+      courriel: "Escriba una dirección de correo electrónico válida.",
+      secteur: "Elija su sector en la lista.",
+      telephone: "El teléfono solo puede contener dígitos, espacios, el signo + y guiones (20 caracteres como máximo).",
+      message: "El mensaje no debe superar los 1000 caracteres."
+    }
+  });
+  // Messages du serveur (rédigés en français) : en anglais ou en espagnol,
+  // on affiche notre propre texte, puis celui du serveur en précisant sa langue.
+  var ECHEC = T({
+    fr: "La demande n'a pas pu être envoyée. Réessayez dans quelques minutes ou écrivez-nous directement.",
+    en: "Your request could not be sent. Try again in a few minutes or write to us directly.",
+    es: "No se pudo enviar la solicitud. Vuelva a intentarlo en unos minutos o escríbanos directamente."
+  });
+  var DETAIL_FR = T({ fr: "", en: " Details (in French): ", es: " Detalles (en francés): " });
 
   form.hidden = false;
 
@@ -116,9 +152,13 @@ function pulserConfirmation(el) {
     erreur.textContent = texte + (avecCourriel ? " " : "");
     if (avecCourriel) {
       var lien = document.createElement("a");
-      lien.href = "mailto:" + COURRIEL + "?subject=" + encodeURIComponent("Demande de démonstration - MAA Gestion");
+      lien.href = "mailto:" + COURRIEL + "?subject=" + encodeURIComponent(T({
+        fr: "Demande de démonstration - MAA Gestion",
+        en: "Demo request - MAA Gestion",
+        es: "Solicitud de demostración - MAA Gestion"
+      }));
       lien.textContent = COURRIEL;
-      erreur.appendChild(document.createTextNode("Courriel : "));
+      erreur.appendChild(document.createTextNode(T({ fr: "Courriel : ", en: "Email: ", es: "Correo electrónico: " })));
       erreur.appendChild(lien);
     }
     erreur.hidden = false;
@@ -133,7 +173,7 @@ function pulserConfirmation(el) {
   function occupe(oui) {
     bouton.disabled = oui;
     bouton.setAttribute("aria-busy", oui ? "true" : "false");
-    bouton.textContent = oui ? "Envoi en cours…" : texteBouton;
+    bouton.textContent = oui ? T({ fr: "Envoi en cours…", en: "Sending…", es: "Enviando…" }) : texteBouton;
   }
 
   form.addEventListener("submit", function (e) {
@@ -182,16 +222,22 @@ function pulserConfirmation(el) {
         occupe(false);
         var j = r.json || {};
         var champ = typeof j.champ === "string" && champs[j.champ] ? j.champ : null;
-        var texte = typeof j.message === "string" && j.message
-          ? j.message
-          : "La demande n'a pas pu être envoyée. Réessayez dans quelques minutes ou écrivez-nous directement.";
+        var serveur = typeof j.message === "string" && j.message ? j.message : "";
+        var texte;
+        if (LANGUE === "fr") texte = serveur || ECHEC;
+        else if (champ) texte = MESSAGES[champ] || ECHEC; // même règle, dans la langue de la page
+        else texte = ECHEC + (serveur ? DETAIL_FR + serveur : "");
         // Erreur de saisie : on montre le champ. Autre erreur : le courriel de secours.
         montrerErreur(texte, champ, !champ);
       })
       .catch(function () {
         if (minuterie) clearTimeout(minuterie);
         occupe(false);
-        montrerErreur("La demande n'a pas pu être envoyée (connexion impossible). Réessayez dans quelques minutes ou écrivez-nous directement.", null, true);
+        montrerErreur(T({
+          fr: "La demande n'a pas pu être envoyée (connexion impossible). Réessayez dans quelques minutes ou écrivez-nous directement.",
+          en: "Your request could not be sent (no connection). Try again in a few minutes or write to us directly.",
+          es: "No se pudo enviar la solicitud (sin conexión). Vuelva a intentarlo en unos minutos o escríbanos directamente."
+        }), null, true);
       });
   });
 })();
@@ -209,7 +255,7 @@ function pulserConfirmation(el) {
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (data) {
       if (data && data.tag_name) {
-        el.textContent = "Version actuelle : " + data.tag_name.replace(/^v/i, "v");
+        el.textContent = T({ fr: "Version actuelle : ", en: "Current version: ", es: "Versión actual: " }) + data.tag_name.replace(/^v/i, "v");
         el.classList.add("is-updated"); // fondu d'arrivée (style.css)
       }
     })
@@ -246,7 +292,7 @@ function pulserConfirmation(el) {
     var bouton = document.createElement("button");
     bouton.type = "button";
     bouton.className = "btn btn-secondary btn-sm";
-    bouton.textContent = "Copier l'adresse";
+    bouton.textContent = T({ fr: "Copier l'adresse", en: "Copy the address", es: "Copiar la dirección" });
     bouton.setAttribute("data-copy-target", "mailto-adresse-" + i);
     bouton.setAttribute("data-copy-status", "mailto-copie-" + i);
     var statut = document.createElement("span");
@@ -290,7 +336,11 @@ function pulserConfirmation(el) {
       lien.href = "mailto:" + brut.trim();
       lien.id = "mailto-adresse-" + i;
       lien.textContent = adresse;
-      texte.textContent = "Votre messagerie devrait s'ouvrir avec votre demande. Si rien ne s'ouvre, écrivez-nous directement à ";
+      texte.textContent = T({
+        fr: "Votre messagerie devrait s'ouvrir avec votre demande. Si rien ne s'ouvre, écrivez-nous directement à ",
+        en: "Your email app should open with your request. If nothing opens, write to us directly at ",
+        es: "Su aplicación de correo debería abrirse con su solicitud. Si no se abre nada, escríbanos directamente a "
+      });
       texte.appendChild(lien);
       texte.appendChild(document.createTextNode("."));
       statut.textContent = "";
@@ -325,10 +375,17 @@ function pulserConfirmation(el) {
         var sel = window.getSelection();
         sel.removeAllRanges();
         sel.addRange(range);
-        dire("Copie automatique impossible : le texte est sélectionné, faites Ctrl+C.");
+        dire(T({
+          fr: "Copie automatique impossible : le texte est sélectionné, faites Ctrl+C.",
+          en: "Automatic copy isn't possible: the text is selected, press Ctrl+C.",
+          es: "No se puede copiar automáticamente: el texto está seleccionado, pulse Ctrl+C."
+        }));
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(cible.textContent).then(function () { dire("Copié dans le presse-papiers."); pulserConfirmation(btn); }, manuel);
+        navigator.clipboard.writeText(cible.textContent).then(function () {
+          dire(T({ fr: "Copié dans le presse-papiers.", en: "Copied to the clipboard.", es: "Copiado en el portapapeles." }));
+          pulserConfirmation(btn);
+        }, manuel);
       } else {
         manuel();
       }
@@ -521,14 +578,15 @@ function pulserConfirmation(el) {
 
   function preparer(el) {
     var finale = el.textContent;
-    var m = finale.match(/\d[\d\s  ]*/);
+    // Séparateur des milliers : espace (fr, es) ou virgule (en : « $48,210 »).
+    var m = finale.match(/\d[\d\s  ,]*/);
     if (!m) return;
     var chiffres = m[0].replace(/\D/g, "");
     var valeur = parseInt(chiffres, 10);
     if (!valeur) return;
-    var sep = (m[0].match(/[\s  ]/) || [" "])[0];
+    var sep = (m[0].match(/[\s  ,]/) || [" "])[0];
     var avant = finale.slice(0, m.index);
-    var apres = finale.slice(m.index + m[0].replace(/[\s  ]+$/, "").length);
+    var apres = finale.slice(m.index + m[0].replace(/[\s  ,]+$/, "").length);
     function ecrire(n) {
       var txt = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
       el.textContent = avant + txt + apres;
