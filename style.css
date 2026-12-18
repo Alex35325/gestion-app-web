@@ -45,6 +45,7 @@
   --terracotta: #D9771B;
   --brick: #C2402D;
   --plum: #8A4A8F;
+  --framboise: #CC3D74;          /* encre du module Fournisseurs & mandats (2026-12-18) */
 
   /* Satin (même recette que le logiciel, ThemePalette.ResolveFinish) :
      dégradé DIAGONAL à 7 arrêts autour de l'accent — deux plis un peu plus
@@ -1015,6 +1016,7 @@ a.feature-shot:focus-visible { outline: 2px solid var(--teal); outline-offset: 2
 .ic-plum { background: linear-gradient(135deg, #96628A, var(--plum)); }
 .ic-brick { background: linear-gradient(135deg, #B85446, var(--brick)); }
 .ic-teal { background: linear-gradient(135deg, var(--accent), var(--teal)); }
+.ic-framboise { background: linear-gradient(135deg, #D65A8A, var(--framboise)); }
 
 /* ---------- Étapes ---------- */
 
