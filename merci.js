@@ -125,7 +125,7 @@
     entete("Merci pour votre achat!", "Votre abonnement à MAA Gestion est enregistré.");
     afficherMessage({
       titre: "La clé n'est plus affichée ici",
-      texte: texte || "Pour votre sécurité, la clé n'est plus affichée sur cette page. Pour un nouveau compte, elle se trouve dans le courriel d'invitation; sinon, écrivez-nous.",
+      texte: texte || "Pour votre sécurité, la clé n'est plus affichée sur cette page. Pour un nouveau compte, elle se trouve dans le courriel d'invitation. Si vous aviez déjà un compte, écrivez-nous.",
       etapes: true,
       note: "Vérifiez aussi vos courriels indésirables. En nous écrivant, indiquez le courriel utilisé lors de l'achat.",
       objet: "Clé de licence - MAA Gestion",
@@ -226,7 +226,7 @@
     entete("Confirmation d'achat", "");
     afficherMessage({
       titre: "Aucun achat à afficher",
-      texte: "Cette page s'affiche juste après un paiement sur la page Tarifs. Si vous venez de payer et que votre courriel n'avait pas encore de compte MAA Gestion, votre clé de licence figure dans le courriel d'invitation; sinon, écrivez-nous.",
+      texte: "Cette page s'affiche juste après un paiement sur la page Tarifs. Si vous venez de payer et que votre courriel n'avait pas encore de compte MAA Gestion, votre clé de licence figure dans le courriel d'invitation. Si vous aviez déjà un compte, écrivez-nous.",
       tarifs: true,
       etapes: false,
       focus: false,

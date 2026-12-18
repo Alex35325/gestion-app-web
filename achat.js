@@ -232,7 +232,7 @@
     if (optionsAide) {
       optionsAide.textContent = f.options_incluses
         ? "Les trois options sont comprises dans " + f.nom + ". Choisissez " + config.forfaits[CLES_FORFAITS[0]].nom + " pour les ajouter une à une."
-        : "Cochez les options voulues; leur prix s'ajoute au total.";
+        : "Cochez les options voulues. Leur prix s'ajoute au total.";
     }
 
     // Utilisateurs : minimum = inclus du forfait, maximum = sieges_max.
@@ -246,7 +246,7 @@
     var sieges = borner(n);
     siegesMoins.disabled = sieges <= min;
     siegesPlus.disabled = sieges >= config.sieges_max;
-    siegesAide.textContent = min + " utilisateurs inclus dans " + f.nom + "; "
+    siegesAide.textContent = min + " utilisateurs inclus dans " + f.nom + ". "
       + dollars(config.siege[iv]) + " " + per + " par utilisateur supplémentaire. Maximum "
       + config.sieges_max + " en ligne.";
     siegesSurMesure.hidden = !(sieges > config.sur_mesure_au_dela_de);
