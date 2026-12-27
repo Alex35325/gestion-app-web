@@ -8,8 +8,9 @@
 // le bloc JSON « config-vente » du <head> de tarifs.html : c'est le SEUL
 // endroit à modifier.
 //
-// Le site envoie à creer-paiement { plan, seats, interval, email, flotte,
-// projets, employes } (options : booléens, toujours false avec Pro).
+// Essentiel et Pro : le site envoie à creer-paiement { plan, seats, interval,
+// email, flotte, projets, employes } (options : booléens, toujours false avec
+// Pro).
 // Le montant facturé vient du serveur (secret STRIPE_PRICES), jamais de cette
 // page : le total affiché ici n'est qu'une estimation pour le client.
 // Réponse de creer-paiement : { ok: true, url } (page de paiement Stripe) ou
@@ -31,12 +32,20 @@
 // 2026-12-27 : maximum en ligne de 20 utilisateurs. Au maximum, la page suggère
 // le forfait 50 utilisateurs (carte #forfait-50, liens de paiement Stripe) ou
 // une soumission.
+// 2026-12-27 (suite) : tous les forfaits de config-vente sont des cartes à
+// cocher (plus de liste écrite ici). Un forfait avec « liens_paiement »
+// (Forfait 50) a un nombre d'utilisateurs fixe et s'achète par un lien de
+// paiement Stripe : rien n'est envoyé à creer-paiement, aucun renseignement
+// n'est ajouté à l'adresse et le courriel est demandé par Stripe. Ajouter un
+// forfait = un bloc dans config-vente et une carte, sans changer ce fichier.
 
 (function () {
   var COURRIEL_SOUTIEN = "mathieuh@ggestionmaa.com";
   var MESSAGE_GENERIQUE = "La page de paiement n'a pas pu être ouverte. Réessayez dans quelques minutes ou écrivez-nous à " + COURRIEL_SOUTIEN + ".";
   // Forfait proposé par la suggestion (clé de config-vente).
   var CIBLE_SUGGESTION = "pro";
+  // Forfait de base : premier de la liste, seul à offrir les options à cocher.
+  var FORFAIT_BASE = "essentiel";
   // Options d'Essentiel : clé de config-vente = nom de la case (name) = nom
   // du booléen envoyé à creer-paiement. Jamais ajoutées à un forfait qui les
   // comprend (options_incluses).
@@ -47,6 +56,10 @@
 
   var emailInput = document.getElementById("a-email");
   var consentInput = document.getElementById("a-consent");
+  var emailChamp = document.getElementById("a-email-champ");
+  var emailLien = document.getElementById("a-email-lien");
+  var siegesChamp = document.getElementById("a-sieges-champ");
+  var siegesFixe = document.getElementById("a-sieges-fixe");
   var siegesInput = document.getElementById("a-sieges");
   var siegesMoins = document.getElementById("a-sieges-moins");
   var siegesPlus = document.getElementById("a-sieges-plus");
@@ -97,7 +110,22 @@
   function entier(v) { return typeof v === "number" && Math.floor(v) === v && v >= 1; }
   function prixOk(p) { return !!(p && montant(p.mois) && montant(p.annee)); }
 
-  var CLES_FORFAITS = ["essentiel", "pro"];
+  // Seule une adresse https de cet hôte exact est une destination permise.
+  function adressePermise(adresse, hote) {
+    if (typeof adresse !== "string") return false;
+    try {
+      var u = new URL(adresse);
+      return u.protocol === "https:" && u.hostname === hote;
+    } catch (e) {
+      return false;
+    }
+  }
+  function lienPaiementPermis(adresse) { return adressePermise(adresse, "buy.stripe.com"); }
+  // Forfait à nombre d'utilisateurs fixe, acheté par un lien de paiement Stripe.
+  function parLien(f) { return f.liens_paiement !== undefined; }
+
+  var planInputs = form.querySelectorAll('input[name="plan"]');
+  var CLES_FORFAITS = [];
   var configOk = !!(config
     && typeof config.url_paiement === "string" && /^https:\/\//.test(config.url_paiement)
     && config.forfaits && typeof config.forfaits === "object"
@@ -109,12 +137,31 @@
       var o = config[cle];
       if (!(prixOk(o) && typeof o.nom === "string" && o.nom)) configOk = false;
     });
+    // Forfaits de config-vente, dans leur ordre, le forfait de base en premier.
+    CLES_FORFAITS = [FORFAIT_BASE].concat(Object.keys(config.forfaits).filter(function (cle) {
+      return cle !== FORFAIT_BASE;
+    }));
     CLES_FORFAITS.forEach(function (cle) {
       var f = config.forfaits[cle];
-      if (!(f && typeof f.nom === "string" && prixOk(f) && entier(f.sieges_inclus)
-        && f.sieges_inclus <= config.sieges_max)) {
+      if (!(f && typeof f.nom === "string" && prixOk(f) && entier(f.sieges_inclus))) {
+        configOk = false;
+      } else if (parLien(f)) {
+        // Le lien facture un prix fixe : deux adresses Stripe, et les options
+        // comprises (elles ne pourraient pas s'ajouter au paiement).
+        var liens = f.liens_paiement;
+        if (!(liens && lienPaiementPermis(liens.mois) && lienPaiementPermis(liens.annee)
+          && f.options_incluses === true)) {
+          configOk = false;
+        }
+      } else if (f.sieges_inclus > config.sieges_max) {
         configOk = false;
       }
+    });
+    if (CLES_FORFAITS.indexOf(CIBLE_SUGGESTION) < 0) configOk = false;
+    // Carte sans bloc dans config-vente : la page afficherait un autre forfait
+    // que celui qui est coché.
+    planInputs.forEach(function (i) {
+      if (CLES_FORFAITS.indexOf(i.value) < 0) configOk = false;
     });
   }
 
@@ -150,11 +197,11 @@
 
   // ---------- État de la page ----------
 
-  var planInputs = form.querySelectorAll('input[name="plan"]');
   var optionInputs = {};
   CLES_OPTIONS.forEach(function (cle) { optionInputs[cle] = document.getElementById("a-option-" + cle); });
   var intervalInputs = form.querySelectorAll('input[name="interval"]');
   var siegesTouches = false; // le client a-t-il changé le nombre lui-même?
+  var forfaitAffiche = null; // forfait du dernier affichage
 
   function valeurCochee(inputs) {
     for (var i = 0; i < inputs.length; i++) if (inputs[i].checked) return inputs[i].value;
@@ -165,7 +212,7 @@
   }
   function planCourant() {
     var c = valeurCochee(planInputs);
-    return config.forfaits[c] && CLES_FORFAITS.indexOf(c) >= 0 ? c : CLES_FORFAITS[0];
+    return CLES_FORFAITS.indexOf(c) >= 0 ? c : CLES_FORFAITS[0];
   }
   // Option achetée : cochée, et le forfait ne la comprend pas déjà (Pro).
   function optionAchetee(cle) {
@@ -215,6 +262,12 @@
     var f = config.forfaits[cle];
     var iv = intervalleCourant();
     var per = parPeriode(iv);
+    var fixe = parLien(f);
+
+    // Passage d'un mode d'achat à l'autre : un message d'erreur pourrait viser
+    // un champ qui disparaît.
+    if (forfaitAffiche !== null && parLien(config.forfaits[forfaitAffiche]) !== fixe) cacherErreur();
+    forfaitAffiche = cle;
 
     // Prix des cartes et des options.
     CLES_FORFAITS.forEach(function (c) {
@@ -234,27 +287,41 @@
     if (optionsBloc) optionsBloc.disabled = !!f.options_incluses;
     if (optionsAide) {
       optionsAide.textContent = f.options_incluses
-        ? "Les trois options sont comprises dans " + f.nom + ". Choisissez " + config.forfaits[CLES_FORFAITS[0]].nom + " pour les ajouter une à une."
+        ? "Les trois options sont comprises dans " + (/^forfait /i.test(f.nom) ? "le " : "") + f.nom + ". Choisissez " + config.forfaits[CLES_FORFAITS[0]].nom + " pour les ajouter une à une."
         : "Cochez les options voulues. Leur prix s'ajoute au total.";
     }
 
-    // Utilisateurs : minimum = inclus du forfait, maximum = sieges_max.
+    // Forfait acheté par lien : nombre d'utilisateurs fixe, courriel demandé
+    // par Stripe.
+    siegesChamp.hidden = fixe;
+    siegesFixe.hidden = !fixe;
+    siegesFixe.textContent = fixe ? f.sieges_inclus + " utilisateurs inclus. Nombre fixe pour ce forfait." : "";
+    emailChamp.hidden = fixe;
+    emailInput.required = !fixe;
+    emailLien.hidden = !fixe;
+
+    // Utilisateurs : minimum = inclus du forfait, maximum = sieges_max. Avec un
+    // nombre fixe, on ne touche pas au champ masqué : il garde le choix du
+    // client pour un retour à Essentiel ou à Pro.
     var min = f.sieges_inclus;
-    siegesInput.min = String(min);
-    siegesInput.max = String(config.sieges_max);
-    var n = lireSieges();
-    if (!siegesTouches) n = min;
-    else if (reecrire === true) n = borner(n);
-    if (!isNaN(n) && String(n) !== siegesInput.value) siegesInput.value = String(n);
-    var sieges = borner(n);
-    siegesMoins.disabled = sieges <= min;
-    siegesPlus.disabled = sieges >= config.sieges_max;
-    siegesAide.textContent = min + " utilisateurs inclus dans " + f.nom + ". "
-      + dollars(config.siege[iv]) + " " + per + " par utilisateur supplémentaire. Maximum "
-      + config.sieges_max + " en ligne.";
-    // Affichée dès que le seuil est atteint (seuil = maximum en ligne) : la
-    // page pointe alors vers le forfait 50 utilisateurs ou la soumission.
-    siegesSurMesure.hidden = !(sieges >= config.sur_mesure_au_dela_de);
+    var sieges = min;
+    if (!fixe) {
+      siegesInput.min = String(min);
+      siegesInput.max = String(config.sieges_max);
+      var n = lireSieges();
+      if (!siegesTouches) n = min;
+      else if (reecrire === true) n = borner(n);
+      if (!isNaN(n) && String(n) !== siegesInput.value) siegesInput.value = String(n);
+      sieges = borner(n);
+      siegesMoins.disabled = sieges <= min;
+      siegesPlus.disabled = sieges >= config.sieges_max;
+      siegesAide.textContent = min + " utilisateurs inclus dans " + f.nom + ". "
+        + dollars(config.siege[iv]) + " " + per + " par utilisateur supplémentaire. Maximum "
+        + config.sieges_max + " en ligne.";
+      // Affichée dès que le seuil est atteint (seuil = maximum en ligne) : la
+      // page pointe alors vers le forfait 50 utilisateurs ou la soumission.
+      siegesSurMesure.hidden = !(sieges >= config.sur_mesure_au_dela_de);
+    }
 
     // Récapitulatif et total estimé.
     var lignes = [[f.nom + " (" + min + " utilisateurs inclus)", f[iv]]];
@@ -285,10 +352,10 @@
     // d'utilisateurs (forfait + utilisateurs au-delà de ses inclus, + options
     // cochées s'il ne les comprend pas), même intervalle ; affichée quand il
     // est égal ou inférieur au total choisi, quel que soit le nombre
-    // d'utilisateurs.
+    // d'utilisateurs. Jamais avec un forfait à nombre fixe.
     var cible = config.forfaits[CIBLE_SUGGESTION];
     var suggerer = false;
-    if (suggestion && cible && cle !== CIBLE_SUGGESTION) {
+    if (suggestion && cible && cle !== CIBLE_SUGGESTION && !fixe) {
       var extraCible = Math.max(0, sieges - cible.sieges_inclus);
       var totalCible = cible[iv] + extraCible * config.siege[iv];
       if (!cible.options_incluses) {
@@ -316,9 +383,18 @@
     if (suggestion) suggestion.hidden = !suggerer;
   }
 
-  // Valeurs de départ.
+  // Radio du forfait dont la carte est visée par une ancre (« #forfait-50 »),
+  // ou null.
+  function radioDeLAncre(ancre) {
+    var carte = ancre && ancre.length > 1 ? document.getElementById(ancre.slice(1)) : null;
+    return carte && carte.classList.contains("plan-option") ? carte.querySelector('input[name="plan"]') : null;
+  }
+
+  // Valeurs de départ : choix restauré par le navigateur, sinon carte visée par
+  // l'adresse, sinon forfait par défaut.
   var defPlan = CLES_FORFAITS.indexOf(config.forfait_par_defaut) >= 0 ? config.forfait_par_defaut : CLES_FORFAITS[0];
-  if (!valeurCochee(planInputs)) cocher(planInputs, defPlan);
+  var radioAdresse = radioDeLAncre(location.hash);
+  if (!valeurCochee(planInputs)) cocher(planInputs, radioAdresse ? radioAdresse.value : defPlan);
   if (!valeurCochee(intervalInputs)) cocher(intervalInputs, config.intervalle_par_defaut === "annee" ? "annee" : "mois");
   mettreAJour(true);
 
@@ -357,6 +433,20 @@
     });
   }
 
+  // Lien vers la carte d'un forfait : la page défile jusqu'à elle (comportement
+  // normal du lien) et le forfait est coché.
+  document.querySelectorAll('a[href^="#"]').forEach(function (lien) {
+    var radio = radioDeLAncre(lien.getAttribute("href"));
+    if (!radio) return;
+    lien.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // nouvel onglet
+      cocher(planInputs, radio.value);
+      mettreAJour(true);
+      // Après le défilement du lien, qui retire le focus.
+      setTimeout(function () { radio.focus({ preventScroll: true }); }, 0);
+    });
+  });
+
   // Messages d'erreur : ceux du serveur sont déjà en français ; quelques
   // cas sont reformulés pour un client.
   function messageServeur(status, data) {
@@ -372,15 +462,14 @@
     return MESSAGE_GENERIQUE;
   }
 
-  // Seule la page de paiement Stripe est une destination permise.
-  function urlPaiementPermise(adresse) {
-    if (typeof adresse !== "string") return false;
-    try {
-      var u = new URL(adresse);
-      return u.protocol === "https:" && u.hostname === "checkout.stripe.com";
-    } catch (e) {
-      return false;
-    }
+  // creer-paiement renvoie toujours une page de cet hôte.
+  function urlPaiementPermise(adresse) { return adressePermise(adresse, "checkout.stripe.com"); }
+
+  // Vrai si la case est cochée ; sinon, affiche le message.
+  function consentementDonne() {
+    if (consentInput.checked) return true;
+    montrerErreur("Pour continuer, cochez la case confirmant que vous acceptez les conditions d'utilisation et le contrat de licence.", consentInput);
+    return false;
   }
 
   emailInput.addEventListener("input", function () { emailInput.removeAttribute("aria-invalid"); });
@@ -393,6 +482,21 @@
 
     var plan = planCourant();
     var f = config.forfaits[plan];
+
+    // Forfait avec lien de paiement : on ouvre la page Stripe telle quelle,
+    // sans requête et sans rien ajouter à l'adresse.
+    if (parLien(f)) {
+      if (!consentementDonne()) return;
+      var lien = f.liens_paiement[intervalleCourant()];
+      if (!lienPaiementPermis(lien)) {
+        montrerErreur(MESSAGE_GENERIQUE);
+        return;
+      }
+      occupe(true);
+      window.location.href = lien;
+      return; // le bouton reste désactivé pendant la redirection
+    }
+
     var sieges = lireSieges();
     if (isNaN(sieges) || sieges < f.sieges_inclus || sieges > config.sieges_max) {
       montrerErreur("Indiquez un nombre d'utilisateurs entre " + f.sieges_inclus + " et " + config.sieges_max
@@ -408,10 +512,7 @@
       montrerErreur("Ce courriel ne semble pas valide. Vérifiez-le (exemple : nom@entreprise.ca).", emailInput);
       return;
     }
-    if (!consentInput.checked) {
-      montrerErreur("Pour continuer, cochez la case confirmant que vous acceptez les conditions d'utilisation et le contrat de licence.", consentInput);
-      return;
-    }
+    if (!consentementDonne()) return;
     if (location.protocol === "file:") {
       montrerErreur("Le paiement ne fonctionne que depuis le site Web, pas depuis un fichier ouvert sur votre ordinateur.");
       return;
@@ -463,5 +564,8 @@
   // navigateur peuvent différer de l'affichage).
   window.addEventListener("pageshow", function (ev) {
     if (ev.persisted) { occupe(false); mettreAJour(true); }
+    // Page rechargée : certains navigateurs restaurent le forfait coché après
+    // l'exécution de ce fichier.
+    else if (planCourant() !== forfaitAffiche) mettreAJour(true);
   });
 })();
