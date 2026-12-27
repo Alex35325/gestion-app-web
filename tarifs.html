@@ -34,25 +34,39 @@
      droits " et les virgules entre les lignes. Montants en dollars
      canadiens, avant taxes, nombres entiers sans « $ » ni espace.)
 
-     Grille du 2026-11-28 (décision du propriétaire), revue le 2026-12-12 :
-     deux forfaits (Essentiel, Pro) et trois options à cocher sous Essentiel
-     (Flotte et entretien, Projets, Employés), toutes comprises dans Pro.
+     Grille du 2026-11-28 (décision du propriétaire), revue le 2026-12-12 et
+     le 2026-12-27 : tous les forfaits (Essentiel, Pro, Forfait 50) sont des
+     cartes identiques, sur la même rangée. Trois options à cocher sous
+     Essentiel (Flotte et entretien, Projets, Employés), toutes comprises
+     dans les autres forfaits.
 
      Les montants servent UNIQUEMENT à l'affichage et au total estimé de la
-     page. Le montant réellement facturé vient de Stripe (secret
-     STRIPE_PRICES de la fonction creer-paiement) : les deux doivent
-     concorder, y compris « sieges_inclus ».
+     page. Le montant réellement facturé vient de Stripe : secret
+     STRIPE_PRICES de la fonction creer-paiement pour Essentiel et Pro, prix
+     du lien de paiement pour un forfait avec « liens_paiement ». Les deux
+     doivent concorder, y compris « sieges_inclus ».
 
      url_paiement          : fonction Supabase creer-paiement.
-     forfaits              : un bloc par forfait vendu en ligne; la clé
-                             (essentiel, pro) est le nom envoyé à
-                             creer-paiement et doit exister dans STRIPE_PRICES.
+     forfaits              : un bloc par forfait vendu en ligne. La clé
+                             (essentiel, pro, equipe50) est la valeur du
+                             bouton radio de la carte. Sans liens_paiement,
+                             c'est aussi le nom envoyé à creer-paiement et il
+                             doit exister dans STRIPE_PRICES. Essentiel et
+                             Pro sont obligatoires.
        nom                 : nom affiché.
        mois / annee        : prix du forfait par mois / par année.
        sieges_inclus       : utilisateurs compris dans le prix (= minimum
                              du sélecteur d'utilisateurs).
        options_incluses    : true si les trois options sont comprises (Pro) :
                              elles ne sont alors ni cochables ni facturées.
+       liens_paiement      : (facultatif) forfait à nombre d'utilisateurs
+                             FIXE, acheté par un lien de paiement Stripe,
+                             jamais par creer-paiement. Deux adresses
+                             https://buy.stripe.com/… : « mois » et « annee ».
+                             Le sélecteur d'utilisateurs et le courriel sont
+                             alors masqués (Stripe demande le courriel),
+                             sieges_inclus peut dépasser sieges_max et
+                             options_incluses doit être true.
      siege                 : prix d'un utilisateur supplémentaire (mois / annee).
      flotte, projets,
      employes              : options d'Essentiel (nom affiché, prix mois /
@@ -64,18 +78,33 @@
      sur_mesure_au_dela_de : dès que ce nombre d'utilisateurs est atteint, la
                              page suggère le forfait 50 utilisateurs ou une
                              soumission. Garder égal à sieges_max.
-     Le forfait 50 utilisateurs (carte #forfait-50) n'est pas dans ce bloc :
-     son prix et ses deux liens de paiement sont écrits dans la carte.
-     forfait_par_defaut    : forfait coché à l'ouverture de la page :
-                             "essentiel" ou "pro".
+     forfait_par_defaut    : forfait coché à l'ouverture de la page (une clé
+                             de « forfaits », ex. "essentiel"). Une adresse
+                             avec l'ancre d'une carte (tarifs.html#forfait-50)
+                             coche plutôt le forfait de cette carte.
      intervalle_par_defaut : "mois" (mensuel) ou "annee" (annuel).
+
+     AJOUTER UN FORFAIT (rien à changer dans achat.js ni style.css) :
+       1. Stripe : créer le produit, ses prix par mois et par année et ses
+          deux liens de paiement.
+       2. Ici : copier la ligne "equipe50" sous une nouvelle clé (qui
+          commence par une lettre) et changer nom, prix, utilisateurs et
+          liens. Garder la virgule entre les lignes.
+       3. Plus bas : copier la carte id="forfait-50", à la suite des autres.
+          Changer son id, puis la clé partout dans la carte (value, id du
+          radio, data-nom, data-prix, data-economie, data-inclus), les
+          valeurs écrites et la liste des services. Une carte sans bloc
+          correspondant ici bloque l'achat par prudence.
+       4. Vérifier que terms.html et faq.html décrivent aussi ce forfait.
+     La rangée s'ajuste seule : 3 cartes de front, 4 cartes en 2 × 2.
      ===================================================================== -->
 <script type="application/json" id="config-vente">
 {
   "url_paiement": "https://fquwpdzceuqlxvewacxz.supabase.co/functions/v1/creer-paiement",
   "forfaits": {
     "essentiel": { "nom": "Essentiel", "mois": 149, "annee": 1490, "sieges_inclus": 3, "options_incluses": false },
-    "pro": { "nom": "Pro", "mois": 299, "annee": 2990, "sieges_inclus": 8, "options_incluses": true }
+    "pro": { "nom": "Pro", "mois": 299, "annee": 2990, "sieges_inclus": 8, "options_incluses": true },
+    "equipe50": { "nom": "Forfait 50", "mois": 999, "annee": 9990, "sieges_inclus": 50, "options_incluses": true, "liens_paiement": { "mois": "https://buy.stripe.com/eVqdRb3yj8GVdkT9XGao801", "annee": "https://buy.stripe.com/cNibJ3gl50ap5Srgm4ao802" } }
   },
   "siege": { "mois": 25, "annee": 250 },
   "flotte": { "nom": "Flotte et entretien", "mois": 54, "annee": 540 },
@@ -121,15 +150,18 @@
     <div class="container" style="text-align:center; max-width: var(--max-narrow);">
       <span class="eyebrow">Tarifs</span>
       <h1 style="font-size: 38px;">Un prix clair, selon la taille de votre équipe</h1>
-      <p class="hero-lede" style="margin: 0 auto;">Choisissez Essentiel avec les options dont vous avez besoin, ou Pro, tout compris. Payez au mois ou à l'année et ajoutez des utilisateurs au besoin. Prix en $&nbsp;CA, avant taxes.</p>
+      <p class="hero-lede" style="margin: 0 auto;">Choisissez Essentiel avec les options dont vous avez besoin, Pro, tout compris, ou le Forfait&nbsp;50 pour une plus grande équipe. Payez au mois ou à l'année. Avec Essentiel et Pro, ajoutez des utilisateurs au besoin. Prix en $&nbsp;CA, avant taxes.</p>
     </div>
   </section>
 
   <section id="prix" style="padding-top: 24px;">
     <div class="container">
-      <!-- Grille du 2026-11-28 (décision du propriétaire), revue le 2026-12-12 :
-           deux colonnes, Essentiel (avec trois options à cocher : Flotte et
-           entretien, Projets, Employés) et Pro (les trois options comprises).
+      <!-- Grille du 2026-11-28 (décision du propriétaire), revue le 2026-12-12 et
+           le 2026-12-27 : une carte .plan-option par forfait, toutes dans le même
+           style : Essentiel (avec trois options à cocher : Flotte et entretien,
+           Projets, Employés), Pro (les trois options comprises) et Forfait 50
+           (prix fixe, lien de paiement Stripe). Pour en ajouter un, voir
+           « AJOUTER UN FORFAIT » au-dessus de config-vente.
            Contenu des options : modules du logiciel (ModuleCatalog) — Flotte =
            vehicules, itineraire, maintenance; Projets = projets; Employés =
            employes (Feuille de temps, Paie). Tous les montants, noms d'options
@@ -149,8 +181,10 @@
         </fieldset>
 
         <div class="offer-grid">
-          <!-- name="plan" : forfait envoyé à creer-paiement; les cases des
-               options donnent les booléens flotte, projets et employes. -->
+          <!-- name="plan" : clé du forfait dans config-vente. Essentiel et Pro
+               passent par creer-paiement (les cases des options donnent les
+               booléens flotte, projets et employes), un forfait avec
+               liens_paiement par son lien Stripe. -->
           <div class="offer-plans" role="radiogroup" aria-label="Forfait">
             <div class="plan-option">
               <label class="plan-option-head">
@@ -225,6 +259,29 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Rentabilité</b> : profit réel et flux de trésorerie</span></li>
               </ul>
             </div>
+
+            <!-- Forfait 50 : services fidèles à l'article 3.1 de terms.html. L'ancre
+                 #forfait-50 est utilisée par d'autres liens : la garder. -->
+            <div class="plan-option" id="forfait-50">
+              <label class="plan-option-head">
+                <span class="plan-option-name">
+                  <input type="radio" name="plan" value="equipe50" id="a-plan-equipe50">
+                  <span class="plan-option-title" data-nom="equipe50">Forfait 50</span>
+                </span>
+                <span class="plan-option-price"><span class="amount" data-prix="equipe50">999&nbsp;$</span> <span class="per" data-par>/ mois</span></span>
+                <span class="plan-option-seats">Engagement de 12 mois</span>
+                <span class="plan-option-save" data-economie="equipe50" hidden>2 mois gratuits</span>
+                <span class="plan-option-seats"><b data-inclus="equipe50">50</b> utilisateurs inclus</span>
+              </label>
+              <p class="plan-option-lede">Pour les plus grandes équipes, avec la mise en route et un soutien prioritaire.</p>
+              <p class="plan-option-plus">Tout ce qu'offre Pro, plus :</p>
+              <ul class="checklist">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Formation</b> : jusqu'à 3 séances en ligne de 1&nbsp;heure</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Importation de vos données</b> : clients, produits et véhicules, à partir de fichiers Excel ou CSV</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Soutien prioritaire</b> : réponse par courriel en 1&nbsp;jour ouvrable</span></li>
+              </ul>
+              <p class="plan-option-note"><a href="terms.html#services-forfait-50">Voir les services inclus</a></p>
+            </div>
           </div>
 
           <div class="offer-notes">
@@ -253,7 +310,7 @@
 
             <div class="checkout-cols">
               <div class="checkout-options">
-                <div class="field">
+                <div class="field" id="a-sieges-champ">
                   <label for="a-sieges">Nombre d'utilisateurs</label>
                   <div class="stepper">
                     <button type="button" class="stepper-btn" id="a-sieges-moins" aria-label="Retirer un utilisateur" aria-controls="a-sieges">−</button>
@@ -263,6 +320,9 @@
                   <p class="field-hint" id="a-sieges-aide"></p>
                   <p class="field-hint sur-mesure-hint" id="a-sieges-sur-mesure" hidden>Besoin de plus de <span data-sur-mesure>20</span> utilisateurs? Voyez le <a href="#forfait-50">forfait 50 utilisateurs</a> ou <a href="#soumission">demandez une soumission</a>.</p>
                 </div>
+                <!-- Forfait à nombre fixe (liens_paiement) : texte écrit par achat.js,
+                     à la place du sélecteur. -->
+                <p class="checkout-note" id="a-sieges-fixe" hidden></p>
               </div>
 
               <div class="checkout-pay">
@@ -288,11 +348,13 @@
 
             <div class="checkout-cols">
               <div class="checkout-options">
-                <div class="field">
+                <div class="field" id="a-email-champ">
                   <label for="a-email">Courriel du titulaire de la licence</label>
                   <input type="email" id="a-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="a-email-aide">
                   <p class="field-hint" id="a-email-aide">Seul ce courriel pourra activer le logiciel; il deviendra le compte administrateur. S'il n'a pas encore de compte MAA Gestion, l'invitation pour choisir votre mot de passe y sera envoyée.</p>
                 </div>
+                <!-- Forfait avec liens_paiement : le courriel est demandé par Stripe. -->
+                <p class="checkout-note" id="a-email-lien" hidden>Le courriel saisi sur la page de paiement deviendra le compte administrateur du logiciel. Utilisez celui de la personne responsable.</p>
 
                 <label class="check">
                   <input type="checkbox" id="a-consent" name="consent" required>
@@ -316,23 +378,6 @@
               <p class="form-error">JavaScript est requis pour afficher les prix et acheter en ligne. Vous pouvez aussi nous écrire à <a href="mailto:mathieuh@ggestionmaa.com">mathieuh@ggestionmaa.com</a>.</p>
             </noscript>
           </div>
-
-          <!-- Forfait 50 utilisateurs : prix fixe, acheté par lien de paiement Stripe (pas par
-               creer-paiement). Si le prix change, changer AUSSI le prix et le lien dans Stripe. -->
-          <aside class="factor plan-custom" id="forfait-50" aria-labelledby="forfait-50-titre">
-            <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <div class="plan-custom-text">
-              <h2 id="forfait-50-titre">Forfait 50 utilisateurs</h2>
-              <p class="plan-option-price" style="margin: 0 0 10px;"><span class="amount">999&nbsp;$</span> <span class="per">/ mois, ou <b>9&nbsp;990&nbsp;$ / année</b> (10 mois payés pour 12), avant taxes</span></p>
-              <p>Jusqu'à 50 utilisateurs, avec tout ce que comprend Pro. La formation, l'importation de vos données et le soutien prioritaire <a href="terms.html#services-forfait-50">sont inclus</a>.</p>
-              <p style="margin-top: 10px;"><a href="#soumission">Demander une démonstration d'abord</a></p>
-            </div>
-            <div class="plan-custom-actions">
-              <a class="btn btn-primary btn-block" href="https://buy.stripe.com/eVqdRb3yj8GVdkT9XGao801">S'abonner au mois</a>
-              <a class="btn btn-secondary btn-block" href="https://buy.stripe.com/cNibJ3gl50ap5Srgm4ao802">S'abonner à l'année</a>
-              <p class="form-hint">Engagement de 12 mois, renouvelé automatiquement. Frais de résiliation de 4 mois au plus, selon les <a href="terms.html#abonnement">conditions d'utilisation</a>. Vente réservée aux entreprises situées au Canada.</p>
-            </div>
-          </aside>
 
           <!-- Forfait sur mesure : renvoie au formulaire de démo et de soumission (#soumission, plus bas). -->
           <aside class="factor plan-custom" id="sur-mesure" aria-labelledby="sur-mesure-titre">
