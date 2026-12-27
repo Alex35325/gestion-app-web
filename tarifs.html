@@ -121,7 +121,7 @@
     <div class="container" style="text-align:center; max-width: var(--max-narrow);">
       <span class="eyebrow">Tarifs</span>
       <h1 style="font-size: 38px;">Un prix clair, selon la taille de votre équipe</h1>
-      <p class="hero-lede" style="margin: 0 auto;">Choisissez Essentiel avec les options dont vous avez besoin, ou Pro, tout compris. Payez au mois ou à l'année et ajoutez des utilisateurs au besoin. Prix en dollars canadiens, taxes en sus.</p>
+      <p class="hero-lede" style="margin: 0 auto;">Choisissez Essentiel avec les options dont vous avez besoin, ou Pro, tout compris. Payez au mois ou à l'année et ajoutez des utilisateurs au besoin. Prix en $&nbsp;CA, avant taxes.</p>
     </div>
   </section>
 
@@ -159,6 +159,7 @@
                   <span class="plan-option-title" data-nom="essentiel">Essentiel</span>
                 </span>
                 <span class="plan-option-price"><span class="amount" data-prix="essentiel">149&nbsp;$</span> <span class="per" data-par>/ mois</span></span>
+                <span class="plan-option-seats">Engagement de 12 mois</span>
                 <span class="plan-option-save" data-economie="essentiel" hidden>2 mois gratuits</span>
                 <span class="plan-option-seats"><b data-inclus="essentiel">3</b> utilisateurs inclus</span>
               </label>
@@ -210,16 +211,17 @@
                   <span class="plan-option-title" data-nom="pro">Pro</span>
                 </span>
                 <span class="plan-option-price"><span class="amount" data-prix="pro">299&nbsp;$</span> <span class="per" data-par>/ mois</span></span>
+                <span class="plan-option-seats">Engagement de 12 mois</span>
                 <span class="plan-option-save" data-economie="pro" hidden>2 mois gratuits</span>
                 <span class="plan-option-seats"><b data-inclus="pro">8</b> utilisateurs inclus</span>
               </label>
               <p class="plan-option-lede">Pour les entreprises qui gèrent véhicules, projets et équipe, et suivent leurs marges.</p>
               <p class="plan-option-plus">Tout ce qu'offre Essentiel, plus :</p>
               <ul class="checklist">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="flotte">Flotte et entretien</b> (option comprise) : véhicules, itinéraire et maintenance</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="flotte">Flotte et entretien</b> : véhicules, itinéraire et maintenance</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Google Maps</b> : itinéraires et suggestions d'adresse</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="projets">Projets</b> (option comprise) : suivi de projets et de leurs tâches</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="employes">Employés</b> (option comprise) : feuille de temps et paie estimée</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="projets">Projets</b> : suivi de projets et de leurs tâches</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b data-option-nom="employes">Employés</b> : feuille de temps et paie estimée</span></li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg><span><b>Rentabilité</b> : profit réel et flux de trésorerie</span></li>
               </ul>
             </div>
@@ -316,7 +318,7 @@
           </div>
 
           <!-- Forfait 50 utilisateurs : prix fixe, acheté par lien de paiement Stripe (pas par
-               creer-paiement). Remplacer les deux adresses A_REMPLACER avant la mise en ligne. -->
+               creer-paiement). Si le prix change, changer AUSSI le prix et le lien dans Stripe. -->
           <aside class="factor plan-custom" id="forfait-50" aria-labelledby="forfait-50-titre">
             <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <div class="plan-custom-text">
@@ -326,8 +328,8 @@
               <p style="margin-top: 10px;"><a href="#soumission">Demander une démonstration d'abord</a></p>
             </div>
             <div class="plan-custom-actions">
-              <a class="btn btn-primary btn-block" href="https://buy.stripe.com/A_REMPLACER_50_MOIS">S'abonner au mois</a>
-              <a class="btn btn-secondary btn-block" href="https://buy.stripe.com/A_REMPLACER_50_ANNEE">S'abonner à l'année</a>
+              <a class="btn btn-primary btn-block" href="https://buy.stripe.com/eVqdRb3yj8GVdkT9XGao801">S'abonner au mois</a>
+              <a class="btn btn-secondary btn-block" href="https://buy.stripe.com/cNibJ3gl50ap5Srgm4ao802">S'abonner à l'année</a>
               <p class="form-hint">Engagement de 12 mois selon les <a href="terms.html#abonnement">conditions d'utilisation</a>. Vente réservée aux entreprises situées au Canada.</p>
             </div>
           </aside>
@@ -356,8 +358,8 @@
       </div>
       <div class="price-factors">
         <div class="factor">
-          <h3>Pas d'essai gratuit</h3>
-          <p>L'abonnement commence dès le paiement. Vous voulez voir le logiciel avant? <a href="mailto:mathieuh@ggestionmaa.com?subject=D%C3%A9monstration%20-%20MAA%20Gestion">Demandez une courte démonstration</a>.</p>
+          <h3>Voir le logiciel avant de payer</h3>
+          <p>L'abonnement commence dès le paiement. Vous préférez voir le logiciel avant? <a href="mailto:mathieuh@ggestionmaa.com?subject=D%C3%A9monstration%20-%20MAA%20Gestion">Demandez une courte démonstration</a>.</p>
         </div>
         <div class="factor">
           <h3>Taxes en sus</h3>
