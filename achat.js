@@ -28,6 +28,9 @@
 // avec trois options à cocher (Flotte et entretien, Projets, Employés) et Pro,
 // qui les comprend toutes (options_incluses). Les cases sont désactivées
 // quand Pro est choisi et jamais envoyées à true avec Pro.
+// 2026-12-27 : maximum en ligne de 20 utilisateurs. Au maximum, la page suggère
+// le forfait 50 utilisateurs (carte #forfait-50, liens de paiement Stripe) ou
+// une soumission.
 
 (function () {
   var COURRIEL_SOUTIEN = "mathieuh@ggestionmaa.com";
@@ -249,7 +252,9 @@
     siegesAide.textContent = min + " utilisateurs inclus dans " + f.nom + ". "
       + dollars(config.siege[iv]) + " " + per + " par utilisateur supplémentaire. Maximum "
       + config.sieges_max + " en ligne.";
-    siegesSurMesure.hidden = !(sieges > config.sur_mesure_au_dela_de);
+    // Affichée dès que le seuil est atteint (seuil = maximum en ligne) : la
+    // page pointe alors vers le forfait 50 utilisateurs ou la soumission.
+    siegesSurMesure.hidden = !(sieges >= config.sur_mesure_au_dela_de);
 
     // Récapitulatif et total estimé.
     var lignes = [[f.nom + " (" + min + " utilisateurs inclus)", f[iv]]];
@@ -391,7 +396,7 @@
     var sieges = lireSieges();
     if (isNaN(sieges) || sieges < f.sieges_inclus || sieges > config.sieges_max) {
       montrerErreur("Indiquez un nombre d'utilisateurs entre " + f.sieges_inclus + " et " + config.sieges_max
-        + ". Au-delà, écrivez-nous pour un forfait sur mesure.", siegesInput);
+        + ". Au-delà, voyez le forfait 50 utilisateurs ou demandez une soumission.", siegesInput);
       return;
     }
     var email = emailInput.value.trim();
