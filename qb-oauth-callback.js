@@ -13,5 +13,5 @@ var params = window.location.search; // déjà "?code=...&state=...&realmId=..."
 if (params) {
   window.location.replace("http://localhost:" + LOCAL_PORT + "/callback/" + params);
 } else {
-  document.getElementById("msg").textContent = "Aucune information de connexion reçue — retournez dans MAA Gestion et réessayez.";
+  document.getElementById("msg").textContent = "Aucune information de connexion reçue. Retournez dans MAA Gestion et réessayez.";
 }

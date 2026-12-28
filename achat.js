@@ -288,7 +288,7 @@
     if (optionsAide) {
       optionsAide.textContent = f.options_incluses
         ? "Les trois options sont comprises dans " + (/^forfait /i.test(f.nom) ? "le " : "") + f.nom + ". Choisissez " + config.forfaits[CLES_FORFAITS[0]].nom + " pour les ajouter une à une."
-        : "Cochez les options voulues; leur prix s'ajoute au total.";
+        : "Cochez les options voulues. Leur prix s'ajoute au total.";
     }
 
     // Forfait acheté par lien : nombre d'utilisateurs fixe, courriel demandé
